@@ -1,0 +1,30 @@
+/* node proof.js <out.json> <shard> <shards> [regex] [effort]   for every fort in both rounds: a game that wins it, one that earns all three pompoms, one that earns its star, and a throw that reaches whatever is hidden there.
+   Games already on file (here and in the num-*.json beside it) are played again first. Only what they no longer show is looked for anew. */
+const fs = require('fs'), Sim = require('../app/js/sim.js'), L = require('../app/js/levels.js'), P = require('./player.js'); const [, , out, a, b, only = '.', effort = 1] = process.argv, re = new RegExp(only), file = out.replace('.json', `-${a}.json`);
+const { STEP, SLING } = Sim, rnd = P.rnd, R = {}, path = require('path'), here = path.dirname(out), read = re => Object.assign({}, ...fs.readdirSync(here).filter(f => re.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(here, f))))), OLD = read(new RegExp('^' + path.basename(out, '.json') + '-\\d+\\.json$')), NUM = read(/^num-\d+\.json$/);
+/* play the first few throws again and stop when it is time for the next */
+function upTo(lv, log, extra) { const sim = new Sim(lv), Q = log.slice(); let g = 0; while (!sim.over && g++ < 120 * 60) { while (Q.length && Q[0][1] <= sim.n) { const e = Q.shift(); if (e[0] === 'L') sim.launch(e[2], e[3]); else sim.tap(); } if (!Q.length && sim.n >= extra) break; sim.step(); sim.events.length = 0; } return sim; }
+const quiet = sim => { const b = sim.last; return sim.canLaunch() && sim.winT < 0 && (!b || b.dead || b.touchT >= 0 && sim.t - b.touchT > .9 || sim.t - b.born > 4); };
+function better(lv, need, rounds, keep = {}) {                                        // looks for a high score: tries many first throws, carries on from the best few
+  let front = [{ log: [], n: 0, v: 0 }], best = null; const say = s => s.score + (s.over ? 0 : 3500 * s.bots.filter(q => q.out).length);
+  for (let depth = 0; depth < lv.q.length && front.length; depth++) {
+    const next = []; const tries = Math.round((depth ? 46 : 170) * rounds);
+    for (const f of front) for (let i = 0; i < Math.ceil(tries / (depth ? 1 : front.length)); i++) {
+      const sim = upTo(lv, f.log, f.n); if (sim.over || !sim.canLaunch()) continue; let acts = 0;
+      const r = P.cont(sim, lv, { shots: 1, shake: 1.2 }); if (sim.over === 'win') { if (!best || sim.score > best.score) best = { score: sim.score, log: sim.log.slice(), stat: 1 }; if (keep.star && keep.star(sim) && !keep.got) keep.got = sim.log.slice(); if (best.score >= need && (!keep.star || keep.got)) return best; continue; } if (sim.over) continue;
+      next.push({ log: sim.log.slice(), n: sim.n, v: sim.score + 1200 * sim.stat.total / (sim.stat.total + 3), left: sim.live() });
+    }
+    next.sort((p, q) => p.left - q.left || q.v - p.v); front = next.slice(0, 7);
+  }
+  return best;
+}
+let k = 0; const t0 = Date.now(), jobs = []; L.defs.forEach((d, i) => { for (const two of [0, 1]) if (re.test(d.id + (two ? 'r' : ''))) jobs.push([d, i, two]); });
+for (const [d, i, two] of jobs) { if (k++ % +b !== +a) continue; const key = d.id + (two ? 'r' : '');
+  const lv = two ? L.round2(d.id) : L.get(i), G = two ? L.DATA.GOALS2[d.id] : L.goal(d.id), C = lv.goal, met = s => !C || Sim.GOALS[C[0]].ok(s, C[1]); P.seed(77001 + i * 13 + two * 7 + (Date.now() % 1000) * 0); const r = { n: 0, wins: 0, max: 0, G, C, win: null, three: null, star: C ? null : 1, two: null }; if (!two && lv.sock) r.hid = 0;
+  const o = OLD[key] || {}, m = NUM[key] || {}; for (const log of [m.log, m.ownLog, ...(m.chal || []).filter(c => C && c[0] === C[0] && (c[1] === C[1] || c[1] == null && C[1] == null)).map(c => c[3]), o.three, o.star, o.win, o.hid]) if (log && log.length && !(r.win && r.three && r.star && r.hid !== 0)) { const s = P.replay(lv, log); if (r.hid === 0 && s.sock && s.sock.got) r.hid = log; if (s.over !== 'win') continue; r.max = Math.max(r.max, s.score); if (!r.win) r.win = log; if (!r.two && s.score >= G[0]) r.two = log; if (!r.three && s.score >= G[1]) r.three = log; if (!r.star && met(s)) r.star = log; } if (r.win && r.three && r.star && r.hid !== 0) r.kept = 1;
+  while (r.n < 160 * effort && !(r.win && r.three && r.star && r.hid !== 0)) { r.n++; const g = P.play(lv); if (r.hid === 0 && g.sim.sock && g.sim.sock.got) r.hid = g.log; if (!g.win) continue; r.wins++; r.max = Math.max(r.max, g.score); if (!r.win) r.win = g.log; if (!r.two && g.score >= G[0]) r.two = g.log; if (!r.three && g.score >= G[1]) r.three = g.log; if (!r.star && met(g.sim)) r.star = g.log; }
+  if (!r.three || !r.star) { const keep = r.star ? {} : { star: met }, q = better(lv, G[1], effort, keep); if (q) { r.max = Math.max(r.max, q.score); if (!r.win) r.win = q.log; if (q.score >= G[1]) r.three = r.three || q.log; if (q.score >= G[0]) r.two = r.two || q.log; } if (keep.got) r.star = keep.got; r.deep = 1; }
+  if (r.hid === 0) { const s0 = lv.sock; for (let t = 0; t < 500 && r.hid === 0; t++) { const sim = new Sim(lv); let d1 = SLING.pull * (t % 3 ? 1 : .6 + .4 * rnd()), best = null; for (let q = -.45; q < (t % 2 ? 1.45 : 3.6); q += .015) { const v = P.arc(lv, lv.q[0], q, d1, s0.x, s0.y); if (!best || v[0] < best[0]) { best = [v[0], q]; } } const an = best[1] + P.gauss() * .02; sim.launch(-Math.cos(an) * d1, -Math.sin(an) * d1); for (let j = 0; j < 120 * 5; j++) { sim.step(); sim.events.length = 0; if (sim.sock.got) { r.hid = sim.log.slice(); break; } } } }
+  R[key] = r; if (k % 10 < 2) fs.writeFileSync(file, JSON.stringify(R)); const lack = [!r.win && 'WIN', !r.three && 'three', !r.star && 'star', r.hid === 0 && 'hidden'].filter(Boolean); if (lack.length) console.log(key.padEnd(5), 'missing', lack.join(' '), 'max', r.max, 'goals', JSON.stringify(G), 'star', JSON.stringify(C), 'wins', r.wins + '/' + r.n, ((Date.now() - t0) / 1000).toFixed(0) + 's');
+}
+fs.writeFileSync(file, JSON.stringify(R)); console.log('done', a, Object.keys(R).length, 'forts,', Object.values(R).filter(r => r.kept).length, 'shown by games already on file,', Object.values(R).filter(r => !(r.win && r.three && r.star && r.hid !== 0)).length, 'lacking something', ((Date.now() - t0) / 1000).toFixed(0) + 's');

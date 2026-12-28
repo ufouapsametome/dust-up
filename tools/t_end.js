@@ -1,0 +1,12 @@
+/* the ending is patient: a ball creeping along a high ledge long after the last bunny has gone still gets to win the level */
+const Sim = require('../app/js/sim.js'), L = require('../app/js/levels.js'), { Vec2 } = require('../app/lib/planck.min.js'); let ok = 0, bad = 0; const say = (t, v, x = '') => { v ? ok++ : bad++; console.log(v ? 'ok  ' : 'FAIL', t, x); };
+const lv = (name, build, o = {}) => L.build({ id: 'demo', world: 0, name, q: 'fluff', ...o, build }, 0);
+/* one weak throw that touches nothing, and a ball already on its way at this speed */
+function run(level, k, v, T = 90) { const s = new Sim(level); const o = s.items.find(q => q.k === k); o.body.setAwake(true); o.body.setAngularDamping(0); o.body.setLinearVelocity(new Vec2(-v, 0)); o.body.setAngularVelocity(v / o.r); s.launch(.6, -.1); let gone = 0; while (!s.over && s.t < T) { s.step(); if (!gone && !s.bunnies.length) gone = s.t; s.events.length = 0; } return { over: s.over, t: +s.t.toFixed(1), after: +(s.t - gone).toFixed(1) }; }
+const ledge = b => { b.prop('mags', 16, 0, 7, 3); b.put('bowling', 18.6, 3); b.bot('mini', 11.9, 0); };
+for (const v of [.5, .35, .25]) { const r = run(lv('ledge', ledge), 'bowling', v); say(`a ball at ${v} takes its time, falls off the ledge and wins`, r.over === 'win', JSON.stringify(r)); }
+{ const r = run(lv('away', b => { b.prop('mags', 16, 0, 7, 3); b.put('bowling', 13.4, 0); b.bot('mini', 20.6, 0); }), 'bowling', .3); say('a ball trundling away from everybody along the floor does not hold things up', r.over === 'lose' && r.after < 4, JSON.stringify(r)); }
+{ const s = new Sim(lv('nothing', b => { b.bot('mini', 14, 0); b.stack('block', 16, 0, 3); })); s.launch(.6, -.1); while (!s.over && s.t < 90) s.step(); say('when nothing is left moving the end comes soon', s.over === 'lose' && s.t < 4.5, s.t.toFixed(2) + 's after the last throw'); }
+/* the same for the big builds: a train that goes on running, a wheel that goes on turning and balloons that bob about must not keep the level open for ever */
+for (const id of ['c18', 'n19', 'g13', 'o17', 't18', 'l19', 'u18', 'b17']) for (const two of [0, 1]) { const v = two ? L.round2(id) : L.get(L.index(id)), s = new Sim({ ...v, q: ['fluff'] }); s.launch(v.pad ? 1.4 : .62, v.pad ? -.9 : -.12); while (!s.over && s.t < 90) { s.step(); s.events.length = 0; } say(`${id}${two ? 'r' : ''} ends when it should`, s.over === 'lose' && s.t < 9, s.t.toFixed(1) + 's'); }
+console.log(ok, 'passed', bad, 'failed'); process.exitCode = bad ? 1 : 0;

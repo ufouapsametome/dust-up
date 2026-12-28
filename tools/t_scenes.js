@@ -1,0 +1,6 @@
+/* every story, prize and party from beginning to end, drawn as it goes, with the sound on */
+const { open } = require('./pw.js'), S = require('./saves.js'), helpers = require('./drive.js');
+(async () => { const { browser, page: p, errs } = await open({ save: S.all(), dpr: 1, init: helpers }); await p.waitForTimeout(400); await p.touchscreen.tap(5, 400);
+  const ids = await p.evaluate(() => Object.keys(Scenes).map(Number).filter(n => Scenes[n] && Scenes[n].len)); console.log(ids.length, 'scenes'); let bad = 0; const long = [];
+  for (const n of ids) { const r = await p.evaluate(async n => { let done = 0, err = null, t = 0; try { Dust.story(n, () => { done = 1; Dust.title(); }); while (!done && t < 90) { Dust.tickBy(1 / 24); if (!done) Dust.draw(); t += 1 / 24; } } catch (e) { err = e.message + ' ' + (e.stack || '').split('\n')[1]; try { Dust.title(); } catch (x) { /* */ } } return { done, err, t: +t.toFixed(1), lines: Scenes[n].lines.length, last: Scenes[n].lines.length ? Scenes[n].len - Scenes[n].lines[Scenes[n].lines.length - 1][0] : 0 }; }, n); if (r.err || !r.done) { bad++; console.log(n, JSON.stringify(r)); } if (r.t > 24) long.push(n + ':' + r.t); if (n % 6 === 0) await p.waitForTimeout(5); }
+  console.log('bad', bad, 'errors', errs.slice(0, 6), 'long', long.join(' ')); await browser.close(); })();

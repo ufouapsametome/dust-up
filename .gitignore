@@ -1,0 +1,11 @@
+# The signing key and its password stay off GitHub. Keep them somewhere safe: see "Keep the signing key" in README.md.
+android/dustup.jks
+android/key.txt
+*.jks
+*.keystore
+
+# built files
+*.apk
+*.idsig
+node_modules/
+.DS_Store

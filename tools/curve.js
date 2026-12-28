@@ -1,0 +1,3 @@
+/* the share of automated games won on every fort, place by place, from the measurements in <dir> */
+const fs=require('fs'),L=require('../app/js/levels.js'),dir=process.argv[2];const N=Object.assign({},...fs.readdirSync(dir).filter(f=>/^num-\d+\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`))));
+for(let w=0;w<26;w++)for(const two of ['','r']){const ds=L.defs.filter(d=>d.world===w);const v=ds.map(d=>N[d.id+two]).map(g=>g?Math.round(g.wins/g.n*100):null);if(v.every(x=>x===null))continue;const u=v.filter(x=>x!==null);console.log((L.WORLDS[w].name+(two?' R2':'')).padEnd(24),v.map(x=>x===null?'  .':String(x).padStart(3)).join(''),' avg',Math.round(u.reduce((a,b)=>a+b)/u.length));}

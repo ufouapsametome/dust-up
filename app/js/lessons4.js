@@ -1,0 +1,26 @@
+/* Dust-Up: the little scenes that explain the four newer campaigns. The throws were found by tools/lessons4.js. */
+(function (root, make) { if (typeof module === 'object' && module.exports) make(require('./levels.js')); else make(root.Levels); })(typeof globalThis !== 'undefined' ? globalThis : this, function (Levels) {
+  'use strict';
+  const D = (world, q, o, build) => ({ id: 'demo', world, name: '', q, ...o, build }), SEA = { water: { y: 1.7 } };
+  Object.assign(Levels.DEMOS, {
+    squelch: D(10, 'squelch', { ...SEA, shot: [-2.231, -0.515], tap: 0.8 }, b => { const y = b.boat(14.6, 4.4); b.bot('mini', 13.8, y); b.bot('sweeper', 15.4, y); }),
+    rerun: D(14, 'rerun', { shot: [-2.297, -0.12], tap: 0.7 }, b => { b.stack('hay', 13, 0, 3); b.bot('sweeper', 15.4, 0); b.stack('hay', 17.4, 0, 1); b.bot('mini', 17.4, .95); }),
+    turnip: D(18, 'turnip', { shot: [-2.222, -0.554], tap: 0.8 }, b => { b.prop('stone', 11.4, 0, .8, 2); const y = b.hut('log', 14.6, 0, 2.6, 'plank', { post: { h: 1.2 } }); b.bot('mini', 14.6, y); b.bot('sweeper', 14.6, 0); }),
+    polly: D(22, 'polly', { shot: [-2.178, -0.708], tap: 0.8 }, b => { b.bot('mini', 12.6, 0); b.bot('sweeper', 16.2, 0); b.put('tin', 17.8, 0, { w: 1, h: .7 }); b.put('pan', 14.4, 0, { w: 2 }); }),
+    skip: D(10, 'fluff', { ...SEA, shot: [-2.262, -0.358] }, b => { b.prop('pier', 13, 4.2, 5, .45); const y = b.raft(16.4, 2.8); b.bot('mini', 16.4, y); }),
+    faucet: D(11, 'fluff', { water: { y: 0, then: 2.4 }, shot: [-2.152, -0.783] }, b => { b.push('faucet', 11.4, 3.6); b.bot('sweeper', 14, 0); b.bot('mini', 16, 0); const d = b.put('hull', 18.6, 0, { w: 3, h: .8 }); b.put('duck', 18.6, d); }),
+    toon: D(14, 'fluff', { cartoon: true, shot: [-2.058, -1.004] }, b => { b.prop('mesa', 11.8, 0, 1.6, 4.2); b.prop('mesa', 17.8, 0, 1.6, 4.2); b.put('plank', 14.8, 4.2, { w: 5.4, weak: true }); b.bot('mini', 14, 4.44); b.bot('mini', 15.6, 4.44); }),
+    pause: D(15, 'fluff fluff', { gap: 1.9, shot: [-2.222, -0.554], shot2: [-2.281, -0.2] }, b => { b.push('pause', 11, 4); b.arm(14.4, 3.2, 3.6, 2); b.bot('sweeper', 17.6, 0); }),
+    quake: D(16, 'fluff', { quake: 4.2, shot: [-2.017, -0.367] }, b => { let y = b.hut('battery', 14.6, 0, 2.4, 'tin', { roof: { w: 3.4 } }); y = b.stack('tower', 14.6, y, 2, { h: 1.2 }); b.bot('mini', 14.6, y); b.bot('sweeper', 14.6, 0); }),
+    buzzer: D(17, 'fluff', { shot: [-2.152, -0.783] }, b => { b.push('buzzer', 11, 3.6); b.trap(14, 5, 2.4, 1); b.bot('mini', 14, 5); b.trap(17.6, 5.6, 2.4, 2); b.bot('mini', 17.6, 5.6); }),
+    seed: D(18, 'fluff', { shot: [-2.273, -0.279] }, b => { b.seed('gourd', 13.6, 0, { big: 1.2 }); b.put('plank', 13.6, .6, { w: 2.6 }); b.stack('pot', 13.6, .84, 2); b.bot('mini', 13.6, 2.94); }),
+    cloud: D(19, 'fluff', { shot: [-2.29, 0] }, b => { b.push('cloud', 11, 5.2, 0, 1.9, 1); for (const x of [14, 17.4]) { b.seed('vine', x, 0, { tall: 4 }); b.put('plank', x, .6, { w: 2 }); b.bot('mini', x, .84); } }),
+    poles: D(22, 'fluff', { shot: [-2.178, -0.708] }, b => { b.push('poles', 11, 4.2); let y = b.pin('photo', 14.2, 4.2); b.bot('mini', 14.2, y); y = b.pin('note', 17.4, 4); b.bot('mini', 17.4, y); }),
+    hum: D(25, 'fluff', { hum: [1.5, 2.1], shot: [-2.298, -0.092] }, b => { b.mag(14.6, 5.4, { coil: true, R: 5.4, pull: 84 }); const y = b.put('crate', 14.6, 0); b.bot('mini', 14.6, y); b.put('tin', 13, 0, { w: 1.2, h: .6 }); b.bot('mini', 16.4, 0); }),
+    /* and three things the robots thought of for Round 2 */
+    boom: D(0, 'fluff', { shot: [-2.099, -0.063] }, b => { b.put('tnt', 12.6, 0); b.bot('sweeper', 13.8, 0); b.put('tnt', 15, 0); const y = b.stack('block', 16.4, 0, 2); b.bot('mini', 16.4, y); b.bot('mini', 17.8, 0); }),
+    balloon: D(0, 'fluff', { shot: [-2.036, -1.07] }, b => { b.balloon(14.4, 3.6, 'mini'); b.prop('mags', 18, 0, 1.4, 1.2); b.bot('mini', 14.4, 0); }),
+    cannon: D(0, 'fluff', { shot: [-2.271, -0.366] }, b => { b.prop('mags', 11.4, 0, 1.6, 1.6); b.gun(11.4, 1.6, 0, { v: 16 }); const y = b.stack('block', 16.6, 0, 2); b.bot('mini', 16.6, y); b.bot('sweeper', 18.6, 0); b.stack('block', 20, 0, 3); })
+  });
+  return Levels;
+});

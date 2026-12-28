@@ -1,0 +1,16 @@
+/* node strip.js <fort,fort,...> <out.jpg> [pictures in a row]   finds a won game for every fort (add r for Round 2), plays it in the real page and takes pictures of its liveliest moments, a row for each */
+const { open } = require('./pw.js'), S = require('./saves.js'), L = require('../app/js/levels.js'), Sim = require('../app/js/sim.js'), P = require('./player.js'), helpers = require('./drive.js'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
+const [, , ids, out, cols = 6] = process.argv, LOUD = { bang: 9, unbolt: 9, thrust: 8, cannon: 7, flood: 9, rumble: 6, snap: 5, spew: 6, out: 4, break: 1.2, unpin: 3, warp: 2 }, C = +cols;
+(async () => { const q = await open({ save: S.met(), init: helpers, dpr: 1, w: 780, h: 360 }), dir = fs.mkdtempSync('/tmp/strip-'), F = []; await q.page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  for (const key of ids.split(',')) { const two = key.endsWith('r'), id = two ? key.slice(0, -1) : key, i = L.index(id), lv = two ? L.round2(id) : L.get(i); let best = null; P.seed(91); for (let k = 0; k < 60 && !(k >= 24 && best); k++) { const E = []; let n = 0; const g = P.play(lv, { each: s => 0 }); if (!g.win) continue; const s = new Sim(lv), Q = g.log.slice(); while (!s.over && n++ < 120 * 90) { while (Q.length && Q[0][1] <= s.n) { const e = Q.shift(); if (e[0] === 'L') s.launch(e[2], e[3]); else if (e[0] === 'T') s.tap(); } s.step(); for (const e of s.events) if (LOUD[e.e]) E.push([s.n, LOUD[e.e]]); s.events.length = 0; } const v = E.reduce((t, e) => t + e[1], 0); if (!best || v > best.v) best = { v, log: g.log, E, n: s.n }; }
+    if (!best) { console.log(key, 'no win found'); continue; }
+    const pick = []; for (let k = 0; k < C; k++) { let top = null; for (let n = 30; n < best.n; n += 6) { if (pick.some(p => Math.abs(p - n) < 60)) continue; const v = best.E.reduce((t, e) => t + (e[0] <= n && n - e[0] < 40 ? e[1] : 0), 0); if (!top || v > top[0]) top = [v, n]; } if (top) pick.push(top[1]); } pick.sort((a, b) => a - b);
+    await q.page.evaluate(([i, two]) => { Dust.play(i, { mode: two ? 'two' : 'one' }); }, [i, two]);
+    for (let k = 0; k < pick.length; k++) { best.log = await q.page.evaluate(([log, to]) => { const dt = Sim.STEP / Dust.pace / [.8, 1, 1.25][Dust.opt.pace] * 1.0000001; let g = 0; while (g++ < 9000 && Dust.sim && Dust.sim.n < to && !Dust.sim.over) { while (log.length && log[0][1] <= Dust.sim.n) { const e = log.shift(); if (e[0] === 'L') Dust.fire(e[2], e[3]); else if (e[0] === 'T') Dust.sim.tap(); } Dust.tickBy(dt); } Dust.draw(); return log; }, [best.log, pick[k]]); const f = `${dir}/${String(F.length).padStart(4, '0')}.jpg`; await q.page.screenshot({ path: f, type: 'jpeg', quality: 88 }); F.push(f); }
+    while (F.length % C) F.push(F[F.length - 1]); console.log(key, lv.name, 'loud', best.v.toFixed(0)); }
+  execFileSync('python3', ['-I', '-c', `
+import sys
+from PIL import Image
+c=int(sys.argv[2]);fs=sys.argv[3:];w=2000//c;h=w*360//780;o=Image.new('RGB',(w*c,h*(len(fs)//c)))
+for i,f in enumerate(fs): o.paste(Image.open(f).convert('RGB').resize((w,h)),((i%c)*w,(i//c)*h))
+o.save(sys.argv[1],quality=86)`, out, String(C), ...F]); fs.rmSync(dir, { recursive: true }); console.log('errors', q.errs.slice(0, 3)); await q.browser.close(); })();

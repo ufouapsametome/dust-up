@@ -1,0 +1,4 @@
+/* node hard.js <shard> <shards>   can every fort still be won when Difficulty is set to Hard? Plays each one until the first win. */
+const L = require('../app/js/levels.js'), P = require('./player.js'); const [, , a, b, times = 1.3] = process.argv; let k = 0, most = 0, none = []; const t0 = Date.now(), slow = [];
+L.defs.forEach((d, i) => { for (const two of [0, 1]) { if (k++ % +b !== +a) continue; const lv0 = two ? L.round2(d.id) : L.get(i), lv = { ...lv0, tough: (lv0.tough || 1) * +times }; P.seed(8080 + i * 3 + two); let n = 0, w = 0; while (!w && n < 600) { n++; if (P.play(lv).win) w = 1; } if (!w) { none.push(d.id + (two ? 'r' : '')); console.log(d.id + (two ? 'r' : ''), 'no win in', n); } if (n > 60) slow.push(d.id + (two ? 'r' : '') + ':' + n); } });
+console.log('done; never won on Hard:', none.join(' ') || 'none', '; took more than 60 tries:', slow.join(' ') || 'none', ((Date.now() - t0) / 1000).toFixed(0) + 's');

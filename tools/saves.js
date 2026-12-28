@@ -1,0 +1,10 @@
+/* made-up saves for testing the screens */
+const L = require('../app/js/levels.js');
+const blank = () => ({ name: '', best: {}, skip: {}, seen: {}, fails: {}, chal: {}, socks: {}, story: {}, open: {}, eggs: {}, own: {}, wear: {}, daily: {}, diff: 1, spent: 0, last: '', dark: 1, sky: 1, wet: 1, film: 1, dusk: 1, snack: 1, deco: 1 });
+const SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2 }, KINDS = ['fluff', 'clod', 'achoo', 'zip', 'shimmer', 'tacky', 'pocket', 'squelch', 'rerun', 'turnip', 'polly', 'fan', 'dock', 'scrap', 'lever', 'window', 'planet', 'tunnel', 'satellite', 'plug', 'globe', 'skip', 'faucet', 'toon', 'pause', 'quake', 'buzzer', 'seed', 'cloud', 'poles', 'hum', 'boom', 'balloon', 'cannon'];
+const root = p => ({ v: 3, game: 6, who: 0, players: [p], set: { ...SETS } });
+function some(n, o = {}) { const p = blank(); L.defs.slice(0, n).forEach((d, i) => { p.best[d.id] = { s: 9000 + i * 37, t: 1 + i % 3 }; if (i % 2) p.chal[d.id] = 1; if (i % 3 === 0) p.socks[d.id] = 1; }); for (const k of KINDS) p.seen[k] = 1; p.seen.camps = 1; for (let i = 0; i < 48; i++) p.story[i] = i < 10 || i >= 20 && i < 40 ? 1 : 0; p.last = L.defs[Math.min(n, L.defs.length - 1)].id; Object.assign(p, o); return root(p); }
+function all(o = {}) { const p = blank(); L.defs.forEach((d, i) => { p.best[d.id] = { s: 20000 + i, t: 3 }; p.best[d.id + 'r'] = { s: 21000 + i, t: 3 }; p.chal[d.id] = 1; p.chal[d.id + 'r'] = 1; p.socks[d.id] = 1; }); for (const k of KINDS) p.seen[k] = 1; p.seen.camps = 1; for (let i = 0; i < 200; i++) p.story[i] = 1; p.last = 'w20'; Object.assign(p, o); return root(p); }
+/* knows everybody, has done nothing else */
+function met(o = {}) { const p = blank(); for (const k of KINDS) p.seen[k] = 1; p.seen.camps = 1; for (let i = 0; i < 48; i++) p.story[i] = 1; for (let i = 10; i < 14; i++) delete p.story[i]; for (let i = 40; i < 48; i++) delete p.story[i]; Object.assign(p, o); return root(p); }
+module.exports = { blank, some, all, met, root, KINDS };

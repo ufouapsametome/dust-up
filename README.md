@@ -1,4 +1,4 @@
-# Dust-Up 7.1
+# Dust-Up 7.2
 
 Everything needed to change Dust-Up and build it again.
 
@@ -9,6 +9,8 @@ Everything needed to change Dust-Up and build it again.
 ## Keep the signing key
 
 `android/dustup.jks` is the signing key and `android/key.txt` is its password. Android installs an update over the game, with progress kept, only when the update is signed with this same key. If the key is lost, the next version has to be installed as a separate app and progress moved across with Settings, Transfer progress. Don't share this folder with anyone who shouldn't be able to publish updates to the game. The APK on its own is safe to share.
+
+The key and its password are left out of the GitHub copy on purpose (see `.gitignore`). To build from a fresh copy of the repository, put `dustup.jks` and `key.txt` back into `android/` first.
 
 ## Build a new APK
 
@@ -31,7 +33,7 @@ If the forts ever change enough that old scores stop making sense, raise `GAME` 
 ## Where the characters are
 
 - The bunnies are in `bunnies.js` and the robots in `robots.js`.
-- Everybody who only passes through is in `cameos.js`: the giant cat of The Late Show, the house cat, her eyes and her paw, the wind-up whale, the freezer mammoth, the gingerbread man, the sock puppets, the butterflies and the ants. The first four that move in parts (giant cat, house cat, whale, mammoth) and the train driver are put together by `Art.act`; the rest are single pictures.
+- Everybody who only passes through is in `cameos.js`: the giant cat of The Late Show, the house cat, her eyes and her paw, the wind-up whale, the freezer mammoth, the gingerbread man, the sock puppets, the butterflies and the ants. Those with moving parts (the giant cat, the house cat, the whale, the mammoth and the sock puppets) are put together by `Art.act`. The rest are single pictures.
 - When and where they turn up is in `main.js` (levels and secrets) and in `scenes.js`, `scenes2.js`, `scenes3.js` and `shows.js` (stories).
 
 ## Where the music is

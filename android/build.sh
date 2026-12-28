@@ -5,7 +5,7 @@
 # update over the game, with progress kept, when it is signed with this same key. Raise CODE for every new build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NAME=7.1; CODE=13; OUT=${1:-Dust-Up.apk}
+NAME=7.2; CODE=14; OUT=${1:-Dust-Up.apk}
 JAR=$(ls /usr/lib/android-sdk/platforms/android-23/android.jar)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; mkdir -p "$T/stub" "$T/cls" "$T/assets"
 grep -q "VERSION = '$NAME'" app/js/main.js || { echo "app/js/main.js does not say $NAME"; exit 1; }

@@ -23,7 +23,7 @@
   const campNow = () => roomNow < 4 ? 0 : roomNow < 8 ? 1 : 2 + (roomNow - 8 >> 2), space = () => roomNow >= 4 && roomNow < 8;
 
   /* ---------------- saving ---------------- */
-  const VERSION = '7.1', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2 };
+  const VERSION = '7.2', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2 };
   const blank = () => ({ name: '', best: {}, skip: {}, seen: {}, fails: {}, chal: {}, socks: {}, story: {}, open: {}, eggs: {}, own: {}, wear: {}, daily: {}, diff: 1, spent: 0, last: '', dark: 1, sky: 1, wet: 1, film: 1, dusk: 1, snack: 1, deco: 1 });
   const BEFORE = [['c', 10], ['k', 10], ['a', 10], ['l', 10], ['s', 4]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => k + (i + 1)));      // the order the house was played in before the rooms were rearranged
   /* any version's saved game becomes this version's. GAME goes up whenever the forts change: from then on an old score makes way for the first new win, and everything won stays won. */

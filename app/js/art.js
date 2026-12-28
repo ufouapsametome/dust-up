@@ -396,25 +396,6 @@
   const EARS = {};                                                              // x, y, resting lean, side, in front or not
   FUR.pom = { hi: '#fff3cd', mid: '#ffb443', lo: '#d3592c', n: 420, len: .13 };
   FUR.none = { hi: '#d8cbe0', mid: '#bfaecb', lo: '#9d8aac', n: 420, len: .13 };
-  // Some parts are thin die-cuts mounted on rigid backing. Keep the
-  // outer cut edge visible, especially where another piece can balance.
-  const mounts = {
-    anchor: '#60778b', anvil: '#606574', nut: '#90663c', plug: '#44415b',
-    birdhouse: '#c89255', trophy: '#924f4a', car: '#597a8e',
-    pin: '#c4d5e7', duck: '#85c4e0', shell: '#bfd5a0', core: '#d3bc8a',
-    bottle: '#c4d8f5', jug: '#f2bcce', lolly: '#bfedff'
-  };
-  function backing(g, w, h, c) {
-    const s = Math.min(.048, w * .085, h * .085), r = s * 1.55;
-    g.save();
-    const outer = () => rr(g, -w / 2, -h / 2, w, h, r);
-    outer(); g.fillStyle = lin(g, -w/2, -h/2, w/2, h/2, mix(c, '#ffffff', .28), c, mix(c, '#31263d', .48));
-    g.globalAlpha = .79; g.fill(); g.globalAlpha = 1;
-    bevel(g, outer, s, 'rgba(255,255,245,.75)', 'rgba(30,20,40,.65)');
-    rr(g, -w / 2 + s, -h / 2 + s, w - 2*s, h - 2*s, r * .72);
-    g.strokeStyle = 'rgba(40,22,55,.55)'; g.lineWidth = s * .38; g.stroke();
-    g.restore();
-  }
   const Art = window.Art = {
     EARS,
     pom(lit) { const c = canvas(120, 120), g = c.getContext('2d'); g.scale(104, 104); g.translate(.577, .577); if (!lit) g.globalAlpha = .5; furBall(g, lit ? 'pom' : 'none', .42, 9); return c; },
@@ -430,11 +411,8 @@
       return store.get(key) || make(key, o.w, o.h, g => {
         const r = rng(o.fixed ? o.seed : o.seed % 11 + 1);
         if (o.fixed) {
-          if (['faucet','pause','poles','cloud','buzzer'].includes(o.style))
-            backing(g, o.w, o.h, o.down ? '#587998' : '#789cb8');
           return props[o.style](g, o.w, o.h, r, o);
         }
-        if (mounts[o.k]) backing(g, o.w, o.h, mounts[o.k]);
         if (o.k === 'matchv') { g.rotate(-Math.PI / 2); paint.matchbox(g, o.h, o.w, r); if (d) cracks(g, o.h, o.w, o.seed, d * 3); return; }
         if (o.k === 'sponge') return props.sponge(g, o.w, o.h, r);
         paint[o.k](g, o.w, o.h, r);

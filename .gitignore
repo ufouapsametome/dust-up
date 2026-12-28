@@ -6,6 +6,8 @@ android/key.txt
 
 # built files
 *.apk
+# except the one people download
+!/Dust-Up.apk
 *.idsig
 node_modules/
 .DS_Store

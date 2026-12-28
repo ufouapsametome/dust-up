@@ -1,5 +1,19 @@
 # Dust-Up 7.2
 
+Dust bunnies against the robot vacuums. A slingshot game for Android phones.
+
+## Download and play
+
+**[Download Dust-Up.apk](https://github.com/ufouapsametome/dust-up/raw/main/Dust-Up.apk)**
+
+1. Tap the link on your Android phone and let the file download.
+2. Open the downloaded file. If the phone says it can't install apps from this source, tap **Settings**, turn on **Allow from this source**, and go back.
+3. Tap **Install**.
+
+It needs Android 8 or newer and doesn't run on iPhones. The game starts from the very beginning, and progress is saved on your own phone. To update later, download it again and install it over the old one. Deleting the game first deletes your progress.
+
+The rest of this page is for changing the game.
+
 Everything needed to change Dust-Up and build it again.
 
 - `app/` is the game itself. Open `app/index.html` in a browser to play it on a computer.
@@ -15,7 +29,7 @@ The key and its password are left out of the GitHub copy on purpose (see `.gitig
 ## Build a new APK
 
 1. Raise `CODE` in `android/build.sh` by one. If the version name changes, change `NAME` there and `VERSION` in `app/js/main.js`.
-2. Run `bash android/build.sh Dust-Up.apk`. The Ubuntu packages it needs are listed at the top of the script.
+2. Run `bash android/build.sh Dust-Up.apk`. Leave the finished file in the main folder: the download link points there. The Ubuntu packages it needs are listed at the top of the script.
 
 ## Where progress is kept
 

@@ -105,7 +105,7 @@
           const cx = 21.8 - q * 2.3; park(K, 'sweeper', cx, 0, 'look'); K.stamp(K.Art.item({ k: 'cake', w: 1.1, h: .8, seed: 2, hp: 1, max: 1, mat: 'cake' }), cx, .96 + bob); K.stamp(K.Art.item({ k: 'icing', w: 1.2, h: .22, seed: 2, hp: 1, max: 1, mat: 'sugar' }), cx, 1.46 + bob); K.stamp(K.Art.item({ k: 'candle', w: .22, h: .7, seed: 2, hp: 1, max: 1, mat: 'wax' }), cx, 1.92 + bob);
           park(K, 'fan', 17.6, 0, 'idle'); K.wind({ x: 17.6, y: .65, w: 1.15, wind: { len: 3.6 } }); stand(K, 'clod', 14.6, 0, 'happy', { a: -.12, vx: 9 }); stand(K, 'shimmer', 19.6, joy(t, 2, .4), 'happy'); stand(K, 'achoo', 5.6, joy(t, 4, .4), 'happy'); stand(K, 'tacky', 3.9, 0, 'calm', { chew: true }); return;
         }
-        K.shade(15, 0, 5.2); K.stamp(K.Art.crate(0), 15, 3); const awake = t > 8.8 && t < 9.9; K.stamp(K.Art.cat(!awake), 15.1, 5.72 + Math.sin(t * 1.6) * .02, 0, 1, 1 + Math.sin(t * 1.6) * .012);
+        K.shade(15, 0, 5.2); K.stamp(K.Art.crate(0), 15, 3); const awake = t > 8.8 && t < 9.9; K.act('cat', 15.1, 5.72 + Math.sin(t * 1.6) * .02, { asleep: !awake, sx: 1, sy: 1 + Math.sin(t * 1.6) * .012 });
         park(K, 'mini', 10.3, 0, 'blink'); nap(K, 'clod', 7.2, -.1, 1); nap(K, 'achoo', 3.1, .1, 4); nap(K, 'zip', 8.5, .16, 3); nap(K, 'shimmer', 1.9, -.1, 2); nap(K, 'fluff', 4.4, .2, 0); nap(K, 'tacky', 5.8, -.16, 5);
         if (t > 12) { const q = smooth(seg(t, 12, 12.7)); K.flat(); K.g.globalAlpha = q; K.Art.txt(K.g, 'The End', 7.2, -4.2 - q * .4, 1.9, '#fff3dc', { stroke: '#5a2446', sw: .3 }); K.g.globalAlpha = 1; }
       } }

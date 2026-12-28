@@ -3,7 +3,7 @@
   'use strict';
   const { lerp, seg, smooth, glide, hop, arc, joy, stand, park, glitter } = window.Scenes.tools, TAU = Math.PI * 2, CREW = ['fluff', 'clod', 'achoo', 'zip', 'shimmer', 'tacky'];
   const float = (K, k, x, y, a, mood, o = {}) => K.bunny(k, x, y, a, mood, { vx: Math.sin(K.clock * 2 + x) * 2, vy: Math.cos(K.clock * 1.7 + x) * 3, ...o });
-  const puppet = (K, x, y, a, sway = 1, size = 1, v = 0) => K.stamp(K.Art.puppet(v), x, y + 1.1 * size, a + Math.sin(K.clock * 8 + x * 2) * .1 * sway, size);
+  const puppet = (K, x, y, a, sway = 1, size = 1, v = 0) => K.act('puppet', x, y + 1.1 * size, { v, a: a + Math.sin(K.clock * 8 + x * 2) * .1 * sway, sx: size, nod: Math.sin(K.clock * 8 + x * 2 - .9) * .07 * Math.min(1, sway) });
   const portal = (K, x, y, r, q) => {                                          // what is really behind that door
     if (q <= 0) return; const g = K.g; K.flat(); g.save(); g.globalAlpha = q; g.beginPath(); g.arc(x, -y, r, 0, TAU); g.clip(); const c = g.createRadialGradient(x, -y, 0, x, -y, r); c.addColorStop(0, '#fff3cf'); c.addColorStop(.22, '#c46ae0'); c.addColorStop(1, '#170a40'); g.fillStyle = c; g.fillRect(x - r, -y - r, r * 2, r * 2);
     for (let i = 0; i < 60; i++) { const a = i * 2.4 + K.clock * 1.6, d = ((i * .173 + K.clock * .5) % 1) * r; K.Art.star(g, x + Math.cos(a + d) * d, -y + Math.sin(a + d) * d, .03 + d * .05, i % 3 ? '#ffffff' : '#ffe28a'); } g.restore(); g.globalAlpha = 1;
@@ -69,6 +69,6 @@
       const x = glide(t, 8.7, 11.4, -8, 9.4), out = seg(t, 12.1, 12.8); for (let i = 0; i < 3; i++) K.stamp(K.Art.train(i), x - i * 1.75, .72 + (t < 11.4 ? Math.abs(Math.sin(t * 9 + i)) * .03 : 0), 0, -1.12, 1.12);
       CREW.forEach((k, i) => { const w = i < 3 ? 1 : 2, q = seg(t, 11.5 + i * .1, 12.1 + i * .1), tx = 5.8 - i * 1.25 + (i > 3 ? 1 : 0), rx = x - w * 1.75 + ((i % 3) - 1) * .5; if (q <= 0) K.bunny(k, rx, 1.5 + Math.abs(Math.sin(t * 9 + i)) * .05, 0, 'happy', { size: .8 }); else { const p = arc(t, 11.5 + i * .1, 12.1 + i * .1, rx, 1.1, tx, 0, .7); stand(K, k, p[0], p[1] + (q === 1 && t > 14.6 ? joy(t, i, .4) : 0), t > 12.6 && t < 14.6 ? 'fly' : 'happy'); } });
       if (t > 12.1) { const p = arc(t, 12.1, 12.8, x + .3, .8, 13.2, 0, 1.2); K.shade(p[0], p[1], 1.3); puppet(K, p[0], p[1] + (t > 14.8 ? Math.abs(Math.sin(t * 6)) * .16 : 0), 0, t > 14.6 ? 1.4 : .3, 1.15); } else if (t > 9) puppet(K, x + .5, .62, 0, .4, .5);
-      if (t > 17.3) { const q = smooth(seg(t, 17.3, 18.4)); K.shade(20 + (1 - q) * 6, 0, 4.6); K.stamp(K.Art.cat(t > 18.6), 20 + (1 - q) * 6, 1.62, 0); K.stamp(K.Art.sock(), 17.6 + (1 - q) * 6, .5, 1.2, .8); }
+      if (t > 17.3) { const q = smooth(seg(t, 17.3, 18.4)); K.shade(20 + (1 - q) * 6, 0, 4.6); K.act('cat', 20 + (1 - q) * 6, 1.62, { asleep: t > 18.6 }); K.stamp(K.Art.sock(), 17.6 + (1 - q) * 6, .5, 1.2, .8); }
     } };
 })();

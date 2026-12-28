@@ -590,22 +590,6 @@
     }, 0, 60);
   };
 
-  /* The cat of the house. Seen as a pair of eyes for most of the game. */
-  Art.catEyes = function (open) {
-    return make('uicateyes' + open, 1.7, .7, g => { for (const s of [-1, 1]) { g.save(); g.translate(s * .45, 0); g.scale(s, 1); g.beginPath(); g.moveTo(-.3, .08); g.quadraticCurveTo(-.02, -.34 * open, .32, -.12); g.quadraticCurveTo(.12, .3 * open, -.3, .08); g.fillStyle = rad(g, 0, 0, 0, .36, '#f6ff9a', '#c8e04a', '#6f9a28'); g.shadowColor = '#d8f060'; g.shadowBlur = 12; g.fill(); g.shadowBlur = 0; if (open > .4) { g.fillStyle = '#1c0f22'; g.beginPath(); g.ellipse(.02, -.02, .05, .17 * open, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(-.05, -.09, .03, 0, TAU); g.fill(); } g.restore(); } }, .1, 110);
-  };
-  Art.cat = function (asleep) {
-    return make('uicat' + !!asleep, 5.4, 3.6, g => {
-      const r = rng(21), F = { hi: '#ffd9a6', mid: '#e8955a', lo: '#8f4526' }, tuft = (cx, cy, rx, ry, n, sd) => { const q = rng(sd); g.lineCap = 'round'; for (let i = 0; i < n; i++) { const t = q() * TAU, z = Math.sqrt(q()), x = cx + Math.cos(t) * rx * z, y = cy + Math.sin(t) * ry * z, d = (-(x - cx) / rx * .5 - (y - cy) / ry * .8), c = d > 0 ? mix(F.mid, F.hi, Math.min(1, d)) : mix(F.mid, F.lo, Math.min(1, -d)); hair(g, x, y, t * .2 + (x > cx ? .3 : 2.6) + (q() - .5) * .8, .1 + q() * .14, alpha(mix(c, F.lo, q() * .3), .85), .018 + q() * .016); } };
-      const blob = (cx, cy, rx, ry, n, sd) => { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.fillStyle = rad(g, cx - rx * .35, cy - ry * .5, 0, Math.max(rx, ry) * 1.3, F.hi, F.mid, F.lo); g.fill(); tuft(cx, cy, rx * .98, ry * .98, n, sd); };
-      g.lineCap = 'round'; g.strokeStyle = F.lo; g.lineWidth = .62; g.beginPath(); g.moveTo(1.9, 1.3); g.quadraticCurveTo(2.7, 1.5, 2.35, .7); g.stroke(); g.strokeStyle = F.mid; g.lineWidth = .5; g.beginPath(); g.moveTo(1.9, 1.3); g.quadraticCurveTo(2.7, 1.5, 2.35, .7); g.stroke();
-      blob(.55, .62, 1.95, 1.12, 900, 5); g.strokeStyle = 'rgba(132,58,28,.5)'; g.lineWidth = .15; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(.1 + i * .36, -.42 + Math.abs(i - 2) * .07); g.quadraticCurveTo(.26 + i * .38, .05, .1 + i * .4, .5); g.stroke(); } blob(-.5, 1.42, .85, .3, 160, 6);
-      for (const s of [-1, 1]) { g.fillStyle = lin(g, 0, -1.6, 0, -.6, F.mid, F.lo); g.beginPath(); g.moveTo(-1.42 + s * .3, -.72); g.lineTo(-1.42 + s * .82, -1.5); g.lineTo(-1.42 + s * .95, -.35); g.fill(); g.fillStyle = '#ffb3b0'; g.beginPath(); g.moveTo(-1.42 + s * .48, -.76); g.lineTo(-1.42 + s * .76, -1.22); g.lineTo(-1.42 + s * .82, -.5); g.fill(); }
-      blob(-1.42, .02, 1.12, .95, 620, 7); g.strokeStyle = 'rgba(132,58,28,.6)'; g.lineWidth = .1; for (const x of [-.24, 0, .24]) { g.beginPath(); g.moveTo(-1.42 + x, -.86); g.lineTo(-1.42 + x * .8, -.5); g.stroke(); }
-      g.fillStyle = 'rgba(255,248,236,.86)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(-1.42 + s * .2, .42, .3, .23, 0, 0, TAU); g.fill(); } g.fillStyle = '#e2607a'; g.beginPath(); g.moveTo(-1.52, .2); g.lineTo(-1.32, .2); g.lineTo(-1.42, .32); g.fill(); g.strokeStyle = '#5a2418'; g.lineWidth = .04; g.beginPath(); g.moveTo(-1.42, .32); g.lineTo(-1.42, .42); g.quadraticCurveTo(-1.56, .54, -1.7, .44); g.moveTo(-1.42, .42); g.quadraticCurveTo(-1.28, .54, -1.14, .44); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = .02; for (const s of [-1, 1]) for (const k of [-.08, .04, .16]) { g.beginPath(); g.moveTo(-1.42 + s * .4, .4 + k * .5); g.lineTo(-1.42 + s * 1.15, .34 + k * 1.6); g.stroke(); }
-      if (asleep) { g.strokeStyle = '#5a2418'; g.lineWidth = .06; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(-1.42 + s * .42 - .2, 0); g.quadraticCurveTo(-1.42 + s * .42, .16, -1.42 + s * .42 + .2, 0); g.stroke(); } } else for (const s of [-1, 1]) { g.save(); g.translate(-1.42 + s * .42, -.02); g.scale(s, 1); g.beginPath(); g.moveTo(-.24, .06); g.quadraticCurveTo(-.02, -.26, .26, -.08); g.quadraticCurveTo(.1, .22, -.24, .06); g.fillStyle = '#d6ea58'; g.fill(); g.fillStyle = '#1c0f22'; g.beginPath(); g.ellipse(.02, -.02, .045, .13, 0, 0, TAU); g.fill(); g.restore(); }
-    }, .3, 90);
-  };
   /* The box it all starts with. lid 0 is shut, 1 is open. */
   Art.crate = function (lid) {
     return make('uicrate' + lid, 6.4, 6, g => {

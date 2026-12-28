@@ -1,4 +1,4 @@
-# Dust-Up 7.0
+# Dust-Up 7.1
 
 Everything needed to change Dust-Up and build it again.
 
@@ -27,6 +27,12 @@ If the forts ever change enough that old scores stop making sense, raise `GAME` 
 - The 24 big builds (the trains, the ice castle, the volcano and so on), for both rounds, are in `show.js`. Their moving parts are in `wild.js` and their artwork in `art4.js`.
 - Round 2 forts are built by `round2.js` from the plans in `plans.js`. `TWO` in `data.js` says which plan, which numbers, which bunnies and how tough the robots are for each fort. Changing `plans.js`, `round2.js` or the look of a place in `STYLE` changes the Round 2 forts, so run `tools/remix.js` again afterwards.
 - `data.js` holds only numbers that the scripts found.
+
+## Where the characters are
+
+- The bunnies are in `bunnies.js` and the robots in `robots.js`.
+- Everybody who only passes through is in `cameos.js`: the giant cat of The Late Show, the house cat, her eyes and her paw, the wind-up whale, the freezer mammoth, the gingerbread man, the sock puppets, the butterflies and the ants. The first four that move in parts (giant cat, house cat, whale, mammoth) and the train driver are put together by `Art.act`; the rest are single pictures.
+- When and where they turn up is in `main.js` (levels and secrets) and in `scenes.js`, `scenes2.js`, `scenes3.js` and `shows.js` (stories).
 
 ## Where the music is
 

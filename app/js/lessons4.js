@@ -20,7 +20,11 @@
     /* and three things the robots thought of for Round 2 */
     boom: D(0, 'fluff', { shot: [-2.099, -0.063] }, b => { b.put('tnt', 12.6, 0); b.bot('sweeper', 13.8, 0); b.put('tnt', 15, 0); const y = b.stack('block', 16.4, 0, 2); b.bot('mini', 16.4, y); b.bot('mini', 17.8, 0); }),
     balloon: D(0, 'fluff', { shot: [-2.036, -1.07] }, b => { b.balloon(14.4, 3.6, 'mini'); b.prop('mags', 18, 0, 1.4, 1.2); b.bot('mini', 14.4, 0); }),
-    cannon: D(0, 'fluff', { shot: [-2.271, -0.366] }, b => { b.prop('mags', 11.4, 0, 1.6, 1.6); b.gun(11.4, 1.6, 0, { v: 16 }); const y = b.stack('block', 16.6, 0, 2); b.bot('mini', 16.6, y); b.bot('sweeper', 18.6, 0); b.stack('block', 20, 0, 3); })
+    cannon: D(0, 'fluff', { shot: [-2.271, -0.366] }, b => { b.prop('mags', 11.4, 0, 1.6, 1.6); b.gun(11.4, 1.6, 0, { v: 16 }); const y = b.stack('block', 16.6, 0, 2); b.bot('mini', 16.6, y); b.bot('sweeper', 18.6, 0); b.stack('block', 20, 0, 3); }),
+    /* the three newest robots */
+    sudsy: D(0, 'fluff', { shot: [-2.299, 0.06] }, b => { b.bot('sudsy', 12, 0); b.bot('mini', 14, 0); b.bot('sweeper', 15.6, 0); }),
+    wedge: D(0, 'fluff fluff', { gap: 3, shot: [-2.298, -0.097], shot2: [-0.557, -2.231] }, b => { b.bot('wedge', 13.4, 0); }),
+    scoop: D(0, 'clod fluff', { gap: 3, shot: [-2.3, 0.023], shot2: [-2.298, -0.097] }, b => { b.bot('mini', 13.6, 0); b.bot('scoop', 13.6, 0); })
   });
   return Levels;
 });

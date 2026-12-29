@@ -437,9 +437,9 @@
     rr(g, -3.8, -1.35, 7.6, 2.5, 0.65);
     g.lineWidth = 0.06; g.setLineDash([0.2, 0.18]); g.strokeStyle = '#ffe59c'; g.stroke(); g.setLineDash([]);
     g.shadowColor = '#ff6aa8'; g.shadowBlur = 12;
-    txt(g, 'SOCK HOP', 0, -0.25, 1.26, '#ffd2e6', { max: 6.8 });
+    txt(g, 'SOCK HUMP', 0, -0.25, 1.26, '#ffd2e6', { max: 6.8 });
     g.shadowColor = '#ffd24a'; g.shadowBlur = 8;
-    txt(g, 'OPEN ALL CYCLE', 0, 0.76, 0.44, '#ffe9a8', { max: 5.2 });
+    txt(g, 'ALL HOLES OPEN', 0, 0.76, 0.44, '#ffe9a8', { max: 5.2 });
     g.restore();
 
     // 7. Foreground mossy felt ground lip where forts & slingshot stand

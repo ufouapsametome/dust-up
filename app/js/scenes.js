@@ -21,7 +21,7 @@
 
   window.Scenes = [
     /* 0. Under the couch: the box */
-    { room: 0, len: 12.7, lines: [[.4, 'Rent under the couch was a cracker a month.'], [3.6, 'Then the landlord ordered robot vacuums.'], [6.4, '“They eat dust,” said Clod. “We’re dust.”'], [9.5, 'Fluff found a fork. “We’re also armed.”']],
+    { room: 0, len: 12.7, lines: [[.4, 'Rent under the couch was one cracker a month. And a handjob.'], [3.6, 'Then the landlord, that cheap prick, ordered robot vacuums.'], [6.4, '“They suck up dust,” said Chode. “We’re dust. Do the math, shitheads.”'], [9.5, 'Fluffer found a fork. “Then let’s go fork them up.”']],
       cam: t => { const q = smooth(seg(t, 0, 2.6)) - smooth(seg(t, 2.8, 3.5)); return { x: -3.4 * q, z: 1 + .34 * q, y: 0 }; },
       cues(t, cue, K) {
         [.7, 1.6, 2.5].forEach((q, i) => cue(q, 'z' + i, () => { zed(K, i % 2 ? 6.6 : 5.4, 1.4); K.Sound('say', i % 2 ? 'clod' : 'fluff', 'zzz'); }));
@@ -41,7 +41,7 @@
       } },
 
     /* 1. The kitchen: Achoo */
-    { room: 1, len: 10.8, lines: [[.4, 'The vacuums took cover in the kitchen.'], [3.3, 'Achoo was allergic to oat bran.'], [6.1, 'There went breakfast.'], [8.5, '“Again!” cheered Zip.']],
+    { room: 1, len: 10.8, lines: [[.4, 'The vacuums holed up in the kitchen, sucking crumbs.'], [3.3, 'Blowie was allergic to oat bran. Blowie blows.'], [6.1, 'He blew his load all over breakfast.'], [8.5, '“Again!” cheered Shocker. “In my face this time!”']],
       cues(t, cue, K) {
         cue(.3, 'roll', () => K.Sound('roll')); for (let i = 0; i < 9; i++) cue(.5 + i * .24, 'd' + i, () => K.dust(1 + i * 1.6, .2, 2, 1.2, .24)); [1.5, 1.95, 2.4, 2.85].forEach((q, i) => cue(q, 'h' + i, () => K.Sound('hit', 'fluff', 9)));
         cue(4.5, 'ah', () => { K.say(10.7, 1.9, 'ah...', .6, '#fff6e2'); K.Sound('say', 'achoo', 'hm'); }); cue(5.15, 'ah2', () => { K.say(10.7, 2.2, 'AH...', .8, '#fff6e2'); K.Sound('say', 'achoo', 'eep'); });
@@ -60,7 +60,7 @@
       } },
 
     /* 2. The attic: Shimmer */
-    { room: 2, len: 12, lines: [[.4, 'Fluff chased the robots up to the attic.'], [3.4, '“Who drives that train?” asked Clod.'], [7, 'A jar of glitter rattled loose.'], [9.3, '“Air!” cried Shimmer. “Finally!”']],
+    { room: 2, len: 12, lines: [[.4, 'Fluffer chased the robots up to the attic, past Dad’s porn stash.'], [3.4, '“Who’s pulling that train?” asked Chode.'], [7, 'A jar of glitter rattled loose. Glitter: the herpes of crafts.'], [9.3, '“Free!” cried Herpes. “And I am never going away!”']],
       cues(t, cue, K) {
         for (let i = 0; i < 6; i++) cue(.5 + i * .42, 'h' + i, () => K.Sound('hit', 'fluff', 7)); cue(3.5, 'toot', () => K.Sound('toot')); for (let i = 0; i < 9; i++) cue(3.7 + i * .5, 'c' + i, () => { K.Sound('chuff'); K.add({ k: 'puff', x: -6.6 + (3.7 + i * .5 - 3) * 4.6, y: 2.2, vx: -.4, vy: .9, r: .12, gr: .4, t: 0, life: 1.2, c: '#d8d2ee' }); });
         cue(7.1, 'tick', () => K.Sound('huh')); cue(7.75, 'smash', () => { K.Sound('smash', 'glass'); K.Sound('scatter'); K.shake(.25); glitter(K, 11, .3, 60, 7); }); for (let i = 0; i < 6; i++) cue(8 + i * .2, 'g' + i, () => glitter(K, 11 + K.rand(-.8, .8), .3, 4, 2)); cue(9.3, 'pop', () => { K.Sound('scatter'); K.Sound('say', 'shimmer', 'yay'); glitter(K, 11, .8, 34, 6); }); cue(9.9, 'oh', () => K.Sound('ouch'));
@@ -76,7 +76,7 @@
       } },
 
     /* 3. The laundry: Tacky, and the big one */
-    { room: 3, len: 12.8, lines: [[.4, 'A vacuum fled to the laundry room.'], [3.2, 'Tacky had been in the dryer since Tuesday.'], [6.4, '“Is it still Tuesday?” she asked.'], [9.2, 'The Wet Vac rolled in. “Friday. Cleaning day.”']],
+    { room: 3, len: 12.8, lines: [[.4, 'One vacuum fled to the laundry room, among the skidmarks.'], [3.2, 'Sticky had been stuck in the dryer since Tuesday.'], [6.4, '“Is it still Tuesday?” she asked. “And why am I sticky?”'], [9.2, 'The Wet Vac rolled in, dripping. “Friday. I’m here to get you wet.”']],
       inDryer: (t, K) => t < 6 ? (x, y, a) => K.bunny('tacky', x, y, a, 'hurt', { size: 1.35 }) : () => {},
       cam: t => { const q = smooth(seg(t, 2.6, 3.6)) - smooth(seg(t, 5.8, 6.7)); return { x: 4.6 * q, y: 1.6 * q, z: 1 + .5 * q }; },
       cues(t, cue, K) {
@@ -91,7 +91,7 @@
       } },
 
     /* 4. The end */
-    { room: 0, len: 15.5, lines: [[.4, 'The bunnies won the right to stay.'], [3.6, 'The vacuums switched to rides and cake delivery.'], [7.6, 'The landlord listed the box as a studio.'], [10.8, 'Rent went up to two crackers. Fluff slept through it.']],
+    { room: 0, len: 15.5, lines: [[.4, 'The bunnies won the right to stay filthy.'], [3.6, 'The vacuums got honest work: bunny rides and cake delivery.'], [7.6, 'The landlord listed the shoebox as a “cozy studio.” Lying sack of shit.'], [10.8, 'Rent went up to two crackers. Fluffer slept through it, farting.']],
       cam: t => { const q = smooth(seg(t, 7.3, 8.3)) - smooth(seg(t, 10.4, 11.3)), n = smooth(seg(t, 10.8, 12.4)); return { x: 5 * q - 2.6 * n, y: 1.7 * q, z: 1 + .3 * q + .22 * n }; },
       cues(t, cue, K) {
         cue(.2, 'win', () => K.Sound('win')); for (let i = 0; i < 9; i++) cue(.3 + i * .32, 'c' + i, () => { glitter(K, 2 + i * 2.1, K.rand(4, 7), 14, 4); }); ['fluff', 'clod', 'achoo', 'zip', 'shimmer', 'tacky'].forEach((k, i) => cue(.6 + i * .13, 'y' + k, () => K.Sound('say', k, 'yay')));
@@ -107,7 +107,7 @@
         }
         K.shade(15, 0, 5.2); K.stamp(K.Art.crate(0), 15, 3); const awake = t > 8.8 && t < 9.9; K.act('cat', 15.1, 5.72 + Math.sin(t * 1.6) * .02, { asleep: !awake, sx: 1, sy: 1 + Math.sin(t * 1.6) * .012 });
         park(K, 'mini', 10.3, 0, 'blink'); nap(K, 'clod', 7.2, -.1, 1); nap(K, 'achoo', 3.1, .1, 4); nap(K, 'zip', 8.5, .16, 3); nap(K, 'shimmer', 1.9, -.1, 2); nap(K, 'fluff', 4.4, .2, 0); nap(K, 'tacky', 5.8, -.16, 5);
-        if (t > 12) { const q = smooth(seg(t, 12, 12.7)); K.flat(); K.g.globalAlpha = q; K.Art.txt(K.g, 'The End', 7.2, -4.2 - q * .4, 1.9, '#fff3dc', { stroke: '#5a2446', sw: .3 }); K.g.globalAlpha = 1; }
+        if (t > 12) { const q = smooth(seg(t, 12, 12.7)); K.flat(); K.g.globalAlpha = q; K.Art.txt(K.g, 'Happy Ending', 7.2, -4.2 - q * .4, 1.9, '#fff3dc', { stroke: '#5a2446', sw: .3 }); K.g.globalAlpha = 1; }
       } }
   ];
   window.Scenes.tools = { clamp, lerp, seg, smooth, glide, hop, arc, joy, stand, nap, park, thing, zed, glitter, fork };

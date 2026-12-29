@@ -128,7 +128,7 @@
   const b0 = b => b.restT > 0.5;                                          // a bunny who has already come to a stop
 
   /* What the four newer places add. Each is filled in by tricks.js; a level that uses none of it never goes near it. */
-  const X = { power: {}, see: {}, press: {}, shape: {}, eggs: {}, grand: null, roam: 0, set: null, air: null, tick: null, busy: null, knock: null, hurt: null, ko: null, gone: null, shock: null, dip: null };
+  const X = { power: {}, see: {}, press: {}, shape: {}, eggs: {}, grand: null, roam: 0, set: null, air: null, tick: null, busy: null, knock: null, hurt: null, ko: null, gone: null, shock: null, dip: null, lee: null };          // lee: who is out of the draft when a window goes (gears2.js)
   const SWITCH = { switch: 1 };
 
   class Sim {
@@ -452,12 +452,12 @@
       for (const o of this.items) if ((o.k === 'dock' || o.k === 'satellite') && !o.dead) { const q = this.reach(o, x, y); if (q.d < 3.4) { arcs.push([x, y, q.x, q.y]); this.hurt(o, 12, true); } }
       const metal = this.items.filter(o => (o.mat === 'metal' || o.mat === 'can') && !o.dead), lit = [];
       let first = null, fd = 3.2;
-      for (const o of metal) { const q = this.reach(o, x, y); if (q.d < fd) { fd = q.d; first = { o, x: q.x, y: q.y }; } }
+      for (const o of metal) { if (o.spec.sealed) continue; const q = this.reach(o, x, y); if (q.d < fd) { fd = q.d; first = { o, x: q.x, y: q.y }; } }
       if (first) {
-        arcs.push([x, y, first.x, first.y]); lit.push(first.o);
+        arcs.push([x, y, first.x, first.y]); lit.push(first.o); const along = (o, a, c) => { if (!o.spec.sealed) return [a.x, a.y, c.x, c.y]; const u = o.body.getWorldPoint(V(-o.w / 2, 0)), w = o.body.getWorldPoint(V(o.w / 2, 0)); return [u.x, u.y, w.x, w.y]; };
         for (let i = 0; i < lit.length && lit.length < 9; i++) {
           const a = lit[i].body.getPosition();
-          for (const o of metal) { if (lit.includes(o)) continue; const c = o.body.getPosition(), q = this.reach(lit[i], c.x, c.y), r = this.reach(o, q.x, q.y); if (r.d < 0.35) { lit.push(o); arcs.push([a.x, a.y, c.x, c.y]); } }
+          for (const o of metal) { if (lit.includes(o)) continue; const c = o.body.getPosition(), q = this.reach(lit[i], c.x, c.y), r = this.reach(o, q.x, q.y); if (r.d < 0.35) { lit.push(o); arcs.push(along(o, a, c)); } }
         }
         for (const b of this.bots.slice()) {
           if (b.dead || b.out || hit.has(b)) continue;
@@ -496,7 +496,7 @@
 
     /* ---------- knocks and damage ---------- */
     onTouch(c) {
-      const a = c.getFixtureA().getBody().getUserData(), b = c.getFixtureB().getBody().getUserData(); a.bumpT = b.bumpT = this.t;
+      const a = c.getFixtureA().getBody().getUserData(), b = c.getFixtureB().getBody().getUserData(); a.bumpT = b.bumpT = this.t; if (a.k === 'wedge') this.ramp(a, b, c); else if (b.k === 'wedge') this.ramp(b, a, c);
       if (!c.getFixtureA().isSensor() && !c.getFixtureB().isSensor()) { this.meet(a, b); this.meet(b, a); }          // some buttons are pressed in passing
       if (a.sw && b.type !== 'ground' || b.sw && a.type !== 'ground') { const o = a.sw ? b : a; if (o.type === 'bunny' || o.type === 'item' && !o.fixed && o.body.isAwake()) this.press = a.sw ? a : b; }
     }
@@ -555,9 +555,24 @@
         if (by.k === 'tacky') k *= by.swing >= 2 ? 1.55 : by.pullT ? 0.8 : 0.3;     // gum is soft: she grabs things, until she swings back
         o.lastBy = by;
       }
+      if (o.k === 'wedge' && by && (by.type === 'bunny' || by.k === 'sudsy')) k *= this.glance(o, by, J * k, c);
       if (o.type === 'bot' && o.cap > 900 && !(by && by.type === 'bunny')) k *= 1.5;      // a tumble or a falling block hurts a small robot
+      if (o.k === 'wedge' && !(by && by.type === 'bunny')) k *= this.t - o.rampT < 0.3 ? 0.14 : !by || by.type === 'ground' || by.fixed ? 0.5 : 1;       // being pressed into the floor by a glancing shot is not a fall, and he is built for bumps
+      if (by && by.k === 'scoop' && o.type === 'bot' && Math.abs(o.x - by.x) < 0.7 && by.y - o.y < 0.5) k *= 0.25;     // he is careful with whoever he is hiding
       const d = J * k - o.min;
-      if (d > 0) { this.breaking.push(o, d, by && by.type === 'bunny' ? by : null); if (o.type === 'bot') this.blame(o, !by ? 'fall' : by.type === 'bunny' ? (by.slam ? 'slam' : by.swing >= 2 ? 'swing' : by.touchT >= 0 && this.t - by.touchT > 0.25 ? 'roll' : 'direct') : by.type === 'ground' || by.fixed ? 'fall' : by.type === 'bot' ? 'robot' : 'crushed', d); }
+      if (d > 0) { this.breaking.push(o, d, by && by.type === 'bunny' ? by : null); if (o.type === 'bot') this.blame(o, !by ? 'fall' : by.type === 'bunny' ? (by.slam ? 'slam' : by.swing >= 2 ? 'swing' : by.touchT >= 0 && this.t - by.touchT > 0.25 ? 'roll' : 'direct') : by.type === 'ground' || by.fixed ? 'fall' : by.k === 'sudsy' ? 'bowled' : by.type === 'bot' ? 'robot' : 'crushed', d); }
+    }
+
+    /* nothing bounces off his plate and nothing grips it: whatever comes in goes out along it */
+    ramp(o, by, c) {
+      if (by.type !== 'bunny' && by.k !== 'sudsy') return; const m = c.getWorldManifold(null), v = by.body.getLinearVelocity(); if (!m) return; by.came = [v.x, v.y];
+      const p = o.body.getLocalPoint(m.points[0]); if (p.x < o.w * 0.2 && p.y > -o.h * 0.46) { c.setRestitution(0); c.setFriction(0); }
+    }
+    /* Wedge is mostly ramp. A low shot skips up his plate and does next to nothing. Coming down steeply, slamming, hitting him in the back or dropping something on him all work. */
+    glance(o, by, J, c) {
+      const p = o.body.getLocalPoint(V(c.hx, c.hy)); if (by.slam || by.k === 'pom' || p.x > o.w * 0.2 || p.y < -o.h * 0.46) return 1;
+      const a = o.body.getAngle(), [vx, vy] = by.came || [by.vx || 0, by.vy || 0], x = vx * Math.cos(a) + vy * Math.sin(a), y = vy * Math.cos(a) - vx * Math.sin(a); if (-y > 0.9 * Math.abs(x)) return 1; o.rampT = this.t;
+      if (J > o.min && this.t - (o.clangT || -9) > 0.25) { o.clangT = this.t; this.stat.ramp = (this.stat.ramp || 0) + 1; this.events.push({ e: 'clang', id: o.id, x: c.hx, y: c.hy }); } return 0.05;
     }
 
     /* The big vacuum shrugs off anything beyond its cap within a quarter second, so it takes several good hits. */
@@ -596,7 +611,7 @@
       if (this.extra && X.ko(this, o)) return;
       o.out = true; o.outT = this.t; o.hp = 0; if (o.home) { o.body.setGravityScale(1); o.body.setAngularDamping(0.3); }
       const why = Object.entries(o.dmg || {}).sort((a, b) => b[1] - a[1])[0]; o.how = why ? why[0] : 'swept'; this.kos = this.kos || []; this.kos.push({ how: o.how, shot: this.shots, n: this.n });
-      o.fade = o.cap < 900 ? 1.5 : 0.75 + (o.id % 4) * 0.16;
+      o.fade = o.cap < 900 ? 1.5 : (o.k === 'sudsy' ? 1.5 : 0.75) + (o.id % 4) * 0.16;          // a ball keeps rolling for a bit
       if (++this.stat.run > this.stat.best) this.stat.best = this.stat.run;
       this.events.push({ e: 'out', id: o.id, k: o.k, x: o.x, y: o.y });
       if (!this.live() && this.winT < 0) { this.winT = this.t; this.events.push({ e: 'clear', x: o.x, y: o.y }); }
@@ -773,7 +788,7 @@
       if (this.floatT > 0 && !this.fell && !this.floating()) { this.fell = true; this.world.setGravity(V(0, -this.g)); this.events.push({ e: 'drop', x: 14, y: 0 }); loose(o => { const v = o.body.getLinearVelocity(); o.body.setAwake(true); o.body.setLinearVelocity(V(v.x, v.y - 3.2)); }, false); }
       if (this.floating()) this.fell = false;
       if (this.leak && t - this.leak.t < 2.6) {
-        const L = this.leak; loose(o => { const p = o.body.getPosition(), dx = L.x + L.dir * 0.5 - p.x, dy = L.y - p.y, d = Math.hypot(dx, dy) || 1, m = o.body.getMass(); if ((p.x - L.x) * L.dir > 0.25) { o.body.applyForceToCenter(V(L.dir * 26 * m, 9 * m), true); return; } if (d > 11) return; const f = 52 * (1.2 - d / 11) * m; o.body.applyForceToCenter(V(dx / d * f, dy / d * f + (d < 4 ? 6 * m : 0)), true); }, true);
+        const L = this.leak; loose(o => { const p = o.body.getPosition(); if (X.lee && X.lee(this, o, p, L)) return; const dx = L.x + L.dir * 0.5 - p.x, dy = L.y - p.y, d = Math.hypot(dx, dy) || 1, m = o.body.getMass(); if ((p.x - L.x) * L.dir > 0.25) { o.body.applyForceToCenter(V(L.dir * 26 * m, 9 * m), true); return; } if (d > 11) return; const f = 52 * (1.2 - d / 11) * m; o.body.applyForceToCenter(V(dx / d * f, dy / d * f + (d < 4 ? 6 * m : 0)), true); }, true);
       }
       for (const o of this.bots) if (o.home && !o.out && !(this.leak && t - this.leak.t < 2.6)) {
         const p = o.body.getPosition(), v = o.body.getLinearVelocity(), m = o.body.getMass(); let fx = (o.home[0] - p.x) * 24 - v.x * 6.5, fy = (o.home[1] + Math.sin(t * 2 + o.id) * 0.12 - p.y) * 24 - v.y * 6.5; if (o.cap < 900) { fx *= 2; fy *= 2.4; } const F = Math.hypot(fx, fy), top = o.cap < 900 ? 75 : 34, c = F > top ? top / F : 1;
@@ -1020,17 +1035,19 @@
 
   /* Optional goals. Each has a test and the words the player sees. */
   const GOALS = {
-    shots: { ok: (s, n) => s.shots <= n, say: n => n === 1 ? 'Win with one bunny' : `Win with ${['', '', 'two', 'three', 'four', 'five'][n] || n} bunnies or fewer` },
-    roll: { ok: (s, n) => (s.kos || []).filter(k => k.how === 'roll').length >= n, say: () => 'Roll into a robot to knock it out' },
-    out: { ok: s => (s.kos || []).some(k => k.how === 'swept'), say: () => 'Send a robot out the window' },
-    drain: { ok: (s, n) => (s.stat.drained || 0) >= n, say: n => `Send ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} down the drain` },
-    warp: { ok: s => (s.stat.warps || 0) >= 1, say: () => 'Hit a robot after traveling through a sock' },
-    plain: { ok: s => s.stat.taps === 0, say: () => 'Win without tapping for a power' },
-    multi: { ok: (s, n) => s.stat.best >= n, say: n => `Knock out ${['', '', 'two', 'three', 'four', 'five'][n]} robots with one bunny` },
-    dock: { ok: s => s.docks().length > 0, say: () => 'Win with a charging dock still intact' },
-    spareMat: { ok: (s, m) => !s.stat.broke[m], say: (m, lv) => m === 'seed' ? 'Win without popping a kernel' : `Win without breaking any ${lv && { glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } }[m] && (lv.items.map(o => ({ glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } })[m][o.k]).find(q => q)) || { card: 'cardboard', paper: 'books', wax: 'crayons', ceramic: 'ceramic', rock: 'moon rock', can: 'cans', vinyl: 'records', hay: 'hay', brick: 'bricks', veg: 'vegetables' }[m] || m}` },
-    neat: { ok: (s, n) => s.stat.total <= n, say: n => n === 0 ? 'Win without breaking anything' : `Win and break no more than ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things'][n]}` },
-    wreck: { ok: (s, n) => s.stat.total >= n, say: n => `Break ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things', 'nine things', 'ten things', 'eleven things', 'twelve things'][n] || n + ' things'} and win` },
+    shots: { ok: (s, n) => s.shots <= n, say: n => n === 1 ? 'Win with one bunny, you stud' : `Win with ${['', '', 'two', 'three', 'four', 'five'][n] || n} bunnies or fewer` },
+    leave: { ok: s => s.stat.total < s.level.items.filter(o => !o.fixed).length, say: () => 'Win and leave at least one thing unfucked' },
+    out: { ok: s => (s.kos || []).some(k => k.how === 'swept'), say: () => 'Get a robot sucked out the window' },
+    drain: { ok: (s, n) => (s.stat.drained || 0) >= n, say: n => `Send ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} down the shitter` },
+    warp: { ok: s => (s.stat.warps || 0) >= 1, say: () => 'Go through a sock, then nail a robot' },
+    plain: { ok: s => s.stat.taps === 0, say: () => 'Win without tapping. Look, no hands' },
+    multi: { ok: (s, n) => s.stat.best >= n, say: n => `Bang ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n]} robots with one bunny` },
+    dock: { ok: s => s.docks().length > 0, say: () => 'Win with a charging dock still up' },
+    spareMat: { ok: (s, m) => !s.stat.broke[m], say: (m, lv) => m === 'seed' ? 'Win without popping a kernel. No premature popping' : `Win without breaking any ${lv && { glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } }[m] && (lv.items.map(o => ({ glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } })[m][o.k]).find(q => q)) || { card: 'cardboard', paper: 'books', wax: 'crayons', ceramic: 'ceramic', rock: 'moon rock', can: 'cans', vinyl: 'records', hay: 'hay', brick: 'bricks', veg: 'vegetables' }[m] || m}` },
+    neat: { ok: (s, n) => s.stat.total <= n, say: n => n === 0 ? 'Win without breaking a damn thing' : `Win and break no more than ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things'][n]}` },
+    wreck: { ok: (s, n) => s.stat.total >= n, say: n => `Fuck up ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things', 'nine things', 'ten things', 'eleven things', 'twelve things'][n] || n + ' things'} and win` },
+    ramp: { ok: s => !!s.stat.ramp, say: () => 'Ride up Wedgie’s crack and win' },
+    bowl: { ok: (s, n) => (s.kos || []).filter(k => k.how === 'bowled').length >= n, say: n => `Let Nutsack roll over ${['', 'a robot', 'two robots', 'three robots'][n]}` },
     pop: { ok: (s, n) => (s.stat.broke.seed || 0) >= n, say: n => `Pop ${['', 'one kernel', 'two kernels', 'three kernels', 'four kernels', 'five kernels', 'six kernels', 'seven kernels', 'eight kernels'][n] || n + ' kernels'} and win` }
   };
 

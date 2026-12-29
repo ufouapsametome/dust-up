@@ -165,6 +165,9 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { guardEdge(); } });
         }
 
+        /* 8.4: this shell lets the page make sound without a touch first (setMediaPlaybackRequiresUserGesture(false), above), so the page starts the theme song with the title */
+        @JavascriptInterface public boolean loud() { return true; }
+
         /* keeps the screen lit while a game is going on */
         @JavascriptInterface public void awake(final boolean on) {
             runOnUiThread(new Runnable() { @Override public void run() { if (web != null) web.setKeepScreenOn(on); } });

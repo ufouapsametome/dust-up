@@ -1,4 +1,4 @@
-/* Dust-Up: the robots, in ink. All fifteen of them, the light-up faces they share, and what turns or burns on top of them. World units, y pointing down, the origin in the middle of the hit box; they look left, where the bunnies come from. */
+/* Dust-Up: the robots, in ink. All of them, the light-up faces they share, and what turns or burns on top of them. World units, y pointing down, the origin in the middle of the hit box; they look left, where the bunnies come from. */
 (function () {
   'use strict';
   const Art = window.Art, { TAU, mix, alpha, txt, rng } = Art, K = Art.kit, { make, SHELL, FACE } = K, { curve, poly, oval, box, svg, fill, ink, inside, cel, pill, tube, celVisor } = Art.cel, sin = Math.sin, cos = Math.cos, abs = Math.abs;
@@ -95,7 +95,7 @@
       const body = svg(`M-.66,-.86Q-.66,-1.32 -.34,-1.36L.14,-1.36Q.46,-1.32 .46,-.86L.46,${B - .74}L-.66,${B - .74}Z`); cel(g, body, { base: s.b, shade: s.c, sx: .16, sy: 0, rim: s.a, rw: .06, ink: s.ink, lw, more: () => { run(g, s.ink, .04, [[-.7, -.98], [.5, -.98]]); fill(g, box(-.3, -1.2, .34, .1, .04), '#ffb84a'); ink(g, box(-.3, -1.2, .34, .1, .04), s.ink, .03); } });
       /* the bin, and what is in it */ const bin = box(-.56, -.9, .88, 1.6, .1); fill(g, bin, '#a9cfe2'); inside(g, bin, () => { fill(g, box(.12, -1, .4, 2), '#86aec6'); const R = rng(7), D = curve([[-.7, .26], [-.44, .14], [-.3, .22], [-.12, .02], [.08, .12], [.2, .0], [.4, .16], [.5, .9], [-.7, .9]]); fill(g, D, '#a98f7c'); inside(g, D, () => { fill(g, curve([[-.7, .44], [-.4, .34], [-.1, .4], [.2, .3], [.5, .4], [.5, .9], [-.7, .9]]), '#7d6655'); for (let i = 0; i < 9; i++) { const x = -.46 + R() * .74, y = .2 + R() * .44; mark(g, '#5a463c', .024, [[x, y], [x + .06, y - .05], [x + .13, y], [x + .1, y + .05]]); } fill(g, oval(-.3, .5, .07), '#ffd257'); ink(g, oval(-.3, .5, .07), '#5a463c', .022); }); ink(g, D, '#4a3830', .04); fill(g, poly([[-.5, -.9], [-.36, -.9], [-.36, .74], [-.5, .74]]), 'rgba(255,255,255,.55)'); fill(g, poly([[-.32, -.9], [-.27, -.9], [-.27, .74], [-.32, .74]]), 'rgba(255,255,255,.4)'); }); ink(g, bin, s.ink, .055);
       const mask = svg('M-.6,-.72Q-.4,-.8 -.12,-.68Q.16,-.8 .36,-.72Q.4,-.4 .22,-.32Q.04,-.28 -.12,-.42Q-.28,-.28 -.46,-.32Q-.64,-.4 -.6,-.72Z'); visor(g, mask, -.6, -.76, .98, .46, s.ink, .045); led(g, face, -.12, -.54, .9, s.led); lip(g, face, -.12, -.13, .15, s.ink, .05);
-      /* the floor head */ wheel(g, .82, B - .36, .28, s.b, s.ink, .06); const hd = svg(`M-1.15,${B - .2}L-1.12,${B - .36}Q-1.0,${B - .6} -.7,${B - .66}L-.5,${B - .84}L.4,${B - .84}L.62,${B - .62}Q.96,${B - .56} 1.04,${B - .34}L1.12,${B - .2}Z`); cel(g, hd, { base: s.b, shade: s.c, sx: .06, sy: .12, rim: s.a, rw: .06, ink: s.ink, lw, more: () => mark(g, s.c, .04, [[-.8, B - .62], [-.2, B - .56], [.5, B - .62]]) }); cel(g, box(-1.15, B - .26, 2.3, .15, .05), { base: '#565a68', shade: '#34363f', sx: 0, sy: .06, ink: s.ink, lw: .055 }); for (let x = -1.08; x < 1.1; x += .072) run(g, '#1d161a', .034, [[x, B - .1], [x + .012 * sin(x * 40), B - .005]]); txt(g, 'TURBO', -.2, B - .44, .25, '#ffe3b8', { max: 1.1, stroke: s.ink, sw: .05 });
+      /* the floor head */ wheel(g, .82, B - .36, .28, s.b, s.ink, .06); const hd = svg(`M-1.15,${B - .2}L-1.12,${B - .36}Q-1.0,${B - .6} -.7,${B - .66}L-.5,${B - .84}L.4,${B - .84}L.62,${B - .62}Q.96,${B - .56} 1.04,${B - .34}L1.12,${B - .2}Z`); cel(g, hd, { base: s.b, shade: s.c, sx: .06, sy: .12, rim: s.a, rw: .06, ink: s.ink, lw, more: () => mark(g, s.c, .04, [[-.8, B - .62], [-.2, B - .56], [.5, B - .62]]) }); cel(g, box(-1.15, B - .26, 2.3, .15, .05), { base: '#565a68', shade: '#34363f', sx: 0, sy: .06, ink: s.ink, lw: .055 }); for (let x = -1.08; x < 1.1; x += .072) run(g, '#1d161a', .034, [[x, B - .1], [x + .012 * sin(x * 40), B - .005]]); txt(g, 'TURBO SUCK', -.2, B - .44, .25, '#ffe3b8', { max: 1.1, stroke: s.ink, sw: .05 });
     },
     /* the shop vac: a drum, a dome and a bad cough */
     wetvac(g, face) {
@@ -179,13 +179,13 @@
       cel(g, poly([[-.74, .3], [.74, .3], [.62, 1.0], [-.62, 1.0]]), { base: mix(s.c, '#5a3fae', .45), shade: '#4a1c5e', sx: .16, sy: .02, ink: s.ink, lw: .07 }); /* the lens */ for (const [x, r, c] of [[1.0, .26, '#5c5870'], [1.12, .3, '#77728c']]) cel(g, box(x - .1, -.5 - r, .24, r * 2, .05), { base: c, shade: '#2f2c3e', sx: .02, sy: .16, ink: s.ink, lw: .055 }); cel(g, oval(1.24, -.5, .09, .26), { base: '#7fe6e0', shade: '#2f8f98', sx: .02, sy: .08, ink: s.ink, lw: .055 });
       const tv = box(-1.05, -1.38, 2.1, 1.76, .2); cel(g, tv, { base: s.b, shade: s.c, sx: .12, sy: .1, rim: s.a, rw: .06, ink: s.ink, lw }); for (const [x, c, r] of [[-.84, '#ffd23a', .055], [-.66, '#ff8a3a', .045], [.62, '#ffd23a', .055], [.84, '#c8e84a', .07]]) cel(g, oval(x, .24, r), { base: c, shade: mix(c, s.ink, .4), sx: .02, sy: .02, ink: s.ink, lw: .034 });
       const scr = curve([[-.88, -1.16], [0, -1.24], [.88, -1.16], [.94, -.56], [.88, .04], [0, .12], [-.88, .04], [-.94, -.56]]); cel(g, scr, { base: '#8f8aa4', ink: s.ink, lw: .13 }); visor(g, scr, -.94, -1.22, 1.88, 1.34, s.ink, .05); inside(g, scr, () => { g.fillStyle = 'rgba(140,255,220,.07)'; for (let y = -1.2; y < .1; y += .1) g.fillRect(-1, y, 2, .05); }); led(g, face, 0, -.54, 1.62, s.led, { brow: 1, m: 'grin', h: 21, up: 3.4, dn: 3.2, k: .9 });
-      at(g, 0, .66, -.08, () => { const P = []; for (let i = 0; i < 28; i++) { const a = i * TAU / 28, q = i % 2 ? .66 : .53; P.push([cos(a) * q, sin(a) * q * .62]); } cel(g, poly(P), { base: '#ffe14a', shade: '#e8a21e', sx: .03, sy: .05, ink: s.ink, lw: .05 }); txt(g, 'ONLY 3', 0, -.1, .25, '#d8203a', { max: .85 }); txt(g, 'EASY PAYMENTS', 0, .1, .145, '#6a0f4e', { max: .85 }); });
+      at(g, 0, .66, -.08, () => { const P = []; for (let i = 0; i < 28; i++) { const a = i * TAU / 28, q = i % 2 ? .66 : .53; P.push([cos(a) * q, sin(a) * q * .62]); } cel(g, poly(P), { base: '#ffe14a', shade: '#e8a21e', sx: .03, sy: .05, ink: s.ink, lw: .05 }); txt(g, 'ONLY 3', 0, -.1, .25, '#d8203a', { max: .85 }); txt(g, 'INCHES', 0, .1, .145, '#6a0f4e', { max: .85 }); });
     },
     /* the lawn was his idea */
     rideon(g, face) {
       const s = SHELL.rideon, B = 1.2, lw = .086, st = '#c3cbd6', stLo = '#7f8a9c'; /* exhaust */ g.save(); g.translate(-.24, 0); tube(g, curve([[1.36, -.02], [1.38, -.34], [1.4, -.86], [1.54, -1.08]], true), .13, st, s.ink, .045, { dark: stLo }); cel(g, box(1.28, -.72, .22, .46, .05), { base: st, shade: stLo, sx: .07, sy: .02, ink: s.ink, lw: .05, more: () => { for (let i = 0; i < 3; i++) for (const x of [1.345, 1.435]) fill(g, oval(x, -.62 + i * .13, .024), s.ink); } });
       /* the seat */ cel(g, svg('M.52,.12L.5,-.1L.94,-.16L1.02,-.98Q1.04,-1.14 1.2,-1.12Q1.36,-1.1 1.34,-.94L1.24,.06Q1.22,.14 1.1,.14Z'), { base: '#6a6a7c', shade: '#3f3f4e', sx: .07, sy: .05, rim: '#a4a4b8', rw: .045, ink: s.ink, lw: .075, more: () => mark(g, s.ink, .03, [[1.1, -.92], [1.06, -.5], [1.02, -.16]], [[.56, .0], [.8, -.04], [1.0, -.06]]) });
-      g.restore(); /* fender and frame */ cel(g, svg('M.0,.6L.06,.24L.54,.2L.66,.1Q1.1,-.12 1.54,.1Q1.74,.22 1.74,.44L1.6,.5L.6,.7Z'), { base: s.b, shade: s.c, sx: .06, sy: .09, rim: s.a, rw: .05, ink: s.ink, lw }); cel(g, box(-.4, .62, 1.3, .28, .06), { base: s.c, shade: mix(s.c, s.ink, .5), sx: .03, sy: .08, ink: s.ink, lw: .06 }); txt(g, 'MOW', .445, .43, .155, '#ffe9c0', { max: .3, stroke: s.ink, sw: .035 });
+      g.restore(); /* fender and frame */ cel(g, svg('M.0,.6L.06,.24L.54,.2L.66,.1Q1.1,-.12 1.54,.1Q1.74,.22 1.74,.44L1.6,.5L.6,.7Z'), { base: s.b, shade: s.c, sx: .06, sy: .09, rim: s.a, rw: .05, ink: s.ink, lw }); cel(g, box(-.4, .62, 1.3, .28, .06), { base: s.c, shade: mix(s.c, s.ink, .5), sx: .03, sy: .08, ink: s.ink, lw: .06 }); txt(g, 'TRIM', .445, .43, .155, '#ffe9c0', { max: .3, stroke: s.ink, sw: .035 });
       /* the big wheel */ const big = (x, y, r, n) => { for (let i = 0; i < n; i++) { const a = i / n * TAU; at(g, x + cos(a) * r * .97, y + sin(a) * r * .97, a, () => { fill(g, box(-.05, -r * .13, .1, r * .26, .02), s.ink); }); } cel(g, oval(x, y, r), { base: '#42424f', shade: '#24242e', sx: r * .14, sy: r * .18, ink: s.ink, lw: .07 }); for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU; run(g, s.ink, .035, [[x + cos(a) * r * .66, y + sin(a) * r * .66], [x + cos(a + .16) * r * .92, y + sin(a + .16) * r * .92]]); } cel(g, oval(x, y, r * .54), { base: '#f2b632', shade: '#a8700c', sx: r * .1, sy: r * .12, rim: '#ffe08a', rw: .04, ink: s.ink, lw: .055 }); ink(g, oval(x, y, r * .34), s.ink, .025); cel(g, oval(x, y, r * .16), { base: '#ffe08a', ink: s.ink, lw: .035 }); }; big(1.18, B - .56, .56, 16);
       /* steering wheel */ g.save(); g.translate(.42, 0); run(g, s.ink, .13, [[-.02, -.1], [-.12, -.48]]); run(g, '#6a6a7c', .06, [[-.02, -.1], [-.12, -.48]]); ink(g, oval(-.12, -.5, .32, .1, -.18), s.ink, .14); ink(g, oval(-.12, -.5, .32, .1, -.18), '#6a6a7c', .065);
       g.restore(); /* hood */ g.save(); g.translate(0, .321); g.scale(1,.653); const hood = svg('M-1.62,.72L-1.66,.08Q-1.66,-.13 -1.5,-.16L-1.0,-.25Q-.6,-.29 -.1,-.24Q.16,-.22 .2,-.12L.24,.62L-.2,.72Z'); cel(g, hood, { base: s.b, shade: s.c, sx: .12, sy: .08, rim: s.a, rw: .06, ink: s.ink, lw, more: () => { fill(g, poly([[-1.5, -.2], [-1.0, -.4], [-.3, -.4], [-.6, -.18]]), mix(s.b, s.a, .45)); mark(g, s.ink, .03, [[-.6, -.16], [-.36, -.3], [-.0, -.36]]); for (let i = 0; i < 3; i++) run(g, s.ink, .045, [[-.12 + i * .11, .02], [-.1 + i * .11, .3]]); } });
@@ -204,9 +204,108 @@
       /* icicles along the top, the seam and the chute */ const ice = (x, y, w, l) => { const p = svg(`M${x},${y}L${x + w},${y}Q${x + w * .7},${y + l * .5} ${x + w * .5},${y + l}Q${x + w * .3},${y + l * .5} ${x},${y}Z`); cel(g, p, { base: '#f2fbff', shade: '#a9d6ee', sx: w * .2, sy: 0, ink: s.ink, lw: .036 }); }; for (let i = 0, x = -1.38; x < 1.24; i++) { const w = .17 + (i * 5 % 4) * .025; ice(x, -.68, w, .16 + (i * 7 % 5) * .07); x += w + (i % 3) * .05; } for (let i = 0, x = -1.14; x < .98; i++) { const w = .19 + (i * 3 % 4) * .03; ice(x, -1.95, w, .13 + (i * 7 % 5) * .05); x += w + .02; } for (const [x, l] of [[-.5, .2], [-.3, .13], [.16, .24], [.36, .14]]) ice(x, .82, .15, l);
     }
   };
+
+  /* ---------------- the three from the soap aisle ---------------- */
+  Object.assign(SHELL, { sudsy: { ink: '#0c3340', a: '#b8f7ff', b: '#4fd0e0', c: '#2088a0', led: '#ffe84d' }, wedge: { ink: '#1c380a', a: '#c4f06b', b: '#7cc232', c: '#447818', led: '#ff8a3d' }, scoop: { ink: '#3b2106', a: '#ffdf8a', b: '#f0a830', c: '#b86c10', led: '#6ef5ff' } });
+  Object.assign(BOTS, {
+    /* the ball. His bubbles are drawn apart (Art.suds), so they float straight up however he rolls */
+    sudsy(g, face) {
+      const s = SHELL.sudsy, R = .46, lw = .044;
+      /* main spherical shell */
+      const ball = oval(0, 0, R);
+      cel(g, ball, {
+        base: s.b, shade: s.c, sx: .11, sy: .13, rim: s.a, rw: .048, ink: s.ink, lw,
+        more: () => {
+          /* top panel seams */
+          mark(g, mix(s.c, s.ink, .45), .016,
+            [[-.22, -.41], [-.19, -.16]],
+            [[.24, -.39], [.2, -.16]],
+            [[.28, .12], [.25, .36]],
+            [[-.26, .12], [-.23, .36]]
+          );
+          /* brushed-chrome equator band with tiny rivets */
+          const band = svg(`M${-R - .03},.08Q0,.22 ${R + .03},.08L${R + .03},.165Q0,.305 ${-R - .03},.165Z`);
+          fill(g, band, '#b8c4d0');
+          fill(g, svg(`M${-R - .03},.125Q0,.265 ${R + .03},.125L${R + .03},.165Q0,.305 ${-R - .03},.165Z`), '#7d8a99');
+          ink(g, band, s.ink, .026);
+          for (let i = -3; i <= 3; i++) {
+            const rx = i * .12, ry = .124 + (1 - (i * i) / 14) * .065;
+            fill(g, oval(rx, ry, .018), '#eef4fa');
+            ink(g, oval(rx, ry, .018), s.ink, .012);
+          }
+          /* small vent slats on lower-right */
+          for (let i = 0; i < 3; i++) {
+            run(g, s.ink, .016, [[.17, .27 + i * .034], [.27, .25 + i * .034]]);
+          }
+          /* crisp glossy top-left highlight */
+          fill(g, curve([[-.28, -.28], [-.16, -.38], [-.06, -.35], [-.14, -.26], [-.24, -.2]]), 'rgba(255,255,255,.88)');
+          pill(g, -.02, -.39, .026, .016, -.2, 'rgba(255,255,255,.88)');
+        }
+      });
+      /* recessed LED visor */
+      visor(g, box(-.31, -.22, .58, .25, .09), -.31, -.22, .58, .25, s.ink, .03);
+      led(g, face, -.02, -.095, .52, s.led, { m: 'smirk' });
+    },
+
+    /* the ramp */
+    wedge(g, face) {
+      const s = SHELL.wedge, lw = .048;
+      /* tucked caster wheels */
+      wheel(g, -.42, .325, .09, '#9aa3b2', s.ink, .028);
+      wheel(g, .42, .305, .11, '#9aa3b2', s.ink, .028);
+      /* stubby rear antenna */
+      run(g, s.ink, .055, [[.54, -.34], [.58, -.49]]);
+      run(g, '#52623a', .022, [[.54, -.34], [.58, -.49]]);
+      fill(g, oval(.58, -.5, .03), s.ink);
+      /* main slanted ramp silhouette facing left */
+      const body = poly([[-.7, .34], [.68, .34], [.68, -.36], [.26, -.36]]);
+      cel(g, body, {
+        base: s.b, shade: s.c, sx: .12, sy: .09, rim: s.a, rw: .042, ink: s.ink, lw,
+        more: () => {
+          /* subtle side armor panel & seam */
+          fill(g, poly([[.22, .34], [.68, .34], [.68, -.36], [.48, -.36], [.28, .08]]), s.c);
+          mark(g, mix(s.c, s.ink, .45), .018, [[.28, -.36], [.02, .34]], [[.36, .08], [.68, .02]]);
+          bolt(g, .56, -.2, .026, s.a, s.ink);
+          bolt(g, .56, .2, .026, s.a, s.ink);
+          bolt(g, -.24, .22, .026, s.a, s.ink);
+          /* highlight strip along sloped front edge */
+          fill(g, poly([[-.62, .29], [.26, -.33], [.32, -.31], [-.55, .31]]), 'rgba(255,255,255,.5)');
+        }
+      });
+      /* brushed-silver front dustpan scraper lip */
+      const lip = poly([[-.74, .34], [-.5, .34], [-.44, .25], [-.66, .25]]);
+      cel(g, lip, { base: '#d8e0e8', shade: '#8d99a8', sx: .04, sy: .04, rim: '#ffffff', rw: .02, ink: s.ink, lw: .03 });
+      /* tilted visor along the sloped ramp face */
+      g.save();
+      g.translate(-.02, .01);
+      g.rotate(-.58);
+      visor(g, box(-.29, -.13, .56, .24, .06), -.29, -.13, .56, .24, s.ink, .03);
+      led(g, face, -.01, -.01, .52, s.led, { m: 'wave' });
+      g.restore();
+    },
+
+    /* the arch: drawn a little smaller than he is and then blown up, so the gap underneath is the gap things really fit in */
+    scoop(g, face) {
+      const s = SHELL.scoop, lw = .04; g.save(); g.scale(1.256, 1.256);
+      /* rubber bristles tucked inside the lower curve */
+      for (let i = 0; i < 19; i++) { const q = .3 + i / 18 * (Math.PI - .6); run(g, '#2a1c12', .028, [[-cos(q) * .4, .43 - sin(q) * .5], [-cos(q) * .35, .43 - sin(q) * .42]]); }
+      cel(g, box(-.5, -.4, .09, .14, .03), { base: '#b87620', shade: '#6e4008', sx: .02, sy: .03, ink: s.ink, lw: .026 });
+      cel(g, svg('M-.76,.36C-.81,-.08 -.48,-.43 0,-.43C.48,-.43 .81,-.08 .76,.36Q.75,.43 .66,.43L.52,.43Q.45,.42 .43,.33C.37,.04 .21,-.085 0,-.085C-.21,-.085 -.37,.04 -.43,.33Q-.45,.42 -.52,.43L-.66,.43Q-.75,.43 -.76,.36Z'), {
+        base: s.b, shade: s.c, sx: .07, sy: .08, rim: s.a, rw: .04, ink: s.ink, lw, more: () => {
+          mark(g, mix(s.c, s.ink, .42), .018, [[-.6, -.17], [-.4, .1]], [[.6, -.17], [.4, .1]], [[-.75, .16], [-.46, .24]], [[.75, .16], [.46, .24]]);
+          ink(g, svg('M-.47,.34C-.4,.02 -.22,-.125 0,-.125C.22,-.125 .4,.02 .47,.34'), '#a35f10', .035);
+          for (const [x, y, r] of [[-.62, .03, .024], [.62, .03, .024], [-.6, .33, .028], [.6, .33, .028]]) bolt(g, x, y, r, s.a, s.ink);
+          fill(g, curve([[-.62, -.12], [-.5, -.26], [-.34, -.35], [-.38, -.29], [-.52, -.18], [-.6, -.06]]), 'rgba(255,255,255,.68)');
+        }
+      });
+      const v = svg('M-.36,-.33Q0,-.41 .36,-.33Q.4,-.22 .33,-.13Q0,-.17 -.33,-.13Q-.4,-.22 -.36,-.33Z'); visor(g, v, -.38, -.39, .76, .26, s.ink, .026);
+      inside(g, v, () => led(g, face, 0, -.255, .46, s.led, { m: 'smirk' })); g.restore();
+    }
+  });
+  Art.suds = () => make('suds', .5, .5, g => { for (const [x, y, r] of [[.09, .1, .1], [-.08, -.06, .064]]) { fill(g, oval(x, y, r), 'rgba(210,252,255,.72)'); ink(g, oval(x, y, r), '#4aa8be', .022); pill(g, x - r * .32, y - r * .32, r * .28, r * .18, -.6, 'rgba(255,255,255,.95)'); } }, .06, 200);
   Object.assign(K.bots, BOTS);
   /* how far each one sticks out of his hit box, and how finely he is painted */
-  const PAD = { mini: .27, sweeper: .22, max: .12, fan: .2, upright: .12, wetvac: .14, hover: .26, scrap: .3, scrapbare: .3, bigvac: .34, diver: .36, mower: .5, octo: .3, promo: .46, rideon: .24, icer: .14 }, FINE = { mini: 200, sweeper: 200, max: 180, fan: 170, hover: 190, scrap: 180, scrapbare: 180, diver: 190, mower: 180 };
+  const PAD = { mini: .27, sweeper: .22, max: .12, fan: .2, upright: .12, wetvac: .14, hover: .26, scrap: .3, scrapbare: .3, bigvac: .34, diver: .36, mower: .5, octo: .3, promo: .46, rideon: .24, icer: .14, sudsy: .12, wedge: .24, scoop: .16 }, FINE = { sudsy: 200, wedge: 190, scoop: 190, mini: 200, sweeper: 200, max: 180, fan: 170, hover: 190, scrap: 180, scrapbare: 180, diver: 190, mower: 180 };
   // The rigid parts are the bumpers, chassis and cabs. Whiskers, antennae,
   // hoses and exhaust sit in front of them and can safely flex past a shot.
   function chassis(g, k, w, h) {

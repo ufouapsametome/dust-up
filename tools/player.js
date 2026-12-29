@@ -5,7 +5,7 @@ const { STEP, SLING, BUNNY, BOT, KIND } = Sim;
 let s0 = 1; const rnd = () => { s0 = (s0 + 0x6D2B79F5) | 0; let t = Math.imul(s0 ^ s0 >>> 15, 1 | s0); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.283185 * rnd());
 const pick = a => a[Math.floor(rnd() * a.length)];
-const SW = new Set(['switch', 'faucet', 'pause', 'buzzer', 'cloud', 'poles', 'cannon', 'ignite']);
+const SW = new Set(['switch', 'faucet', 'pause', 'buzzer', 'cloud', 'poles', 'cannon', 'ignite', 'bell', 'tome']);
 /* where a throw at this angle and strength passes: [closest distance to the target, when] */
 function arc(lv, kind, a, d, tx, ty, R) {
   const v = Sim.speedFor(kind, d, lv), dx = -Math.cos(a) * d, dy = -Math.sin(a) * d;
@@ -18,10 +18,10 @@ function targets(sim) {
   const up = T.slice();
   for (const o of sim.items) {
     if (o.dead) continue; const p = o.body.getPosition(); const near = up.some(t => Math.hypot(t[0] - p.x, t[1] - p.y) < 3.2);
-    if (o.k === 'balloon') T.push([p.x, p.y, 3, o, 'balloon']); else if (o.k === 'rim' && o.driven) T.push([p.x, p.y, 6, o, 'hub']); else if (o.k === 'tnt' || o.k === 'dam') T.push([p.x, p.y, 3.5, o, 'bang']); else if (sim.vent && sim.vent.plug === o && !sim.vent.on) T.push([p.x, p.y, 5, o, 'plug']); else if (o.weak) T.push([p.x, p.y, 3, o, 'weak']); else if (o.k === 'dock' || o.k === 'satellite') T.push([p.x, p.y, 2.5, o, 'dock']); else if (o.k === 'plug') T.push([p.x, p.y, 5, o, 'plug']); else if (o.k === 'window') T.push([p.x, p.y, 3, o, 'window']);
+    if (o.spec.key) T.push([p.x, p.y, 5, o, 'key']); else if (o.spec.aim) { const q = o.spec.at2 ? o.body.getWorldPoint({ x: o.spec.at2[0], y: o.spec.at2[1] }) : p; T.push([q.x, q.y, o.spec.aim * 2, o.spec.at2 ? null : o, 'aim']); } else if (o.k === 'balloon') T.push([p.x, p.y, 3, o, 'balloon']); else if (o.k === 'rim' && o.driven) T.push([p.x, p.y, 6, o, 'hub']); else if (o.k === 'tnt' || o.k === 'dam') T.push([p.x, p.y, 3.5, o, 'bang']); else if (sim.vent && sim.vent.plug === o && !sim.vent.on) T.push([p.x, p.y, 5, o, 'plug']); else if (o.weak) T.push([p.x, p.y, 3, o, 'weak']); else if (o.k === 'dock' || o.k === 'satellite') T.push([p.x, p.y, 2.5, o, 'dock']); else if (o.k === 'plug') T.push([p.x, p.y, 5, o, 'plug']); else if (o.k === 'window') T.push([p.x, p.y, 3, o, 'window']);
     else if (o.sw && SW.has(o.style) && !o.down) T.push([p.x, p.y, 3, o, 'switch']); else if (o.k === 'pip' && !o.sprung) T.push([p.x, p.y, 2, o, 'seed']); else if (!o.fixed && !o.still && near) T.push([p.x, p.y, 0.5, o, 'item']); else if (o.k === 'superball' || o.k === 'bowling' || o.k === 'boulder' || o.k === 'kernel') T.push([p.x, p.y, 1, o, 'ball']);
   }
-  for (const r of sim.ropes || []) if (!r.cut) T.push([(r.a[0] + (r.x || r.a[0])) / 2, (r.a[1] + (r.y || r.a[1] - 1)) / 2, 1, r, 'rope']);
+  for (const r of sim.ropes || []) if (!r.cut) T.push([(r.a[0] + (r.x || r.a[0])) / 2, (r.a[1] + (r.y || r.a[1] - 1)) / 2, r.key ? 5 : 1, r, 'rope']);
   return T;
 }
 function choose(sim, lv, o) {

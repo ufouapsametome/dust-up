@@ -133,8 +133,8 @@
     boot() { [392, 523, 659, 784].forEach((f, i) => tone(f, f, .09, .09, 'square', i * .09)); }, roll() { puff(300, 240, .7, .2, 'lowpass'); tone(130, 150, .7, .05, 'sawtooth', 0, fx, .1); },
     purr() { for (let i = 0; i < 60; i++) { const v = Math.sin((i + 1) / 61 * Math.PI); puff(340, 260, .032, 1.1 * v, 'bandpass', 1.1, i * .045); puff(150, 110, .034, .9 * v, 'lowpass', 1, i * .045); } }, mew() { voice([[0, 520], [.12, 760], [.3, 700], [.46, 470]], ['ee', 'ah'], .16, 0, { size: .8, type: 'sawtooth', dep: .02 }); },
     page() { puff(2600, 900, .16, .16, 'bandpass', .8); },
-    /* the first bars of the Dust-Up tune, big for a win and droopy for a loss */
-    win() { sting('win', S.won); }, lose() { sting('lose', S.lost); },
+    /* how it went: a horn section's flourish for a win, one for each campaign (c is which), and something droopy for a loss */
+    win(c) { sting(WINS[c] || 'win', S.won); }, lose() { sting('lose', S.lost); },
     won() { [[0, 72], [.14, 69], [.28, 72], [.42, 74], [.6, 72], [.78, 77], [.92, 81], [1.08, 84]].forEach(([t, m]) => { tone(hz(m), hz(m), t > 1 ? .6 : .3, .17, 'triangle', t); tone(hz(m - 12), hz(m - 12), .28, .08, 'sine', t); }); [[0, 53], [.28, 57], [.6, 55], [.78, 53], [1.08, 53]].forEach(([t, m]) => tone(hz(m), hz(m), .3, .2, 'triangle', t)); },
     lost() { [[0, 72], [.2, 69], [.42, 71], [.66, 68], [.94, 65]].forEach(([t, m], i) => { tone(hz(m - 12), hz(m - 12) * (i === 4 ? .94 : .985), i === 4 ? .6 : .3, .17, 'triangle', t); }); },
     ui() { tone(520, 760, .05, .12, 'triangle'); },
@@ -172,24 +172,38 @@
   };
 
   /* ---------- the soundtrack ----------
-     One recording for every place, composed and played by tools/music and kept in js/music as a script each, because a page inside an Android app cannot read its own files any other way.
-     A recording is exactly one turn of its loop, with a quarter of a second more at either end, so the seam falls in the middle of something that sounds the same on both sides. */
-  const PRE = .25, RATE = 48000, shelf = new Map(), waiting = {}; let deck = null;
-  function tape(name, len, data) { const w = waiting[name]; if (!w) return; delete waiting[name]; const s = atob(data), n = s.length, d = new Uint8Array(n); for (let i = 0; i < n; i++) d[i] = s.charCodeAt(i); ac.decodeAudioData(d.buffer, b => { b.turn = len / RATE; w.ok(b); }, () => w.no()); }
+     One recording for every place, one for each campaign's map and the theme song, composed and played by tools/music and kept in js/music as a script each, because a page inside an Android app cannot read its own files any other way.
+     A recording is exactly one turn of its loop, with a quarter of a second more at either end, so the seam falls in the middle of something that sounds the same on both sides.
+     A tune is about three minutes long and a level is not, so a tune that comes back picks up at the bar where it was left, not at the top. Over a few levels the whole of it gets heard, the breaks and solos too. */
+  const PRE = .25, RATE = 48000, ROOM = 300, shelf = new Map(), waiting = {}, long = {}, left = {}; let deck = null;
+  const WINS = ['win', 'win_far', 'win_tide', 'win_tv', 'win_yard', 'win_fridge'], short = k => k === 'lose' || k.startsWith('win');      // the stings: three seconds each, all kept ready
+  function tape(name, len, data, bar) { const w = waiting[name]; if (!w) return; delete waiting[name]; const s = atob(data), n = s.length, d = new Uint8Array(n); for (let i = 0; i < n; i++) d[i] = s.charCodeAt(i); ac.decodeAudioData(d.buffer, b => { b.turn = len / RATE; b.bar = bar || 0; w.ok(b); }, () => w.no()); }
   function load(name) {
     if (shelf.has(name)) { const p = shelf.get(name); shelf.delete(name); shelf.set(name, p); return p; }
     const p = new Promise((ok, no) => { waiting[name] = { ok, no }; const el = document.createElement('script'); el.src = `js/music/${name}.js`; el.onload = () => el.remove(); el.onerror = () => { el.remove(); delete waiting[name]; no(); }; document.head.appendChild(el); });
-    shelf.set(name, p); p.catch(() => shelf.delete(name)); for (const k of shelf.keys()) if (shelf.size > 4 && k !== 'win' && k !== 'lose' && k !== name) { shelf.delete(k); break; }               // two or three at a time is plenty to keep in memory
+    shelf.set(name, p); p.then(b => { long[name] = b.duration; tidy(name); }, () => shelf.delete(name));
     return p;
   }
-  function stop(t = .5) { if (!deck) return; const { s, g } = deck, n = ac.currentTime; deck = null; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(0, n + t); try { s.stop(n + t + .05); } catch (e) { /* it had stopped */ } }
+  /* Music that is ready to play takes a lot of memory (a three-minute tune is about 70 MB), so only ROOM seconds of it are kept: as a rule the tune of the place being played and the tune of its map.
+     The one that was used longest ago goes first. Whatever is playing, wanted or just loaded stays, and so do the two short ones for winning and losing. */
+  function tidy(keep) { let sum = 0; for (const k of shelf.keys()) if (!short(k)) sum += long[k] || 0; for (const k of [...shelf.keys()]) { if (sum <= ROOM) break; if (short(k) || k === keep || k === want || deck && deck.name === k) continue; sum -= long[k] || 0; shelf.delete(k); } }
+  const where = () => deck ? (deck.off + Math.max(0, ac.currentTime - deck.t0)) % deck.turn : 0;      // how far into its loop the tune on the deck is, in seconds
+  function stop(t = .5) { if (!deck) return; const { s, g, name } = deck, n = ac.currentTime; left[name] = where(); deck = null; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(0, n + t); try { s.stop(n + t + .05); } catch (e) { /* it had stopped */ } }
   function play(name) {
     want = name; if (!ac) return; tick(); if (!name || !on.music) { stop(); song = null; return; } if (song === name) return; song = name;
-    load(name).then(b => { if (want !== name || song !== name || deck && deck.name === name) return; stop(.6); const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + .03; s.buffer = b; s.loop = true; s.loopStart = PRE; s.loopEnd = PRE + b.turn; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .25); s.connect(g); g.connect(mus); s.start(t, PRE); deck = { name, s, g }; }).catch(() => { if (song === name) song = null; });
+    load(name).then(b => {
+      if (want !== name || song !== name || deck && deck.name === name) return; stop(.6); const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + .03;
+      let off = name.startsWith('mac_') ? 0 : left[name] || 0; if (b.bar) off = Math.round(off / b.bar) * b.bar; if (!(off > 0 && off < b.turn - 1)) off = 0;                                     // back in on the nearest bar line
+      s.buffer = b; s.loop = true; s.loopStart = PRE; s.loopEnd = PRE + b.turn; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (off ? .4 : .25)); s.connect(g); g.connect(mus); s.start(t, PRE + off); deck = { name, s, g, t0: t, off, turn: b.turn };
+    }).catch(() => { if (song === name) song = null; });
   }
-  /* how it went, in a bar and a half. Whatever is playing steps back for it */
-  function sting(name, other) { if (!shelf.has(name)) { other(); load(name).catch(() => {}); return; } let did = 0; const late = setTimeout(() => { if (!did++) other(); }, 160); load(name).then(b => { if (did++) return; clearTimeout(late); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = .62; s.connect(g); g.connect(fx); s.start(); }).catch(() => {}); }
-  function tick() { if (!timer) timer = setInterval(breathe, 90); if (!shelf.has('win')) for (const k of ['win', 'lose']) load(k).catch(() => {}); }
+  /* how it went, in a bar and a half. Whatever is playing steps back for it.
+     LOUD puts the loudest moment of a sting about 1 dB under the level the music plays at during a level, measured at the speaker by tools/loud.js (up to 7.5 it was .62, which came out 7 dB over the music).
+     It follows the music volume, so the two stay matched; with the music off it stays where it is. */
+  const LOUD = .25;
+  function sting(name, other) { if (!shelf.has(name)) { other(); load(name).catch(() => {}); return; } let did = 0; const late = setTimeout(() => { if (!did++) other(); }, 160); load(name).then(b => { if (did++) return; clearTimeout(late); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = LOUD * (on.music || 1); s.connect(g); g.connect(fx); s.start(); rang = name; }).catch(() => {}); }
+  let rang = null;
+  function tick() { if (!timer) timer = setInterval(breathe, 90); if (!shelf.has('lose')) for (const k of [...WINS, 'lose']) load(k).catch(() => {}); }
 
   /* ---------- the sound of each room ---------- */
   const BEDS = {}, BITS = {}; let nextBit = 0;                           // sound2.js adds the newer places
@@ -230,13 +244,13 @@
 
   const glide = (g, v) => { if (ac) { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(v, ac.currentTime, .06); } };
   window.Sound = {
-    start, song: play, room: ambience,
-    go(name, ...a) { if (ac && on.sfx && ac.state === 'running') S[name](...a); },
+    start, song: play, room: ambience, ready(name) { if (ac && on.music) load(name).catch(() => {}); },      // ready: a tune that may be wanted in a moment
+    go(name, ...a) { if (ac && on.sfx && ac.state === 'running') { try { S[name](...a); } catch (e) { console.error('a sound was skipped:', name, e.message); } } },      // 8.4: a sound that cannot be made must never stop the game
     set(k, v) { on[k] = +v || 0; if (ac) { if (k === 'music') { glide(mus, on.music * MUS); if (on.music ? !song : song) { const w = want; play(w); want = w; } } else { glide(fx, on.sfx); glide(air, on.sfx * AIR); } } },
     duck(v) { if (ac && on.music) glide(mus, (v ? DUCK : MUS) * on.music); if (ac && on.sfx) glide(air, (v ? AIR * .3 : AIR) * on.sfx); },
     sleep() { if (ac && ac.state === 'running') ac.suspend().catch(() => {}); },
     wake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}); },
-    tape, get names() { return Object.keys(S); }, get playing() { return deck && deck.name; },
+    tape, get names() { return Object.keys(S); }, get playing() { return deck && deck.name; }, get at() { return where(); }, get from() { return deck ? deck.off : 0; }, get kept() { return [...shelf.keys()]; }, get rang() { return rang; },
     kit: { tone, puff, voice, hz, rand, HIT, BREAK, S, BEDS, BITS, PITCH, SIZE, get mus() { return mus; }, get fx() { return fx; }, get ac() { return ac; } }
   };
 })();

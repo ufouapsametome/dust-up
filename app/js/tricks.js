@@ -87,7 +87,10 @@
     octo:    { w: 3.80, h: 3.20, hp: 46,  min: 2.6, density: 0.40, score: 20000, cap: 9, wet: 1, chief: 1, wind: { len: 6.0, push: 24, at: -0.5 }, x: 1 },
     promo:   { w: 2.50, h: 3.30, hp: 17,  min: 2.2, density: 0.80, score: 20000, cap: 9, more: 2, chief: 1, x: 1 },
     rideon:  { w: 3.60, h: 2.40, hp: 28,  min: 2.0, density: 0.85, score: 20000, cap: 6, drive: 0.8, chief: 1, x: 1 },
-    icer:    { w: 2.80, h: 4.00, hp: 40,  min: 2.4, density: 1.10, score: 20000, cap: 9, chief: 1, x: 1 }
+    icer:    { w: 2.80, h: 4.00, hp: 40,  min: 2.4, density: 1.10, score: 20000, cap: 9, chief: 1, x: 1 },
+    sudsy:   { w: 0.96, h: 0.96, hp: 2.2, min: 0.65, density: 0.78, score: 2000 },                  // a ball: knock him over and he bowls into whoever is next
+    wedge:   { w: 1.44, h: 0.84, hp: 3.4, min: 0.85, density: 2.20, score: 2500 },                  // a heavy ramp with a plate on it: low shots skip up and over (Sim.glance)
+    scoop:   { w: 1.96, h: 1.08, hp: 3.6, min: 0.85, density: 0.92, score: 3000 }                   // an arch, with room for a little one or a seed underneath
   });
   Object.assign(BUNNY, {
     squelch: { r: 0.48, density: 1.30, power: 'jet', bounce: 0.10, roll: 0.10 },
@@ -110,6 +113,14 @@
   X.shape.promo = (body, f, w, h) => { const y = h / 2 - SK; body.createFixture(new pl.Box(w / 2 - SK, 0.3, V(0, -y + 0.3)), { ...f, density: 1.5 }); body.createFixture(new pl.Box(w * 0.42, h / 2 - 0.32, V(0, 0.3)), f); };
   X.shape.rideon = (body, f, w, h) => { const y = h / 2 - SK; body.createFixture(new pl.Polygon([V(-w / 2 + 0.1, -y), V(w / 2 - 0.3, -y), V(w / 2 - SK, -y + 0.5), V(w / 2 - 0.1, -y + 1.15), V(-w / 2 + SK, -y + 0.95), V(-w / 2 + SK, -y + 0.3)]), { ...f, density: 1.0 }); body.createFixture(new pl.Box(0.5, h / 2 - 0.55, V(0.55, 0.5)), { ...f, density: 0.5 }); };
   X.shape.icer = (body, f, w, h) => { const y = h / 2 - SK; body.createFixture(new pl.Box(w / 2 - SK, h / 2 - SK), f); };
+
+  X.shape.sudsy = (body, f, w) => { body.createFixture(new pl.Circle(w / 2 - SK), { density: f.density, friction: 0.22, restitution: 0.42 }); };
+  X.shape.wedge = (body, f, w, h) => { const x = w / 2 - SK, y = h / 2 - SK; body.createFixture(new pl.Polygon([V(-x, -y), V(x, -y), V(x, y), V(x * 0.36, y)]), { density: f.density, friction: 0.38, restitution: 0.16 }); };
+  /* two legs and a bridge. The gap is 0.66 high, 0.78 wide at the top and 1.08 at the floor */
+  X.shape.scoop = (body, f, w, h) => {
+    const x = w / 2 - SK, y = h / 2 - SK, leg = { ...f, density: f.density * 1.15 }; for (const s of [-1, 1]) { const L = [V(-x * s, -y), V(-x * 0.56 * s, -y), V(-x * 0.40 * s, y * 0.3), V(-x * 0.84 * s, y * 0.45)]; body.createFixture(new pl.Polygon(s > 0 ? L : L.reverse()), leg); }
+    body.createFixture(new pl.Polygon([V(-x * 0.8, y * 0.24), V(x * 0.8, y * 0.24), V(x * 0.42, y), V(-x * 0.42, y)]), f);
+  };
 
   /* ---------------- water ---------------- */
   /* how well a thing holds up in the water for its size: hollow is good, full of electronics is not */
@@ -178,9 +189,21 @@
     while (q.length) touching(q.pop(), u => { if ((u.type === 'item' || u.type === 'bot') && !ok.has(u) && !u.fixed && !u.dead) { ok.add(u); q.push(u); } });
     const hang = (o, up, T, g) => {
       if (!up) { if (o.hangT) { o.hangT = 0; if (o.fell) { o.fell = 0; } o.body.setGravityScale(1); } return; }
-      if (!o.hangT) { if (o.type !== 'bunny' && !s.shots) return; o.hangT = t; o.fell = 0; o.body.setGravityScale(0); s.events.push({ e: 'hang', id: o.id, x: o.body.getPosition().x, y: o.body.getPosition().y, bot: o.type === 'bot', bunny: o.type === 'bunny' }); }
+      if (!o.hangT) {
+        if (o.type !== 'bunny' && !s.shots) return;
+        const p = o.body.getPosition();
+        /* The kick down on "!" makes a little bounce. If that starts another hang, the bounce feeds itself.
+           A bunny must clear her last "!" by one body width before she can run on air again. */
+        if (o.lastNotice && hypot(p.x - o.lastNotice.x, p.y - o.lastNotice.y) < 2 * o.r) return;
+        o.hangT = t; o.fell = 0; o.body.setGravityScale(0); s.events.push({ e: 'hang', id: o.id, x: p.x, y: p.y, bot: o.type === 'bot', bunny: o.type === 'bunny' });
+      }
       const v = o.body.getLinearVelocity(); if (t - o.hangT < T) { const k = o.type === 'bunny' ? 1 : 0.93; o.body.setAwake(true); o.body.setLinearVelocity(V(v.x * k, v.y * 0.7)); o.body.setAngularVelocity(o.body.getAngularVelocity() * 0.93); }
-      else if (!o.fell) { o.fell = 1; o.body.setGravityScale(g); o.body.setLinearVelocity(V(v.x, -2)); s.events.push({ e: 'notice', id: o.id, x: o.body.getPosition().x, y: o.body.getPosition().y, bot: o.type === 'bot' }); }
+      else if (!o.fell) {
+        o.fell = 1; o.body.setGravityScale(g); o.body.setLinearVelocity(V(v.x, -2));
+        const p = o.body.getPosition();
+        if (o.type === 'bunny') o.lastNotice = { x: p.x, y: p.y };
+        s.events.push({ e: 'notice', id: o.id, x: p.x, y: p.y, bot: o.type === 'bot' });
+      }
     };
     for (const o of L) hang(o, !ok.has(o), NOTICE, 1.7);
     for (const b of s.bunnies) { if (b.sling || b.inside || b.touchT < 0 || b.well || b.swing || b.slam || b.pound || b.trick || b.stuck || b.k === 'glint' || b.k === 'tuft') continue; let on = false; touching(b, u => { if (u.type !== 'bunny') on = true; }); hang(b, !on && t - b.touchT > 0.15 && b.body.getLinearVelocity().y < 1.5, 0.6, 1.5); }
@@ -360,10 +383,10 @@
 
   Object.assign(GOALS, {
     skip: { ok: (s, n) => (s.stat.skips || 0) >= n, say: n => n === 1 ? 'Skip a bunny off the water and win' : `Skip one bunny ${['', '', 'twice', 'three times', 'four times'][n]} and win` },
-    dunk: { ok: (s, n) => (s.stat.dunked || 0) >= n, say: n => `Put ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} in the water and win` },
-    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the tap', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer', cloud: 'Win without making it rain', poles: 'Win without flipping the magnets', cannon: 'Win without firing the cannon', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
-    caught: { ok: s => !!s.stat.caught, say: () => 'Hit a robot while time is stopped' },
-    fallow: { ok: s => !s.stat.grown, say: () => 'Win without growing a thing' },
+    dunk: { ok: (s, n) => (s.stat.dunked || 0) >= n, say: n => `Get ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} wet and win` },
+    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the tap. Hands off her', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer. No toys', cloud: 'Win without a golden shower', poles: 'Win without switch-hitting the magnets', cannon: 'Win without shooting the cannon’s load', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
+    caught: { ok: s => !!s.stat.caught, say: () => 'Nail a robot while time is stopped' },
+    fallow: { ok: s => !s.stat.grown, say: () => 'Win without growing anything. Stay soft' },
     harvest: { ok: (s, n) => (s.stat.grown || 0) >= n, say: n => `Sprout ${['', 'a seed', 'two seeds', 'three seeds', 'four seeds'][n]} and win` },
     cut: { ok: (s, n) => (s.stat.cut || 0) >= n, say: n => `Snap ${['', 'a rope', 'two ropes', 'three ropes'][n]} and win` },
     neatly: { ok: (s, n) => (s.stat.unpin || 0) <= n, say: n => n === 0 ? 'Win with everything still pinned up' : `Win and knock down no more than ${['', 'one thing', 'two things'][n]}` }

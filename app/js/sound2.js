@@ -15,7 +15,7 @@
     boat: () => { BREAK.wood(); tone(120, 60, .3, .5); }, raft: () => BREAK.wood(), cork: () => { tone(300, 1100, .06, .4, 'triangle'); puff(2000, 500, .08, .5); }, hay: () => { for (let i = 0; i < 4; i++) puff(rand(1500, 3200), 900, .12, .28, 'bandpass', .7, i * .03); }, iron: () => HIT.iron(1), brick: () => { puff(620, 160, .2, .7, 'lowpass'); for (let i = 0; i < 4; i++) puff(rand(500, 1400), 300, .05, .4, 'lowpass', 1, i * .04); },
     gourd: () => { puff(700, 160, .2, .8, 'lowpass'); tone(200, 60, .2, .4); puff(1800, 500, .1, .4, 'bandpass', 1, .04); }, vine: () => { puff(1600, 500, .14, .5, 'bandpass', 1.2); }, shroom: () => { tone(420, 90, .2, .4); puff(500, 200, .14, .5, 'lowpass'); }, veg: () => { puff(2300, 800, .07, .7, 'bandpass', 2); tone(320, 140, .08, .3, 'triangle'); }, magnet: () => { HIT.metal(1); tone(90, 50, .3, .4); }, pip: () => puff(1500, 600, .08, .3)
   });
-  const as = { octo: 'wetvac', promo: 'upright', rideon: 'wetvac', icer: 'bigvac', diver: 'mini', mower: 'scrap' }; for (const n of ['out', 'down', 'laugh']) { const f = S[n]; S[n] = k => f(as[k] || k); }
+  const as = { octo: 'wetvac', promo: 'upright', rideon: 'wetvac', icer: 'bigvac', diver: 'mini', mower: 'scrap', sudsy: 'mini', wedge: 'sweeper', scoop: 'max' }; for (const n of ['out', 'down', 'laugh']) { const f = S[n]; S[n] = k => f(as[k] || k); }
 
   const bub = (n, f0, f1, v, bus) => { for (let i = 0; i < n; i++) { const f = rand(f0, f1); tone(f, f * rand(1.5, 2.2), rand(.04, .09), v, 'sine', i * rand(.03, .08), bus); } };
   Object.assign(S, {
@@ -27,6 +27,9 @@
     /* time */
     rerun() { tone(1400, 300, .18, .12, 'sawtooth'); puff(3000, 900, .16, .3, 'bandpass', 3); S.say('rerun', 'hup'); }, again() { for (let i = 0; i < 5; i++) tone(500 + i * 170, 520 + i * 170, .04, .09, 'square', i * .035); puff(4200, 2200, .2, .2, 'highpass'); voice([[0, 480], [.09, 740], [.34, 880], [.46, 700]], ['eh', 'ee'], .07, .16, { size: 1 }); },
     freeze() { tone(1200, 60, .34, .22, 'sawtooth'); puff(2400, 200, .3, .3, 'bandpass', 2); tone(988, 988, .5, .06, 'sine', .3); }, thaw() { tone(60, 900, .26, .16, 'sawtooth'); puff(300, 2600, .24, .3, 'bandpass', 1.6); }, hang() { tone(680, 1180, .22, .1, 'triangle'); tone(1360, 2360, .2, .03, 'sine', .02); }, notice() { tone(1500, 160, .5, .16, 'triangle'); tone(1700, 1650, .05, .14, 'square'); },
+    /* clockwork: a bell worth ringing, a chain running over its wheels, points going over, a book pushed home, a lid coming down */
+    bell() { for (const [f, v, l] of [[1318, .125, 1.7], [2637, .05, 1.1], [3950, .032, .6], [1980, .032, .9]]) tone(f, f * .999, l, v, 'sine'); puff(5200, 3600, .02, .3, 'highpass'); }, rattle() { for (let i = 0; i < 7; i++) { const f = rand(1500, 2300); tone(f, f * .97, .04, .15, 'triangle', i * .055); puff(rand(2400, 3400), 1500, .035, .6, 'bandpass', 3, i * .055); } puff(260, 150, .4, .6, 'lowpass'); },
+    points() { HIT.wood(.4); tone(620, 300, .06, .2, 'triangle', .05); tone(1240, 1240, .1, .06, 'sine', .06); }, book() { puff(420, 170, .13, .8, 'lowpass'); puff(2600, 900, .12, .12, 'bandpass', .8); tone(150, 84, .12, .4, 'sine'); tone(780, 760, .05, .1, 'square', .14); },
     stomp(n) { tone(58, 26, .9, .4); puff(220, 60, .6, .42, 'lowpass'); puff(900, 300, .12, .2); if (n % 3 === 0) S.mew(); }, buzzer() { for (const f of [174, 220, 233]) tone(f, f, .55, .1, 'sawtooth'); }, trap() { tone(500, 160, .09, .3, 'triangle'); puff(1800, 500, .07, .6); HIT.wood(.5); }, more() { [523, 659, 784, 1047, 1319].forEach((f, i) => { tone(f, f, .16, .1, 'square', i * .06); tone(f * 1.5, f * 1.5, .16, .05, 'square', i * .06); }); puff(6000, 4000, .5, .14, 'highpass', 1, .3); }, applause() { S.clap(); },
     clap() { for (let i = 0; i < 70; i++) puff(rand(900, 2600), rand(700, 1600), .025, .85 * Math.sin((i + 1) / 71 * Math.PI), 'bandpass', 1.4, i * .035 + rand(0, .03)); }, giggle() { voice([[0, 700], [.08, 900], [.12, 640], [.2, 940], [.26, 660], [.34, 980], [.42, 700]], 'ee', .22); }, dong() { for (const [f, v] of [[196, .3], [392, .12], [523, .1], [784, .05]]) tone(f, f * .998, 2.2, v, 'triangle'); },
     /* green things */
@@ -39,14 +42,17 @@
   });
 
   /* ---------------- trains, cannons, rockets and a volcano ---------------- */
-  Object.assign(HIT, { frost: v => { HIT.glass(v * .8); puff(900, 500, .05, v * .7, 'bandpass', 2); }, skin: v => { tone(rand(180, 240), 420, .09, v * .5, 'triangle'); } });
-  Object.assign(BREAK, { frost: () => { BREAK.glass(); puff(700, 240, .16, .5, 'lowpass'); for (let i = 0; i < 4; i++) tone(rand(1700, 3600), rand(1500, 3000), .06, .07, 'triangle', i * .035); }, skin: () => { puff(5200, 900, .05, .9, 'bandpass', .7); tone(880, 120, .07, .3, 'square'); } });
+  Object.assign(HIT, { frost: v => { HIT.glass(v * .8); puff(900, 500, .05, v * .7, 'bandpass', 2); }, skin: v => { tone(rand(180, 240), 420, .09, v * .5, 'triangle'); }, cloth: v => { puff(520, 180, .09, v * 1.1, 'lowpass'); tone(rand(110, 140), 70, .08, v * .5); } });
+  Object.assign(BREAK, { frost: () => { BREAK.glass(); puff(700, 240, .16, .5, 'lowpass'); for (let i = 0; i < 4; i++) tone(rand(1700, 3600), rand(1500, 3000), .06, .07, 'triangle', i * .035); }, skin: () => { puff(5200, 900, .05, .9, 'bandpass', .7); tone(880, 120, .07, .3, 'square'); }, cloth: () => { for (let i = 0; i < 6; i++) puff(rand(1800, 3200), 900, .03, .4, 'bandpass', 1.6, i * .028); puff(420, 140, .16, .5, 'lowpass'); } });
+  Object.assign(HIT, { china: v => { tone(rand(2600, 3100), 2500, .16, v * .3, 'sine'); }, fruit: v => { puff(620, 200, .07, v, 'lowpass'); tone(rand(230, 270), 150, .07, v * .6, 'triangle'); } });
+  Object.assign(BREAK, { china: () => { puff(4600, 3000, .12, .22, 'highpass'); for (let i = 0; i < 5; i++) tone(rand(2300, 4600), rand(2100, 4200), rand(.06, .22), .08, 'sine', i * .022 * rand(.6, 1.5)); }, fruit: () => { puff(900, 240, .16, .5, 'lowpass'); tone(320, 120, .12, .3, 'triangle'); } });
   Object.assign(S, {
     fuse() { for (let i = 0; i < 9; i++) puff(rand(3200, 6400), 3000, .05, .22, 'bandpass', 3, i * .045); }, cannon() { tone(92, 28, .7, .75); puff(420, 60, .6, .95, 'lowpass'); puff(2600, 500, .14, .5); tone(260, 60, .1, .4, 'square'); },
     bang() { tone(120, 30, .55, .7); puff(1400, 90, .55, .9, 'lowpass'); puff(4600, 900, .16, .5, 'highpass'); for (let i = 0; i < 5; i++) puff(rand(700, 2400), 400, .05, .3, 'bandpass', 2, .08 + i * .05); },
     countdown() { for (let i = 0; i < 3; i++) { tone(740, 740, .1, .16, 'square', i * .26); tone(370, 370, .12, .1, 'triangle', i * .26); } }, thrust() { puff(260, 900, .75, .8, 'lowpass', .7); puff(1900, 700, .7, .34, 'bandpass', .6); tone(58, 88, .75, .4, 'sawtooth'); },
     flood() { puff(300, 1100, 1.9, .8, 'lowpass', .6); puff(2600, 700, 1.6, .36, 'bandpass', .5, .1); tone(70, 40, 1.4, .4); bub(9, 160, 420, .12); }, rumble() { for (let i = 0; i < 9; i++) tone(rand(34, 52), rand(28, 40), .22, .5, 'sine', i * .13); puff(110, 70, 1.5, .8, 'lowpass', .8); },
     tense() { for (let i = 0; i < 3; i++) { tone(98, 98, .5, .2, 'sawtooth', i * .42, K.fx, .12); tone(103.8, 103.8, .5, .12, 'triangle', i * .42, K.fx, .12); } puff(300, 900, 1.3, .1, 'bandpass', 2); },
+    slush(r) { puff(520 - r * 140, 160, .2, .26 + r * .2, 'lowpass', .8); tone(70 - r * 14, 34, .2, .12 + r * .14); },
     spew() { puff(240, 1300, .28, .5, 'lowpass', .7); tone(90, 220, .16, .3); puff(3000, 1400, .1, .16, 'highpass'); }, unbolt() { const f = 620; tone(f, f, .5, .3, 'triangle'); tone(f * 1.58, f * 1.56, .4, .18); tone(f * 2.71, f * 2.7, .3, .1); tone(150, 60, .3, .4); tone(420, 230, .9, .1, 'sawtooth', .18); puff(1800, 1200, .06, .5, 'bandpass', 3); }
   });
 
@@ -63,5 +69,34 @@
     toons(n, a) { if (n % 3 === 0) { tone(400, 1200, .14, .05, 'triangle', 0, a); tone(1200, 500, .16, .05, 'triangle', .15, a); } else chirp(rand(2200, 2900), 3, a); return rand(4, 9); }, noon(n, a) { if (n % 3 === 0) { tone(1500, 700, 1.1, .03, 'sawtooth', 0, a, .1); } else for (let i = 0; i < 4; i++) tone(420, 400, .03, .05, 'triangle', i * .2, a); return rand(6, 12); }, late(n, a) { if (n % 4 === 1) { tone(65, 65, 1.4, .1, 'sawtooth', 0, a, .2); tone(69, 69, 1.4, .08, 'sawtooth', 0, a, .2); } else for (let i = 0; i < 5; i++) puff(rand(2000, 5000), 1800, .012, .2, 'highpass', 1, rand(0, 1.4), a); return rand(2, 5); }, show(n, a) { if (n % 3 === 0) for (let i = 0; i < 16; i++) puff(rand(900, 2400), 900, .02, .09, 'bandpass', 1.4, rand(0, .8), a); else tone([1047, 1319, 1568][n % 3], 1568, .1, .03, 'square', 0, a); return rand(5, 9); },
     patio(n, a) { chirp(rand(2300, 3400), 2 + n % 4, a); return rand(3, 7); }, patch(n, a) { if (n % 4 === 2) for (const w of [0, .3, .6]) voice([[0, 520], [.08, 470], [.18, 380]], 'ah', .05, w, { type: 'sawtooth', size: 1.1 }); else chirp(rand(2600, 3600), 3, a, .024); return rand(4, 9); }, tree(n, a) { if (n % 3 === 1) { for (const w of [0, .42]) tone(330, 300, .26, .07, 'sine', w, a, .05); } else chirp(rand(1900, 2600), 4, a, .024); return rand(4, 9); }, heap(n, a) { if (n % 3 === 0) frog(a); else for (let i = 0; i < 3; i++) tone(4200, 4300, .05, .02, 'sine', i * .12, a); return rand(3, 7); },
     list(n, a) { if (n % 3 === 0) { tone(1500, 700, .05, .07, 'sine', 0, a); } else { puff(500, 300, .3, .06, 'lowpass', 1, 0, a); } return rand(5, 10); }, letters(n, a) { const f = hz([72, 76, 79, 84, 81][n % 5]); tone(f, f, .3, .03, 'triangle', 0, a); return rand(4, 8); }, freezer(n, a) { const f = rand(2400, 3800); tone(f, f * .99, .7, .025, 'sine', 0, a); if (n % 3 === 0) puff(1800, 600, .08, .2, 'bandpass', 3, .2, a); return rand(3, 8); }, behind(n, a) { if (n % 4 === 1) { tone(90, 40, .5, .2, 'sawtooth', 0, a); puff(300, 120, .3, .3, 'lowpass', 1, 0, a); } else voice([[0, 300], [.3, 340], [.7, 300]], 'oo', .03, 0, { size: 1.2 }); return rand(6, 12); }
+  });
+  /* clockwork, batch 2: a plunger going in, a shutter running up or down, a pendulum struck, the patrol moving on, a rock let go, and a stitch coming undone (each a little higher than the last) */
+  Object.assign(S, {
+    trolley() { tone(95, 158, .42, .06, 'sawtooth'); tone(158, 86, .51, .06, 'sawtooth', .41); for (let k = 0; k < 7; k++) puff(1600, 750, .052, .21, 'bandpass', 3, .14 * k); },
+    lockOn() { tone(150, 660, .3, .1, 'triangle'); puff(650, 175, .07, .52, 'lowpass', 1, .29); tone(340, 155, .12, .19, 'square', .3); },
+    plunge() { tone(180, 90, .09, .2, 'square'); puff(900, 300, .08, .3, 'lowpass'); tone(660, 660, .07, .06, 'sine', .08); },
+    shutter(shut) { for (let i = 0; i < 6; i++) { const k = shut ? 5 - i : i; puff(1400 + k * 260, 900 + k * 200, .035, .7, 'bandpass', 4, i * .045); } tone(shut ? 240 : 150, shut ? 150 : 240, .28, .14, 'sawtooth'); if (shut) puff(300, 120, .12, .7, 'lowpass', 1, .28); },
+    bong(v = 1) { for (const [f, q, l] of [[196, .13, 1.3], [392, .055, .9], [588, .03, .6], [987, .016, .4]]) tone(f, f * .997, l, q * v, 'sine'); puff(700, 240, .05, .25 * v, 'lowpass'); },
+    patrol() { tone(520, 780, .09, .2, 'triangle'); tone(780, 1040, .09, .2, 'triangle', .1); puff(2600, 1800, .5, .12, 'bandpass', 2, .05); },
+    unhand() { tone(900, 500, .05, .3, 'triangle'); puff(2400, 1200, .04, .6, 'bandpass', 3); },
+    stitch(n = 1) { const f = hz(64 + (n - 1) % 14); tone(f, f * 1.04, .07, .22, 'triangle'); puff(3000, 2000, .03, .22, 'highpass'); }
+  });
+  /* clockwork, batch 4: a needle coming round, somebody swept off his seat, a lock, a cat asking who that was, a paw, a nose against a locked door, a rubber band, a stone on glass (each a little higher than the last, and then round again), a foot pump, bubbles and what becomes of them, a mower who has seen something, a mower who has met somebody, and two of them who have met each other */
+  Object.assign(S, {
+    needle() { tone(310, 520, .5, .07, 'triangle'); tone(1240, 1900, .4, .03, 'sine', .03); for (let i = 0; i < 5; i++) puff(4200, 3000, .012, .3, 'bandpass', 5, i * .07); },
+    swept() { tone(760, 420, .12, .16, 'square'); tone(1500, 1450, .2, .07, 'triangle', .01); puff(1800, 600, .08, .5, 'bandpass', 2); },
+    unlock() { puff(900, 1600, .05, .7, 'bandpass', 4); tone(260, 200, .06, .22, 'square', .05); puff(2200, 1300, .04, .7, 'bandpass', 5, .11); tone(660, 660, .1, .12, 'triangle', .14); tone(990, 990, .22, .12, 'triangle', .22); },
+    mrrp() { voice([[0, 360], [.07, 430], [.16, 640], [.3, 560]], 'ah', .24, 0, { type: 'sawtooth', size: .8 }); for (let i = 0; i < 6; i++) puff(420, 330, .02, .3, 'bandpass', 1.4, i * .024); },
+    swipe() { puff(300, 2800, .2, .95, 'bandpass', 1.1); tone(120, 70, .22, .3); puff(2400, 380, .34, .5, 'bandpass', 1.1, .42); },
+    catbonk() { tone(170, 62, .2, .42); puff(420, 150, .12, .8, 'lowpass'); for (let i = 0; i < 5; i++) tone(520 - i * 40, 480 - i * 40, .05, .09, 'square', .06 + i * .055); voice([[0, 620], [.12, 700], [.34, 420]], 'oo', .16, .34, { type: 'sawtooth', size: .8 }); },
+    twang() { tone(150, 520, .09, .28, 'sawtooth'); tone(520, 300, .3, .13, 'triangle', .07); puff(1400, 3200, .12, .5, 'bandpass', 2, .05); },
+    ping4(n = 1) { const f = hz(76 + [0, 2, 4, 7, 9, 12, 14, 16][(n - 1) % 8]); tone(f, f, .34, .13, 'sine'); tone(f * 2.76, f * 2.74, .14, .05, 'sine'); puff(5200, 4000, .014, .4, 'bandpass', 4); },
+    pump4() { puff(260, 120, .16, .9, 'lowpass'); tone(120, 210, .16, .22, 'triangle'); puff(900, 420, .24, .4, 'bandpass', 1.6, .12); },
+    fizz(full = 1) { for (let i = 0; i < (full ? 7 : 3); i++) { const f = 420 + i * 90 + Math.random() * 160; tone(f, f * 1.9, .06, .1, 'sine', i * .05); } },
+    popped(n = 1) { tone(640 * Math.pow(1.12, Math.min(n, 6)), 1700, .045, .3, 'sine'); puff(3600, 1400, .04, .6, 'bandpass', 2); },
+    settle4() { tone(700, 380, .12, .1, 'sine'); },
+    rev() { tone(74, 150, .4, .2, 'sawtooth', 0, undefined, .05); puff(180, 420, .4, .5, 'lowpass', 1); tone(880, 880, .06, .14, 'square'); tone(1175, 1175, .1, .14, 'square', .08); },
+    mown() { for (let i = 0; i < 6; i++) puff(700 + i * 90, 420, .022, .8, 'bandpass', 2.4, i * .03); tone(190, 90, .2, .3, 'sawtooth'); },
+    crash4(v = 1) { puff(260, 70, .4, 1.3 * v, 'lowpass'); tone(110, 36, .34, .5 * v); for (let i = 0; i < 8; i++) { const f = 500 + Math.random() * 1800; tone(f, f * .96, .12, .09 * v, 'square', .05 + i * .05 + Math.random() * .03); } }
   });
 })();

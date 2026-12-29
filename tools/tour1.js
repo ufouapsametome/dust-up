@@ -1,7 +1,7 @@
-/* A brand-new player: what they see, tapped through with real touches. */
+/* node tour1.js [folder]   a brand-new player: what they see, tapped through with real touches */
 const { open } = require('./pw.js');
 (async () => {
-  const { browser, page, errs } = await open(); const S = n => page.screenshot({ path: `/home/claude/out/t1-${n}.png` }); const W = ms => page.waitForTimeout(ms);
+  const { browser, page, errs } = await open(); const S = n => page.screenshot({ path: `${process.argv[2] || '/tmp'}/t1-${n}.png` }); const W = ms => page.waitForTimeout(ms);
   const st = () => page.evaluate(() => ({ screen: Dust.screen, card: document.getElementById('shade').hidden ? '' : document.getElementById('card').className + '|' + document.getElementById('card').innerText.replace(/\s+/g, ' ').slice(0, 160), mode: Dust.mode, lv: Dust.level && Dust.level.id }));
   await W(800); await S('01title'); await page.tap('#bPlay'); await W(1200); console.log('after play', await st()); await S('02story');
   await page.tap('#tale button'); await W(900); console.log('after skip', await st()); await S('03level');

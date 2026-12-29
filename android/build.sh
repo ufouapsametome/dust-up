@@ -5,7 +5,7 @@
 # update over the game, with progress kept, when it is signed with this same key. Raise CODE for every new build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NAME=7.2; CODE=14; OUT=${1:-Dust-Up.apk}
+NAME=8.4; CODE=27; OUT=${1:-Dust-Up.apk}
 JAR=$(ls /usr/lib/android-sdk/platforms/android-23/android.jar)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; mkdir -p "$T/stub" "$T/cls" "$T/assets"
 grep -q "VERSION = '$NAME'" app/js/main.js || { echo "app/js/main.js does not say $NAME"; exit 1; }
@@ -13,7 +13,7 @@ javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -d "$T/s
 javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -cp "$T/stub" -d "$T/cls" android/src/app/dustup/game/*.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/cls"
 cp -r app/. "$T/assets/"
-find "$T" -exec touch -t 202612270000 {} +
+find "$T" -exec touch -t 202612280000 {} +
 aapt package -f -M android/AndroidManifest.xml -S android/res -A "$T/assets" -I "$JAR" --min-sdk-version 26 --target-sdk-version 36 --version-code $CODE --version-name $NAME -0 arsc -F "$T/raw.apk" > /dev/null
 (cd "$T" && aapt add raw.apk classes.dex > /dev/null)
 zipalign -f -p 4 "$T/raw.apk" "$T/aligned.apk"

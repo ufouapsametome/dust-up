@@ -97,9 +97,9 @@
     if (lv.pins && !lv.water && !lv.settle) lv.settle = 300;                    // a rope bridge has done its sagging before anybody looks
     Levels.frame(lv); if (rec.q) lv.q = rec.q.split(' '); if (rec.t) lv.tough = rec.t; return lv;
   }
-  /* the showpieces have a second version of their own */
+  /* the showpieces and the clockwork forts have a second version of their own */
   const again = (def, n) => { const lv = Levels.build({ ...def, ...def.two }, n, true); return { ...lv, sock: null, cut: def.id + 'rr' }; };
   Levels.rebuild = (id, rec) => { const i = Levels.index(id); return Levels.settle(rebuild(Levels.defs[i], i, rec)); };
-  Levels.round2 = id => { const n = Levels.index(id), c = (Levels.DATA.CHAL2 || {})[id] || null; if (Levels.defs[n].show) return { ...Levels.settle(again(Levels.defs[n], n)), goal: c }; return { ...Levels.rebuild(id, (Levels.DATA.TWO || {})[id] || { g: 'hill', s: 1 }), goal: c }; };
+  Levels.round2 = id => { const n = Levels.index(id), c = (Levels.DATA.CHAL2 || {})[id] || null; if (Levels.defs[n].show || Levels.defs[n].two) return { ...Levels.settle(again(Levels.defs[n], n)), goal: c }; return { ...Levels.rebuild(id, (Levels.DATA.TWO || {})[id] || { g: 'hill', s: 1 }), goal: c }; };
   Levels.kit = { STYLE, columns, box, span, isSwitch, near, shift, flip, raw: (id, r) => { const i = Levels.index(id); return rebuild(Levels.defs[i], i, r); } };
 });

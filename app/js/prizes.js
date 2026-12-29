@@ -47,13 +47,13 @@
   /* ---------------- seven new constellations ---------------- */
   const loop = n => Array.from({ length: n }, (_, i) => [i, (i + 1) % n]), poly = (n, f) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU + TAU / 4, q = f(i); return [cos(a) * q, sin(a) * q]; });
   Art.CHART = [
-    { k: 'pocket', name: 'Pocket Minor', x: -2.2, y: 6.4, pts: [[-.85, .1], [-.7, -.75], [0, -1.15], [.7, -.75], [.85, .1], [.5, .55], [.42, 1.15], [.12, .72], [-.12, .72], [-.42, 1.15], [-.5, .55]], join: [...loop(11), [0, 4]] },
-    { k: 'tacky', name: 'Tackius A', x: 1.9, y: 7.5, pts: [[-.8, -.2], [-.55, -.8], [.1, -1], [.7, -.65], [.85, 0], [.5, .55], [.62, 1.1], [.95, 1.02], [.05, .7], [-.4, .55], [-.62, 1.1], [-.95, 1]], join: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [5, 8], [8, 9], [9, 10], [10, 11], [9, 0]] },
-    { k: 'fluff', name: 'Fluffa Major', x: 6, y: 6.3, pts: [[-.5, -.95], [.5, -.95], [.8, -.35], [.45, .15], [.56, 1.35], [.14, .28], [-.14, .28], [-.56, 1.3], [-.45, .15], [-.8, -.35]], join: loop(10) },
-    { k: 'clod', name: 'Clodius', x: 10.1, y: 7.5, pts: [[-.9, -.9], [.9, -.9], [.9, .5], [.66, .55], [.62, 1.02], [.26, .96], [.22, .55], [-.22, .55], [-.26, .96], [-.62, 1.02], [-.66, .55], [-.9, .5]], join: loop(12) },
-    { k: 'zip', name: 'Zippiter', x: 14.2, y: 6.4, pts: poly(14, i => i % 2 ? .58 : 1.18), join: loop(14) },
-    { k: 'shimmer', name: 'Shimmeda', x: 18.2, y: 7.4, pts: poly(10, i => i % 2 ? .5 : 1.18), join: loop(10) },
-    { k: 'achoo', name: 'Orion Achoo', x: 21.9, y: 6.3, pts: [[-.8, -.95], [.8, -.95], [.92, -.35], [.46, .5], [0, .95], [-.46, .5], [-.92, -.35], [1.1, .35], [1.3, -.45], [-1.1, .35], [-1.3, -.45], [0, -.2]], join: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [3, 7], [7, 8], [5, 9], [9, 10]] }
+    { k: 'pocket', name: 'Gloryhole Minor', x: -2.2, y: 6.4, pts: [[-.85, .1], [-.7, -.75], [0, -1.15], [.7, -.75], [.85, .1], [.5, .55], [.42, 1.15], [.12, .72], [-.12, .72], [-.42, 1.15], [-.5, .55]], join: [...loop(11), [0, 4]] },
+    { k: 'tacky', name: 'Stickius A', x: 1.9, y: 7.5, pts: [[-.8, -.2], [-.55, -.8], [.1, -1], [.7, -.65], [.85, 0], [.5, .55], [.62, 1.1], [.95, 1.02], [.05, .7], [-.4, .55], [-.62, 1.1], [-.95, 1]], join: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [5, 8], [8, 9], [9, 10], [10, 11], [9, 0]] },
+    { k: 'fluff', name: 'Fluffer Major', x: 6, y: 6.3, pts: [[-.5, -.95], [.5, -.95], [.8, -.35], [.45, .15], [.56, 1.35], [.14, .28], [-.14, .28], [-.56, 1.3], [-.45, .15], [-.8, -.35]], join: loop(10) },
+    { k: 'clod', name: 'Chodius', x: 10.1, y: 7.5, pts: [[-.9, -.9], [.9, -.9], [.9, .5], [.66, .55], [.62, 1.02], [.26, .96], [.22, .55], [-.22, .55], [-.26, .96], [-.62, 1.02], [-.66, .55], [-.9, .5]], join: loop(12) },
+    { k: 'zip', name: 'Shockerus', x: 14.2, y: 6.4, pts: poly(14, i => i % 2 ? .58 : 1.18), join: loop(14) },
+    { k: 'shimmer', name: 'Herpeda', x: 18.2, y: 7.4, pts: poly(10, i => i % 2 ? .5 : 1.18), join: loop(10) },
+    { k: 'achoo', name: 'Orion’s Blowie', x: 21.9, y: 6.3, pts: [[-.8, -.95], [.8, -.95], [.92, -.35], [.46, .5], [0, .95], [-.46, .5], [-.92, -.35], [1.1, .35], [1.3, -.45], [-1.1, .35], [-1.3, -.45], [0, -.2]], join: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [3, 7], [7, 8], [5, 9], [9, 10]] }
   ].map(c => ({ s: .92, ...c }));
   /* q: how much of it has been joined up */
   const chart = (g, c, q, gleam = 1) => { g.lineCap = 'round'; g.strokeStyle = 'rgba(190,222,255,.75)'; g.lineWidth = .045; const n = c.join.length * q; for (let i = 0; i < n; i++) { const [a, b] = c.join[i], t = Math.min(1, n - i), [x, y] = c.pts[a], [u, v] = c.pts[b]; g.beginPath(); g.moveTo(x * c.s, -y * c.s); g.lineTo((x + (u - x) * t) * c.s, -(y + (v - y) * t) * c.s); g.stroke(); } if (gleam) c.pts.forEach(([x, y], i) => { const r = .1 + (i * 7 % 4) * .025; g.fillStyle = rad(g, x * c.s, -y * c.s, 0, r * 2.6, 'rgba(255,255,255,.95)', 'rgba(170,210,255,.35)', 'rgba(150,200,255,0)'); g.beginPath(); g.arc(x * c.s, -y * c.s, r * 2.6, 0, TAU); g.fill(); star(g, x * c.s, -y * c.s, r * 1.9, '#ffffff'); }); };
@@ -68,7 +68,7 @@
 
   /* 10. Every pompom in the house */
   const N1 = 58, CX = 14.6;
-  S[10] = { room: 0, len: 17.4, lines: [[.4, 'Fluff counted the last pompom in the house.'], [3.7, '“Where do we put them all?”'], [6.1, 'The pompoms had a suggestion.'], [9.3, 'Clod backed away. “Is that breathing?”'], [12.3, 'The Great Pom opened his eyes. “Who’s buying cake?”']],
+  S[10] = { room: 0, len: 17.4, lines: [[.4, 'Fluffer counted the last hairy ball in the shithole.'], [3.7, '“Where do we put all these balls?”'], [6.1, 'The balls had a suggestion.'], [9.3, 'Chode backed away. “Is that breathing? Is it… throbbing?”'], [12.3, 'The Great Hairy Ball opened his eyes. “Somebody cup me.”']],
     cam: t => { const q = smooth(seg(t, 5.8, 7.4)) - smooth(seg(t, 11.2, 12)); return { x: 2.4 * q, y: 0, z: 1 + .16 * q }; },
     cues(t, cue, Q) {
       cue(.9, 'one', () => Q.Sound('hit', 'fluff', 9)); cue(1.4, 'two', () => Q.Sound('hit', 'fluff', 5)); cue(4.6, 'hm', () => Q.Sound('say', 'fluff', 'hm')); for (let i = 0; i < 30; i++) cue(6.1 + i * .105, 'r' + i, () => Q.Sound('roll1')); cue(8, 'eep', () => Q.Sound('say', 'achoo', 'eep')); cue(9.5, 'sw', () => Q.Sound('swell')); cue(9.6, 'sh', () => Q.shake(.25)); cue(10.3, 'sh2', () => Q.shake(.4));
@@ -84,13 +84,13 @@
       }
       if (spin > 0 && !big) { Q.shine('#fff0c0', CX, 2.8, 5 + spin * 6, spin * spin * .95); }
       if (big) { const e = t - 11.1, sq = 1 - .3 * Math.exp(-e * 4) * Math.cos(e * 15), y = 1.15 * 2 * .97; Q.shade(CX, 0, 5.4); Q.bunny('pom', CX, y + (t > 12.6 ? Math.abs(Math.sin(t * 4)) * .22 : 0), t > 12.6 ? Math.sin(t * 4) * .05 : 0, t < 12 ? 'blink' : t < 12.5 ? 'calm' : t % 2.4 < .16 ? 'blink' : 'happy', { size: 2, sq, vy: t > 12.6 ? Math.cos(t * 4) * 4 : 0 }); if (e < .5) Q.shine('#ffffff', CX, 2.6, 14 * (1 - e), 1 - e * 2); }
-      title(Q, 'The Great Pom', 6.4, 4.7, seg(t, 13, 13.6), 1.7);
+      title(Q, 'Big Hairy Ball', 6.4, 4.7, seg(t, 13, 13.6), 1.7);
     } };
 
   /* 11. Every star in the house */
   const PILE = Array.from({ length: 24 }, (_, i) => { let r = 0, n = i, w = 7; while (n >= w) { n -= w; w--; r++; if (w < 1) { w = 1; break; } } return [(n - (w - 1) / 2) * .56 + (i % 3 - 1) * .05, .3 + r * .44, (i * 1.7) % 1.2 - .6]; });
   const DARK = 10.7;
-  S[11] = { room: 1, len: 17.6, night: true, lines: [[.4, 'They’d won every star in the house.'], [3.4, 'They ran out of shelf space.'], [6, 'So they stuck the stars on the walls.'], [9, 'Zip reached for the light switch.'], [12, 'Fluff stayed up late just to watch the dark.']],
+  S[11] = { room: 1, len: 17.6, night: true, lines: [[.4, 'They’d won every star in the shithole.'], [3.4, 'They ran out of shelf space.'], [6, 'So they stuck the stars on the walls. And one on each nipple.'], [9, 'Shocker fingered the light switch.'], [12, 'Fluffer stayed up late. Everything looks better with the lights off.']],
     cam: t => { const q = smooth(seg(t, 11.4, 14.5)); return { x: 0, y: .7 * q, z: 1 + .06 * q }; },
     cues(t, cue, Q) {
       cue(.5, 'm', () => Q.Sound('medal')); [3.7, 4.4, 5].forEach((q, i) => cue(q, 'hm' + i, () => Q.Sound('say', ['clod', 'tacky', 'zip'][i], 'hm'))); for (let i = 0; i < 24; i++) { cue(6 + i * .1, 'u' + i, () => { if (i % 2) Q.Sound('rise'); }); cue(6.75 + i * .1, 't' + i, () => Q.Sound('tick')); }
@@ -112,7 +112,7 @@
     } };
 
   /* 12. Every pompom on the far side */
-  S[12] = { room: 6, len: 18.4, cam: t => ({ x: 0, y: 0, z: 1 - .2 * smooth(seg(t, 7.6, 11.4)) }), lines: [[.4, 'Even the Lint Moon had pompoms.'], [3.8, 'The Great Pom offered to tidy up.'], [7.2, 'He picked up a few.'], [9.8, 'Then a few more.'], [12.6, 'He’s a planet now. Clod drops by every orbit.']],
+  S[12] = { room: 6, len: 18.4, cam: t => ({ x: 0, y: 0, z: 1 - .2 * smooth(seg(t, 7.6, 11.4)) }), lines: [[.4, 'Even the Hairy Moon had hairy balls.'], [3.8, 'The Great Hairy Ball offered to tidy up.'], [7.2, 'He picked up a few.'], [9.8, 'Then a few more.'], [12.6, 'He’s a planet now. Chode goes down on him once an orbit.']],
     cues(t, cue, Q) {
       cue(3.9, 'in', () => Q.Sound('say', 'pom', 'whee')); for (let i = 0; i < 34; i++) cue(5.4 + i * .19, 'r' + i, () => Q.Sound('roll1')); [7.3, 9.9].forEach((q, i) => cue(q, 'grow' + i, () => { Q.Sound('swell'); Q.shake(.2 + i * .15); })); [8.4, 11].forEach((q, i) => cue(q, 'pop' + i, () => { Q.Sound('grand'); Q.shake(.4 + i * .25); Q.buzz(80); Q.add({ k: 'ring', x: 13.4, y: 4.2, r: 1, gr: 8, t: 0, life: .6, c: '#fff3cf' }); glitter(Q, 13.4, 4.2, 40, 9); }));
       cue(12.6, 'pull', () => Q.Sound('pull')); cue(13.2, 'fan', () => Q.Sound('fanfare')); CREW.forEach((k, i) => cue(13.6 + i * .2, 'w' + i, () => Q.Sound('say', k, 'whee'))); cue(15, 'huh', () => Q.Sound('huh'));
@@ -123,12 +123,12 @@
       const held = seg(t, 12.6, 14.6), ride = (i, n, rr1, sp) => { const a = i / n * TAU - Q.clock * sp; return [px + Math.cos(a) * rr1 * 1.18, py + Math.sin(a) * rr1 * .86, a, Math.sin(a) > 0]; }, crew = front => CREW.forEach((k, i) => { const [x, y, a] = ride(i, 7, 3.9, .42), sx = 6.4 - i * 1.3, sy = .5 + Math.sin(Q.clock * 1.6 + i) * .2, go = smooth(seg(t, 12.7 + i * .13, 14 + i * .13)); Q.bunny(k, lerp(sx, x, go), lerp(sy, y, go) + Math.sin(go * Math.PI) * 1.2, go * (a - TAU / 4) * .0 + Math.sin(Q.clock * 1.4 + i) * .3 * (1 - go) - go * Q.clock * .5, t > 13 ? 'happy' : t > 8.4 ? 'fly' : t > 3.7 && t < 5.4 ? 'happy' : 'calm', { vx: Math.sin(Q.clock * 2 + i) * 2, vy: 2 }); });
       if (held > 0) [['sweeper', 0], ['mini', 1], ['mini', 2], ['sock', 3], ['duck', 4], ['remote', 5]].forEach(([k, i]) => { const [x, y] = ride(i, 6, 5.6, -.26), q = smooth(seg(t, 12.6 + i * .12, 14.4 + i * .12)), far = 26 + i * 2, xx = lerp(far, x, q), yy = lerp(9 - i, y, q), a = Q.clock * (.7 + i * .1); if (k === 'sock') Q.stamp(Art.sock(), xx, yy, a, .9); else if (k === 'remote') Q.stamp(Art.remote(), xx, yy, a, .9); else if (k === 'duck') Q.stamp(Art.item({ k: 'duck', w: 1, h: .86, seed: 2, hp: 1, max: 1, mat: 'rubber' }), xx, yy, a); else Q.bot(k, xx, yy, a, 'eek'); });
       if (come > 0) { Q.shine('#ffc060', px, py, R0 * 5, .32 + .12 * Math.sin(Q.clock * 2)); Q.bunny('pom', px, py, Math.sin(Q.clock * .7) * .1, t > 8.4 && t < 9 || t > 11 && t < 11.7 ? 'fly' : t % 3.1 < .16 ? 'blink' : t > 12.6 || t < 6 ? 'happy' : 'calm', { size, helm: 1, vx: (1 - come) * 8, vy: Math.sin(Q.clock * 1.1) * 3 }); } crew();
-      title(Q, 'The Great Pom', 2.6, 7.6, seg(t, 14.4, 15.1), 1.35); title(Q, 'in Space', 2.6, 6.1, seg(t, 14.8, 15.5), 1.35);
+      title(Q, 'Hairy Ball', 2.6, 7.6, seg(t, 14.4, 15.1), 1.35); title(Q, 'in Space', 2.6, 6.1, seg(t, 14.8, 15.5), 1.35);
     } };
 
   /* 13. Every star on the far side */
   const ALL = Art.CHART.flatMap((c, n) => c.pts.map(([x, y], i) => [c.x + x * c.s, c.y + y * c.s, n, i])), LOOSE = (() => { const R = rng(5); return ALL.map(() => [-5 + R() * 32, 5.2 + R() * 4]); })();
-  S[13] = { room: 4, len: 18.6, cam: t => ({ x: 0, y: 0, z: 1 - .17 * smooth(seg(t, 2.6, 4.6)) }), lines: [[.4, 'The stars were due back by midnight.'], [3.4, 'The bunnies tossed them into the sky.'], [7.6, '“Did you remember the order?”'], [10.4, 'The stars rearranged themselves.'], [14.6, 'Astronomers went back to bed.']],
+  S[13] = { room: 4, len: 18.6, cam: t => ({ x: 0, y: 0, z: 1 - .17 * smooth(seg(t, 2.6, 4.6)) }), lines: [[.4, 'The stars were due back by midnight.'], [3.4, 'The bunnies tossed them off into the sky.'], [7.6, '“Did you remember what goes where?”'], [10.4, 'The stars rearranged themselves. Into a dick, mostly.'], [14.6, 'Astronomers took one look and went back to bed.']],
     cues(t, cue, Q) { cue(.8, 'tw', () => Q.Sound('twinkle')); for (let i = 0; i < 20; i++) cue(3.4 + i * .17, 'u' + i, () => Q.Sound('rise')); for (let i = 0; i < 7; i++) cue(3.5 + i * .5, 'h' + i, () => Q.Sound('say', CREW[i], 'hup')); cue(8.2, 'tw2', () => Q.Sound('twinkle')); cue(10.4, 'glow', () => Q.Sound('glow')); for (let i = 0; i < 7; i++) cue(11.4 + i * .42, 'c' + i, () => Q.Sound('chart', i)); cue(14.6, 'fan', () => Q.Sound('fanfare')); CREW.forEach((k, i) => cue(14.9 + i * .12, 'y' + i, () => Q.Sound('say', k, 'yay'))); },
     draw(t, Q) {
       const g = Q.g; Q.flat(); Art.CHART.forEach((c, n) => { const q = smooth(seg(t, 11.4 + n * .42, 12.6 + n * .42)); if (q <= 0) return; g.save(); g.translate(c.x, -c.y); chart(g, c, q, 0); g.restore(); });

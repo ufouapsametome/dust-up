@@ -14,7 +14,7 @@
        So: a globe, the bridge, the other globe, in that order or backwards. The bridge first, and nobody can get at the nook again. The surprise: whoever falls straight down past all three reads them in one sitting. Even Fluff can, if she goes up steeply and hops at the top. */
     c11: {
       settle: 0, tip: 'Read the spines of the dirty books', q: 'fluff clod zip fluff', tough: 1, star: ['read', 3], pom: [12000, 16000],
-      hints: ['Each dirty book opens the board of its own color. Knock one in.', '“Abridged” drops the bridge. Is anybody still jerking it underneath?', 'One globe, then the bridge, then the other globe. Like a bra coming off.'],
+      hints: ['Each dirty book opens the board of its own color. Knock one in.', '“Abridged” lets the bridge down. Is anybody still reading underneath it?', 'One globe, then the bridge, then the other globe.'],
       lines: [['first volume, the bridge, second volume', 'fluff:30', 'clod:20', 'zip:9'], ['backwards works too', 'fluff:10', 'clod:20', 'zip:29'], ['the whole series in one sitting', 'fluff:62', 'clod:50:x11'], ['the last two together', 'fluff:30', 'clod:36:x10.9'], ['one Fluff: up, over and straight down past all three', 'fluff:70:.75'], ['the bridge first: does not work', 'fluff:20', 'clod:30', 'zip:9', 'fluff:60']],
       /* Round 2 is unabridged: a second well further on, shut until its own book opens it, three globes and five books, two of them up on the roof. One globe goes down the first well, one right through and out, one down the second */
       two: {
@@ -54,8 +54,8 @@
       lines: [['the lemon, then the spoon', 'fluff:20.5', 'clod:52:x8.2'], ['the spoon first, and again', 'fluff:60', 'clod:52:x8.2', 'achoo:20.5:-', 'clod:52:x8.2']],
       /* Round 2: Clod has gone home, and there is a ham on a rope over the handle. It only comes down once, so the lemon had better be in the spoon by then. The surprise: one Fluff can do both. She sets the lemon rolling, comes back off the flue, hops, and cuts the rope while it is still on its way down */
       two: {
-        q: 'fluff zip achoo fluff', tough: 1, star: ['multi', 5], pom: [13500, 17000], tip: 'Chode has the night off. Rash',
-        hints: ['Something else in this kitchen is heavy. And well hung.', 'The ham only comes once. What should be in position by then?', 'The lemon first. Then cut the rope and let the big meat drop.'],
+        q: 'fluff zip achoo fluff', tough: 1, star: ['multi', 5], pom: [13500, 17000], tip: 'Chode has the evening off',
+        hints: ['Something else in this kitchen is heavy.', 'The ham only comes once. What should be in position by then?', 'The lemon first. Then cut the rope and let the big meat drop.'],
         lines: [['the lemon, then the rope', 'fluff:20.5', 'zip:58'], ['one Fluff: past the lemon, off the flue and back through the rope', 'fluff:23:.9'], ['the rope first: does not work', 'fluff:58', 'zip:20.5', 'achoo:20.5:-', 'fluff:20.5']]
       },
       build(b, two) {
@@ -77,11 +77,11 @@
        A bunny who hits a fin throws it over too. In Round 1 it is the lower one that is wrong. In Round 2 there are three balls and three drawers, and it is the upper one. */
     a15: {
       settle: 0, tip: 'Follow your balls', q: 'fluff zip fluff clod', tough: .7, star: ['home'], pom: [12000, 16000],
-      hints: ['A ball drops to the side the flap leans away from, then flips the flap for the next one. Balls and flaps. Grow up.', 'Trace both balls before you let them drop. One of them leaves the house. You only get two.', 'Flip the lower flap first.'],
+      hints: ['A ball drops to the side the flap leans away from, then flips the flap for the next one. Balls and flaps. Grow up.', 'Trace both balls before you let them go. One of them leaves the house.', 'Flip the lower flap first.'],
       lines: [['set the lower points, then let go', 'fluff:13.5', 'zip:44.4'], ['the upper points, and on down to the lower', 'fluff:35', 'zip:44.4'], ['let go first, and send the bunnies in by hand', 'fluff:46', 'zip:13', 'fluff:46', 'clod:40']],
       two: {
         q: 'fluff zip fluff clod', tough: .7, star: ['multi', 6], pom: [16000, 20000], tip: 'Three balls, three drawers. See a doctor',
-        hints: ['Start at the top. Which way does ball 1 go, and which way does that leave the flap?', 'As it stands, two balls end up in the same drawers. Normal for you, wrong for this.', 'This time it’s the upper flap.'],
+        hints: ['Start at the top. Which way does ball 1 go, and which way does that leave the flap?', 'As it stands, two balls end up in the same drawer.', 'This time it’s the upper flap.'],
         lines: [['set the upper points, then let go', 'fluff:35', 'zip:45'], ['last time’s answer: does not work', 'fluff:13.5', 'zip:45']]
       },
       build(b, two) {
@@ -102,26 +102,26 @@
        A pea that is waiting at the lid by then rolls in and does the rest. */
     t15: {
       settle: 0, tip: 'The lid is heavier than Fluffer. Don’t tell her', q: 'fluff clod zip clod', tough: 1, star: ['multi', 5], pom: [12500, 16500],
-      hints: ['When the tub goes down, the lid pops up. Like a boner in sweatpants.', 'It doesn’t stay up for long. Have something ready to slip in.', 'Roll the pea down to the lid, then pound the tub with Chode.'],
+      hints: ['When the tub goes down, the lid pops up. Like a boner in sweatpants.', 'It does not stay up for long. Have something waiting there.', 'Roll the pea down to the lid, then pound the tub with Chode.'],
       lines: [['the pea, then the tub', 'fluff:22', 'clod:47:x9'], ['the tub first, and once more', 'fluff:60', 'clod:47:x9', 'zip:21', 'clod:47:x9']],
       /* Round 2 has two tins and no tub: each lid is the weight for the other. Slam the open one shut, and the shut one opens */
       two: {
         q: 'fluff clod zip clod', tough: 1, star: ['shots', 2], pom: [11500, 15500], tip: 'Two lids, one chain',
-        hints: ['Both lids hang on one chain. They can’t both be shut. One of them always gapes.', 'Land on the pull tab of the one that’s open.', 'Fluffer for the pea on the left. Chode for the tab.'],
+        hints: ['Both lids hang on the same chain. They cannot both be shut.', 'Land on the pull tab of the one that’s open.', 'Fluffer for the pea on the left. Chode for the tab.'],
         lines: [['one pea in, then shut that lid', 'fluff:18', 'clod:55:x12.2'], ['the lid first, the pea afterward', 'fluff:60', 'clod:55:x12.2', 'zip:17.5']]
       },
       build(b, two) {
         const T = (...p) => b.hill('tin', p, null, {}), lid = (x, y, lo, hi, o) => { b.put('cap', x, y, o); const i = b.last(); b.groove(i, lo, hi); return i; }, pea = (x, y) => b.put('pea', x, y, { heavy: 1.4, with: { aim: 2 } }), dark = { c: ['#46506c', '#272e44'], lines: .42 };
         if (!two) {
           const G = 14.9, top = 9.2, sill = 1.7;
-          b.panel(G + .3, 23.3, .1, 4.2, { ...dark, bits: [['label', 19.6, 2.75, ['ROBOTS', 'IN LUBE. KEEP SHUT'], 3.9, 1.25]] });
+          b.panel(G + .3, 23.3, .1, 4.2, { ...dark, bits: [['label', 19.6, 2.75, ['ROBOTS', 'IN OIL. KEEP SHUT'], 3.9, 1.25]] });
           T([G + .3, 0], [G + .3, sill], [23, .1], [23, 4], [G + .32, 4], [G + .32, 4.4], [23.5, 4.4], [23.5, 0]); for (const x of [19.2, 20.6, 22]) b.bot('mini', x, sill - (x - G - .3) * .205 + .04, { a: -.2 });
           T([10.9, 0], [11.1, 3.15], [11.4, 3], [11.95, 3], [12.2, 3.1], [12.45, 3], [G - .3, sill], [G - .3, 0]); pea(11.68, 3);
           const g = lid(G, sill, 0, 2.1, { h: 2.25, heavy: .55 }); b.bot('mini', G - .55, sill + 2.25);
           b.put('tub', 9.2, 2.4, { w: 2.3, h: 1 }); const t = b.last(); b.aim(3); b.groove(t, -2.2, 0); b.pulley(t, g, 10.5, G, top, { la: [1.3, .4], lb: [0, 1.2], firm: 1 }); b.bot('sweeper', 9.2, 0);
         } else {
           const A = 12.9, B = 18.2, ya = 1.5, yb = 3.6, up = 1.75, h = 2.1, top = 9;
-          b.panel(A + .3, B - .3, .1, 3.7, { ...dark, bits: [['label', 15.6, 2.65, ['ROBOTS', 'IN LUBE'], 3, .95]] }); b.panel(B + .3, 23.5, 2.6, 6.3, { ...dark, bits: [['label', 21, 5.1, ['ROBOTS', 'UNWASHED'], 3, .95]] });
+          b.panel(A + .3, B - .3, .1, 3.7, { ...dark, bits: [['label', 15.6, 2.65, ['ROBOTS', 'IN OIL'], 3, .95]] }); b.panel(B + .3, 23.5, 2.6, 6.3, { ...dark, bits: [['label', 21, 5.1, ['ROBOTS', 'UNWASHED'], 3, .95]] });
           T([9.3, 0], [9.7, 3.1], [10, 2.95], [10.55, 2.95], [10.8, 3.05], [11, 2.95], [A - .3, ya], [A - .3, 0]); pea(10.28, 2.95);
           T([A + .3, 0], [A + .3, ya], [B - .3, .5], [B - .3, 3.5], [A + .32, 3.55], [A + .32, 3.95], [B - .3, 3.75], [B - .3, 0]);
           T([B + .3, 0], [B + .3, yb], [23.3, 2.7], [23.3, 6.1], [B + .32, 6.1], [B + .32, 6.5], [23.8, 6.5], [23.8, 0]);
@@ -136,11 +136,11 @@
        The surprise: hit between two, and it falls both ways at once. Round 2: the right-hand row stops short of the end, exactly where the first domino on the next world begins. */
     b3: {
       tip: 'Just the tip will do it', q: 'fluff fluff fluff', tough: 1.3, star: ['shots', 1], pom: [9000, 13000], planets: [{ x: 13.6, y: 5.2, r: 2.9, pull: 30, reach: 7, style: 'marble' }],
-      hints: ['Too hard for Fluffer. Not too hard for one very large domino.', 'A row only goes down the way it’s pushed.', 'Go in between two dominoes and they go down both ways.'],
+      hints: ['Too tough for Fluffer. Not too tough for a very large domino.', 'A row only falls the way it is pushed.', 'Hit between two dominoes, and they fall both ways.'],
       lines: [['between two of them', 'fluff:19'], ['over the top, then the rest from below', 'fluff:32', 'fluff:-1']],
       two: {
         q: 'fluff fluff fluff', tough: 1.3, star: ['shots', 2], pom: [6550, 10500], tip: 'It gets around', planets: [{ x: 12.2, y: 5.4, r: 2.7, pull: 30, reach: 7, style: 'marble' }, { x: 18.12, y: 4.14, r: 1.5, pull: 30, reach: 5, style: 'marble' }],
-        hints: ['Watch where the right-hand row peters out.', 'The lookout on the little ball is all alone up there, playing with himself.', 'In between two dominoes first. Then over the top for the lookout.'],
+        hints: ['Watch where the right-hand row runs out.', 'The lookout on the little world is all alone up there.', 'Between two dominoes first. Then over the top for the lookout.'],
         lines: [['between two of them, then the lookout', 'fluff:19', 'fluff:56']]
       },
       build(b, two) {
@@ -160,11 +160,11 @@
        Round 2: a cork in the battery's place. Corks float, so the water has to come up first. Drop the battery on the cork, and there they both stay. */
     r2: {
       settle: 0, tip: 'Batteries not included, like her favorite toy', q: 'fluff zip fluff zip', tough: 1, star: ['multi', 5], pom: [15000, 19000], water: { y: .9 },
-      hints: ['The orange cord goes everywhere except across the gap.', 'What would fit in that gap? Think long and hard.', 'Cut the rope. Then tap Shocker next to the aerial.'],
+      hints: ['The orange cord goes everywhere except across the gap.', 'What would fit in there?', 'Cut the rope. Then tap Shocker next to the aerial.'],
       lines: [['the battery, then the spark', 'fluff:46', 'zip:14:.6'], ['a spark first: only the diver', 'fluff:60', 'zip:12:.5', 'fluff:46', 'zip:14:.6']],
       two: {
         q: 'fluff fluff zip zip', tough: 1, star: ['shots', 3], pom: [14100, 18000], tip: 'Corks float. Batteries don’t. Turds do both', water: { y: .9, then: 2.55, flow: -.6 },
-        hints: ['There’s a cork stuffed where the battery should go.', 'The tap brings the water up. The cork takes a moment to slip out.', 'The tap. Wait for the cork. The rope. Then Shocker, by the aerial.'],
+        hints: ['There is a cork where the battery should be.', 'The tap brings the water up. The cork takes a moment to drift off.', 'The tap. Wait for the cork. The rope. Then Shocker, by the aerial.'],
         lines: [['the tap, wait, the rope, the spark', 'fluff:18.5', 'fluff:42.5:-:1:3', 'zip:21:.6'], ['the battery first: does not work', 'fluff:42.5', 'fluff:18.5', 'zip:22:.6:1:3', 'zip:22:.6']]
       },
       build(b, two) {

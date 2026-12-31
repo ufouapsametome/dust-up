@@ -36,16 +36,16 @@
   /* what is behind the tourists: the inside of the cabin */
   const boatBack = (g, w, h, cw, ch) => { const y = -h / 2; g.fillStyle = lin(g, 0, y - ch, 0, y, '#bfeaf4', '#8fcfe0'); g.fillRect(-cw / 2 + .05, y - ch, cw - .1, ch + .02); for (const x of [-cw / 6, cw / 6]) line(g, 'rgba(40,90,110,.35)', .05, x, y - ch, x, y); };
   /* and what is in front of them: the hull, the wet decks at either end, the posts of the cabin, and the awning on top */
-  const boatFront = (g, w, h, cw, ch) => {
+  const boatFront = (g, w, h, cw, ch, name) => {
     const x = w / 2, y = h / 2, hull = P2(-w * .38, y, w * .38, y, x, -y, -x, -y);
     solid(g, hull, h, '#fff6ea', { up: .1, dn: .28, lw: .05, more: () => { fill(g, P2(-x, y - .34, x, y - .34, x, y, -x, y), '#e0483c'); fill(g, box(-x, -y, w, .13), '#2f86c0'); g.fillStyle = 'rgba(150,226,240,.75)'; g.fillRect(-w * .2, y - .3, w * .4, .12); } });
-    rep(3, i => { const u = (i - 1) * .62; fill(g, oval(u, -.12, .15), '#9fe0f0'); ink(g, oval(u, -.12, .15), '#3a2a40', .04); });
+    if (!name) rep(3, i => { const u = (i - 1) * .62; fill(g, oval(u, -.12, .15), '#9fe0f0'); ink(g, oval(u, -.12, .15), '#3a2a40', .04); });
     both(e => { const u = e * (cw / 2 + (w - cw) / 4); g.fillStyle = 'rgba(160,226,255,.6)'; g.fillRect(u - (w - cw) / 4 + .06, -y - .06, (w - cw) / 2 - .12, .07); pill(g, u - .2, -y - .03, .22, .02, 0); line(g, '#fff6ea', .05, e * (x - .08), -y, e * (x - .08), -y - .34); line(g, '#fff6ea', .04, e * (cw / 2 + .1), -y - .34, e * (x - .08), -y - .34); });
     g.fillStyle = 'rgba(210,244,255,.2)'; g.fillRect(-cw / 2 + .05, -y - ch, cw - .1, ch); line(g, 'rgba(255,255,255,.5)', .05, -cw / 2 + .5, -y - ch + .16, -cw / 2 + .16, -y - .2);
     both(e => solid(g, box(e * (cw / 2 - .06) - .06, -y - ch, .12, ch + .02, .02), ch, '#fff6ea', { up: .1, dn: .25, lw: .035 }));
     const roof = box(-cw / 2 - .08, -y - ch - .14, cw + .16, .16, .05); solid(g, roof, .16, '#fff6ea', { up: .1, dn: .2, lw: .04, more: () => { for (let u = -cw / 2 - .08; u < cw / 2; u += .44) fill(g, box(u, -y - ch - .14, .22, .16), '#e0483c'); } });
     rep(7, i => { const u = -cw / 2 - .02 + i * (cw + .04) / 6.5; fill(g, P2(u, -y - ch + .02, u + (cw + .04) / 6.5, -y - ch + .02, u + (cw + .04) / 13, -y - ch + .16), i % 2 ? '#fff6ea' : '#e0483c'); });
-    txt(g, 'BARE-BOTTOM TOURS', 0, y - .52, .2, '#2a4a7a', { max: w * .5 });
+    txt(g, name || 'BARE-BOTTOM TOURS', 0, y - .52, .2, '#2a4a7a', { max: w * .5 });
   };
 
   /* ---------------- The Marble Belt: knitting ---------------- */
@@ -95,7 +95,7 @@
       return item4(o);
     }
     if (o.k === 'pendulum') return make('pendulum' + o.w + 'x' + o.h, o.w, o.h, g => paint.pendulum(g, o.w, o.h), .2, 96);
-    if (o.k === 'steamer') { const [cw, ch] = CAB(o); return make('frontsteamer' + o.w + 'x' + o.h + ':' + cw + 'x' + ch, o.w, o.h, g => boatFront(g, o.w, o.h, cw, ch), 1.7, 90); }
+    if (o.k === 'steamer') { const [cw, ch] = CAB(o); const name = (o.spec || o).name; return make('frontsteamer' + o.w + 'x' + o.h + ':' + cw + 'x' + ch + (name || ''), o.w, o.h, g => boatFront(g, o.w, o.h, cw, ch, name), 1.7, 90); }
     if (o.k === 'clew') return make('clew' + (q.hue || 0) + 'w' + o.w, o.w, o.h, g => paint.clew(g, o.w, o.h, null, o), .08, 140);
     return item4(o);
   }; }

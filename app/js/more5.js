@@ -9,7 +9,7 @@
     { id: 'o11', world: 18, name: 'Deflowered Pots', q: 'fluff clod turnip', build(b) {
       b.pyramid('pot', 13, 0, 3, 'mini'); b.bot('sweeper', 16.4, 0); b.floors('brick', 19.6, 0, 2.6, 'plank', 4.2, 'sweeper mini', { post: { w: .9, h: 1 } });
     } },
-    { id: 'o12', world: 18, name: 'Half a Chub', q: 'fluff clod turnip', build(b) {
+    { id: 'o12', world: 18, name: 'Sprout', q: 'fluff clod turnip', build(b) {
       b.seed('gourd', 13.6, 0, { big: 1.3 }); const y = b.floors('log', 13.6, 0, 3.4, 'plank', 4.4, '- sweeper+mini'); void y; b.any('mini', 18, b.prop('stone', 18, 0, 1.6, 3)); b.bot('sweeper', 20.4, 0);
     } },
     { id: 'o13', world: 18, name: 'Peeping Tom’s Trellis', q: 'turnip clod fluff', build(b) {
@@ -21,13 +21,13 @@
     { id: 'o15', world: 18, name: 'Breaking Wind Chimes', q: 'fluff clod fluff', build(b) {
       [[11.6, 4.8], [14.2, 4], [16.8, 4.8], [19.4, 4]].forEach(([x, y], i) => { b.hang('pot', x, y, 9, { heavy: 1.5 }); b.bot(i % 2 ? 'mini' : 'sweeper', x, 0); });
     } },
-    { id: 'o16', world: 18, name: 'Weed Whack-Offs', q: 'turnip clod turnip', build(b) {
+    { id: 'o16', world: 18, name: 'Weed Whackers', q: 'turnip clod turnip', build(b) {
       b.bot('mower', 12.4, 0, { roam: [10.4, 14.2] }); b.prop('stone', 15.6, 0, .8, 1.6); b.bot('mini', 15.6, 1.6); b.bot('mower', 18.6, 0, { roam: [16.6, 20.6] }); b.any('mini', 22, b.prop('stone', 22, 0, 1.5, 1.6));
     } },
-    { id: 'o17', world: 18, name: 'Up Yours and Away', q: 'turnip clod fluff', build(b) {
+    { id: 'o17', world: 18, name: 'Up, Up and Away', q: 'turnip clod fluff', build(b) {
       for (const x of [12.8, 18.4]) { b.seed('gourd', x, 0, { big: 1.15 }); b.floors('carrot', x, 0, 3.2, 'plank', 4.2, '- mini+mini'); } b.bot('sweeper', 15.6, 0); b.bot('mini', 15.6, .48);
     } },
-    { id: 'o18', world: 18, name: 'Garden Orgy', q: 'fluff turnip clod shimmer', build(b) {
+    { id: 'o18', world: 18, name: 'Garden Party', q: 'fluff turnip clod shimmer', build(b) {
       b.floors('log', 12.6, 0, 2.6, 'plank', 3.7, 'sweeper pot+mini', { post: { h: 1.4 } }); b.hang('birdhouse', 16.2, 3.6, 8.8, {}); b.bot('max', 16.2, 0); b.floors('ice', 20.2, 0, 2.6, 'slide', 3.8, 'sweeper mini');
     } },
     { id: 'o19', world: 18, name: 'Perineal Problem', q: 'turnip clod turnip fluff', build(b) {
@@ -38,13 +38,13 @@
     } },
 
     /* ---------------- The Vegetable Patch ---------------- */
-    { id: 'v11', world: 19, name: 'Scattered Golden Showers', q: 'fluff clod turnip', build(b) {
+    { id: 'v11', world: 19, name: 'Scattered Showers', q: 'fluff clod turnip', build(b) {
       b.push('cloud', 10, 6, 0, 1.9, 1); for (const x of [12.8, 17]) { b.seed('gourd', x, 0, { big: 1.1 }); const y = b.put('plank', x, .6, { w: 2.6 }); b.bot('sweeper', x, y); } b.any('mini', 20.4, b.prop('bed', 20.4, 0, 2, 2)); b.bot('mini', 14.9, 0);
     } },
     { id: 'v12', world: 19, name: 'Carrot Bottom', q: 'clod turnip fluff', build(b) {
       b.floors('carrot', 13.2, 0, 2.4, 'plank', 3.3, 'sweeper mini mini', { weak: [0, -1] }); b.floors('carrot', 18.4, 0, 2.4, 'plank', 3.3, 'sweeper radish+radish+radish'); b.bot('mini', 20.8, 0);
     } },
-    { id: 'v13', world: 19, name: 'Pumpkin Humper', q: 'fluff turnip clod', build(b) {
+    { id: 'v13', world: 19, name: 'Pumpkin Patch', q: 'fluff turnip clod', build(b) {
       b.push('cloud', 15, 7.4, 0, 1.9, 1); for (const x of [11.6, 16]) { b.seed('gourd', x, 0, { big: 1 }); b.bot('scoop', x, 0); b.bot('mini', x + 2.1, 0); }           // the best view in the patch, until it rains
       b.floors('crate', 21.4, 0, 2.6, 'plank', 3.7, 'sweeper mini');
     } },
@@ -54,13 +54,13 @@
     { id: 'v15', world: 19, name: 'The Long Hard Row to Hoe', q: 'turnip fluff clod', build(b) {
       [11.4, 13.2, 15, 16.8, 18.6].forEach((x, i) => { b.put('core', x, 0, { h: 1.5 }); if (i < 4) b.bot(i % 2 ? 'sweeper' : 'mini', x + .9, 1.5 + .2); if (i < 4) b.put('twig', x + .9, 1.5, { w: 1.76 }); }); b.bot('sweeper', 20.6, 0);
     } },
-    { id: 'v16', world: 19, name: 'Tinkle Sprinkler', q: 'fluff clod turnip clod', build(b) {
+    { id: 'v16', world: 19, name: 'Sprinkler System', q: 'fluff clod turnip clod', build(b) {
       b.push('cloud', 9.4, 5.6, 0, 1.9, 1); b.push('cloud', 17.6, 7.6, 0, 1.9, 1); b.seed('vine', 13, 0, { tall: 4 }); b.put('plank', 13, .6, { w: 2.4 }); b.bot('sweeper', 13, .84); b.seed('gourd', 17.6, 0, { big: 1.3 }); b.floors('carrot', 17.6, 0, 3.4, 'plank', 4.4, '- max'); b.bot('mini', 20.8, 0); b.bot('mini', 14.9, 0);
     } },
     { id: 'v17', world: 19, name: 'Old MacRobot Had a Hoe', q: 'turnip clod shimmer', build(b) {
       for (const [x, t] of [[12, 3.4], [15.2, 4.6], [18.4, 3.4]]) { b.seed('vine', x, 0, { tall: t }); const y = b.put('crate', x, .6, { w: 1.6, h: .9 }); b.bot(t > 4 ? 'sweeper' : 'mini', x, y); } b.bot('sweeper', 13.6, 0); b.bot('sweeper', 16.8, 0); b.any('mini', 21, b.prop('bed', 21, 0, 1.4, 3));
     } },
-    { id: 'v18', world: 19, name: 'Garden Crabs', q: 'clod turnip clod fluff', build(b) {
+    { id: 'v18', world: 19, name: 'Garden Pests', q: 'clod turnip clod fluff', build(b) {
       b.bot('mower', 11.6, 0, { roam: [10, 13.4] }); b.prop('bed', 15, 0, 2, 1.6); b.seed('gourd', 15, 1.6, { big: 1.1 }); b.bot('mower', 18.4, 0, { roam: [16.8, 20] }); b.prop('bed', 21.6, 0, 1.6, 2.8); b.floors('carrot', 21.6, 2.8, 1.1, 'twig', 2, 'mini mini', { post: { w: .3, h: 1.1 } });
     } },
     { id: 'v19', world: 19, name: 'Squirting Season', q: 'turnip fluff clod turnip', build(b) {
@@ -71,7 +71,7 @@
     } },
 
     /* ---------------- The Treehouse ---------------- */
-    { id: 'u11', world: 20, settle: 300, name: 'Sitting on Wood', q: 'fluff clod turnip', build(b) {
+    { id: 'u11', world: 20, settle: 300, name: 'Knock on Wood', q: 'fluff clod turnip', build(b) {
       b.floors('log', 13, 0, 2.6, 'plank', 3.6, 'sweeper mini mini', { post: { h: 1.5 } }); b.hang('log', 17.4, 2, 9, { w: 1, h: 1.6, heavy: 1.4 }); b.bot('sweeper', 19.6, 0); b.bot('mini', 17.4, 0);
     } },
     { id: 'u12', world: 20, settle: 300, name: 'Where I Stash My Nuts', q: 'fluff turnip clod', build(b) {
@@ -89,7 +89,7 @@
     { id: 'u16', world: 20, settle: 300, name: 'Dangling Participle', q: 'fluff clod zip', build(b) {
       b.hang('log', 11.4, 2.2, 9.6, { w: 1.2, h: 1.2, heavy: 2.4 }); b.floors('log', 14.4, 0, 2.4, 'plank', 3.4, 'max sweeper', { post: { h: 1.4 } }); b.hang('log', 17.6, 2.2, 9.6, { w: 1.2, h: 1.2, heavy: 2.4 }); b.floors('log', 20.4, 0, 2.2, 'plank', 3.2, 'sweeper mini', { post: { h: 1.4 } });
     } },
-    { id: 'u17', world: 20, settle: 300, name: 'Hang a Weight on It', q: 'shimmer clod turnip', build(b) {
+    { id: 'u17', world: 20, settle: 300, name: 'Counterweight', q: 'shimmer clod turnip', build(b) {
       const y = b.hang('plank', 12.4, 4.2, 9.2, { w: 3.4, h: .3 }); b.bot('sweeper', 11.8, y); b.put('acorn', 13.2, y); b.put('acorn', 13.9, y); b.bot('sweeper', 12.4, 0); const z = b.hang('plank', 16.8, 2.4, 9.2, { w: 3.4, h: .3 }); b.stack('crate', 16.2, z, 1); b.bot('mini', 16.2, z + 1.1); b.bot('mini', 17.6, z); b.bot('max', 16.8, 0); b.any('mini', 20.8, b.prop('branch', 20.8, 0, 1.2, 5));
     } },
     { id: 'u18', world: 20, settle: 300, name: 'Treetop Nudist Village', q: 'turnip clod fluff turnip', build(b) {

@@ -12,7 +12,7 @@
     for (const [n, l, c, d] of [[8, .52, 'rgba(120,150,190,.3)', PI / 8], [4, .74, 'rgba(230,120,90,.34)', 0], [4, .6, 'rgba(120,150,190,.45)', PI / 4]]) rep(n, i => { const a = d + i / n * TAU, u = R * l, v = R * .13; fill(g, P2(cos(a) * u, sin(a) * u, cos(a + .4) * v, sin(a + .4) * v, 0, 0, cos(a - .4) * v, sin(a - .4) * v), c); });
     [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]].forEach(([t, x, y]) => txt(g, t, x * R * .79, y * R * .79 + .17, .5, t === 'N' ? '#d8303c' : '#4a3a5c'));
     ink(g, oval(0, 0, R + .02), 'rgba(70,30,20,.35)', .16);
-    const T = q.t || 'SOUVENIR OF THE STRIP CLUB', m = T.length, step = .092; [...T].forEach((c, i) => { const a = -PI / 2 + (i - (m - 1) / 2) * step; g.save(); g.translate(cos(a) * R * .585, sin(a) * R * .585); g.rotate(a + PI / 2); txt(g, c, 0, .08, .23, '#8a4a28'); g.restore(); });
+    const T = q.t || 'SOUVENIR OF THE NORTH POLE', m = T.length, step = .092; [...T].forEach((c, i) => { const a = -PI / 2 + (i - (m - 1) / 2) * step; g.save(); g.translate(cos(a) * R * .585, sin(a) * R * .585); g.rotate(a + PI / 2); txt(g, c, 0, .08, .23, '#8a4a28'); g.restore(); });
   };
   /* red for the end that points, blue for the end that points the other way */
   paint.needle = (g, w, h, r, o) => {

@@ -11,9 +11,9 @@
 
   Levels.WORLDS.push(
     { key: 'moon', name: 'The Hairy Moon', space: true },
-    { key: 'station', name: 'Sphincter Station', space: true },
+    { key: 'station', name: 'Tin Can Station', space: true },
     { key: 'belt', name: 'The Chastity Belt', space: true },
-    { key: 'planet', name: 'Planet Cumsock', space: true },
+    { key: 'planet', name: 'Planet Sock', space: true },
     { key: 'junk', name: 'The Junk Drawers', space: true }
   );
 
@@ -34,7 +34,7 @@
       b.prop('crater', 20.4, 0, 2.6, 1.9); b.stack('rock', 20.8, 1.9, 2);
     } },
 
-    { id: 'm2', world: 5, ...MOON, name: 'Balls in Holes', q: 'fluff fluff fluff fluff', build(b) {
+    { id: 'm2', world: 5, ...MOON, name: 'Moon Golf', q: 'fluff fluff fluff fluff', build(b) {
       b.prop('tee', 8.4, 0, 0.34, 0.8); b.put('superball', 8.4, 0.8);              // a ball, a hole, and somebody in the hole
       b.prop('crater', 13.5, 0, 4.4, 0.8); b.prop('crater', 20.2, 0, 4.4, 0.8);
       b.bot('mini', 16.85, 0);
@@ -70,14 +70,14 @@
       b.sock(22.9, 2.2);
     } },
 
-    { id: 'm7', world: 5, ...MOON, name: 'Dropping a Load', q: 'zip clod zip', build(b) {
+    { id: 'm7', world: 5, ...MOON, name: 'Scrap Yard', q: 'zip clod zip', build(b) {
       const y = b.hut('can', 13, 0, 3, 'slab', { roof: { w: 4 } });
       b.bot('scrap', 13, 0); b.put('boulder', 12.4, y); b.put('boulder', 13.7, y);
       const z = b.prop('crater', 18, 0, 3.4, 1.4);
       b.bot('scrap', 17.6, z); b.put('can', 19.1, z);
     } },
 
-    { id: 'm9', world: 5, ...MOON, name: 'The D', q: 'pocket clod zip fluff', build(b) {
+    { id: 'm9', world: 5, ...MOON, name: 'The Dish', q: 'pocket clod zip fluff', build(b) {
       let y = b.hut('mast', 13.4, 0, 2, 'slab', { roof: { w: 2.9 } });
       b.bot('mini', 13.4, 0);
       y = b.hut('mast', 13.4, y, 1.3, 'slab', { roof: { w: 5 } });
@@ -114,7 +114,7 @@
       b.put('can', 12.6, 1.48);
     } },
 
-    { id: 't4', world: 6, name: 'Expired Condoms', q: 'fluff clod fluff fluff', build(b) {
+    { id: 't4', world: 6, name: 'Shelf Life', q: 'fluff clod fluff fluff', build(b) {
       [[12, 2.3], [15.2, 3.5], [18.4, 2.3]].forEach(([x, h], i) => { const y = b.shelf(x, h, 2.8, 'tray'); b.put('can', x - 0.6, y); b.put('can', x + 0.6, y); b.bot(i === 1 ? 'sweeper' : 'mini', x, 0); });      // the shelves only rest on their nails
     } },
 
@@ -139,7 +139,7 @@
       const y = b.hut('can', 13.6, 0, 3, 'tray', { roof: { w: 4 } }); b.bot('mini', 13.6, y); b.put('can', 14.8, y);
     } },
 
-    { id: 't8', world: 6, name: 'Recycled Underwear', q: 'zip clod fluff', build(b) {
+    { id: 't8', world: 6, name: 'Recycling Day', q: 'zip clod fluff', build(b) {
       let y = 0; for (let f = 0; f < 3; f++) { b.put('can', 13.4 - 1.35, y, { weak: f === 0 }); b.put('can', 13.4 + 1.35, y); if (f < 2) b.bot(f ? 'mini' : 'scrap', 13.4, y); y = b.put('tray', 13.4, y + 1.3, { w: 3.8 }); }
       b.put('bowling', 13.4, y);
       b.bot('scrap', 18, 0); b.row('can', [16.6, 19.5], 0); b.put('tray', 18.05, 1.3, { w: 4 }); b.bot('mini', 18, 1.48);
@@ -153,7 +153,7 @@
       b.sock(13.3, 8.2);
     } },
 
-    { id: 't10', world: 6, name: 'Breech Birth', boss: true, q: 'clod zip fluff pocket clod', build(b) {
+    { id: 't10', world: 6, name: 'Hull Breach', boss: true, q: 'clod zip fluff pocket clod', build(b) {
       b.window(22.4, 0.1, 4.2, { strong: 6.5 }); b.prop('bulkhead', 22.4, 4.3, 0.5, 5);       // even he will not hold on if that goes
       b.stack('can', 11.6, 0, 3); b.bot('mini', 11.6, 3.9);
       const p = b.put('tray', 16.8, 0, { w: 4.4 }); b.bot('wetvac', 16.8, p, { hpk: 1.6 });
@@ -166,19 +166,19 @@
       b.on(0, 4, () => { const r = b.hut('matchv', 0, 0, 1.9, 'stick', { post: { h: 1 }, roof: { w: 2.7 } }); b.bot('mini', 0, 0); b.put('superball', 0, r); });
     } },
 
-    { id: 'b3', world: 7, ...BELT, name: 'Ring Sting', q: 'fluff fluff fluff', planets: [globe(13.6, 5, 2.9)], build(b) {
+    { id: 'b3', world: 7, ...BELT, name: 'Domino Ring', q: 'fluff fluff fluff', planets: [globe(13.6, 5, 2.9)], build(b) {
       for (let i = 0; i < 9; i++) b.on(0, -62 + i * 20, () => b.put('domino', 0, 0, { h: 1.35, heavy: 1 + i * 0.12 }));      // they go all the way round to the other side
       b.on(0, 119, () => b.bot('mini', 0, 0));
       b.on(0, 200, () => b.bot('mini', 0, 0));
     } },
 
-    { id: 'b5', world: 7, ...BELT, name: 'Circle Jerk', q: 'fluff zip fluff fluff', planets: [globe(13.6, 4.8, 2.4)], build(b) {
+    { id: 'b5', world: 7, ...BELT, name: 'In Orbit', q: 'fluff zip fluff fluff', planets: [globe(13.6, 4.8, 2.4)], build(b) {
       b.sat(13.6, 4.8, 4.9, 4.4, 0.7, 1);                                            // anything near the charger gets back up
       b.on(0, -36, () => { b.hut('matchv', 0, 0, 2.1, 'stick', { post: { h: 1.1 }, roof: { w: 2.9 } }); b.bot('sweeper', 0, 0); });
       b.on(0, 48, () => { b.put('rock', 0, 0); b.bot('mini', 0, 0.85); });
     } },
 
-    { id: 'b2', world: 7, ...BELT, name: 'The Hairy Side', q: 'fluff fluff fluff', planets: [globe(12.6, 5, 2.2)], build(b) {
+    { id: 'b2', world: 7, ...BELT, name: 'The Far Side', q: 'fluff fluff fluff', planets: [globe(12.6, 5, 2.2)], build(b) {
       b.on(0, 90, () => { b.bot('mini', 0, 0); });                                   // you cannot see them from here, but the marble will bend the shot
       b.on(0, 150, () => { b.bot('mini', 0, 0); });
       b.on(0, -20, () => { b.put('slab', 0, 0, { w: 2.4 }); b.put('rock', 0, 0.32); });
@@ -195,7 +195,7 @@
       b.sock(10.2, 8.2);
     } },
 
-    { id: 'b7', world: 7, ...BELT, name: 'Loose Bowels', q: 'fluff clod fluff', planets: [globe(19.4, 3.2, 1.9)], build(b) {
+    { id: 'b7', world: 7, ...BELT, name: 'Loose Ends', q: 'fluff clod fluff', planets: [globe(19.4, 3.2, 1.9)], build(b) {
       /* nothing holds this fort down at all */
       for (const y of [5.6, 7.2, 8.8]) { b.put('slab', 10.6, y, { w: 3.4 }); b.bot(y < 7 ? 'sweeper' : 'mini', 10.6, y + 0.32); }
       for (const y of [6.2, 7.8]) { b.put('rock', 9.5, y); b.put('rock', 11.7, y); }
@@ -208,7 +208,7 @@
       b.put('boulder', 8.4, 8.6); b.put('rock', 9.8, 9.6); b.put('boulder', 11.4, 9);
     } },
 
-    { id: 'b8', world: 7, ...BELT, name: 'Bumper Humper', q: 'fluff fluff zip fluff fluff', planets: [globe(10.4, 1.6, 1, { pull: 14, style: 'yarn', bounce: 0.95, mat: 'foam', reach: 3 }), globe(13.4, 6.6, 1.2, { pull: 16, style: 'yarn', bounce: 0.95, mat: 'foam', reach: 3.3 }), globe(17.4, 3, 1.5, { pull: 22, reach: 4.2 })], build(b) {
+    { id: 'b8', world: 7, ...BELT, name: 'Pinball', q: 'fluff fluff zip fluff fluff', planets: [globe(10.4, 1.6, 1, { pull: 14, style: 'yarn', bounce: 0.95, mat: 'foam', reach: 3 }), globe(13.4, 6.6, 1.2, { pull: 16, style: 'yarn', bounce: 0.95, mat: 'foam', reach: 3.3 }), globe(17.4, 3, 1.5, { pull: 22, reach: 4.2 })], build(b) {
       b.on(0, 40, () => b.bot('mini', 0, 0)); b.on(1, -70, () => b.bot('mini', 0, 0)); b.on(1, 60, () => b.bot('mini', 0, 0)); b.on(2, -40, () => b.bot('sweeper', 0, 0));
       b.sock(13, 2);
     } },
@@ -226,7 +226,7 @@
       b.put('spool', 19.2, 0); b.put('spool', 14.8, 0);
     } },
 
-    { id: 'p4', world: 8, name: 'Bowling Balls Deep', q: 'fluff clod fluff', tunnels: [{ a: [8.4, 5, LEFT], b: [10.4, 0.62, RIGHT] }], build(b) {
+    { id: 'p4', world: 8, name: 'Bowling Night', q: 'fluff clod fluff', tunnels: [{ a: [8.4, 5, LEFT], b: [10.4, 0.62, RIGHT] }], build(b) {
       b.bot('sudsy', 12.4, 0);                                                        // the lane starts at the other end of the sock, and tonight the ball has opinions
       for (const x of [15.6, 16.6, 17.6]) b.put('pin', x, 0); b.put('stick', 16.6, 1.4, { w: 2.7 }); b.bot('mini', 16.6, 1.56);
       b.bot('mini', 18.8, 0); b.put('pin', 19.8, 0);
@@ -238,7 +238,7 @@
       b.bot('mini', 17.4, 0); b.bot('mini', 19.7, 0); b.put('spool', 18.5, 0, { weak: true }); b.put('superball', 18.5, 1.1);
     } },
 
-    { id: 'p5', world: 8, name: 'Left Nut, Right Nut', q: 'fluff fluff zip', tunnels: [{ a: [11.4, 1.6, LEFT], b: [18, 6.8, DOWN], hue: 0 }, { a: [11.4, 5.4, LEFT], b: [21.6, 1.2, LEFT], hue: 1 }], build(b) {
+    { id: 'p5', world: 8, name: 'Left Foot, Right Foot', q: 'fluff fluff zip', tunnels: [{ a: [11.4, 1.6, LEFT], b: [18, 6.8, DOWN], hue: 0 }, { a: [11.4, 5.4, LEFT], b: [21.6, 1.2, LEFT], hue: 1 }], build(b) {
       b.prop('wall', 13, 0, 0.7, 7);
       b.bot('sweeper', 15.4, 0); const y = b.stack('spool', 18, 0, 2); b.bot('mini', 18, y); b.put('spool', 16.6, 0); b.put('spool', 19.6, 0);
       b.sock(21, 4.8);
@@ -249,7 +249,7 @@
       const y = b.put('record', 14.9, 1.75, { w: 4 }); b.put('record', 18.2, 1.75, { w: 2.4 }); b.put('tumbler', 14.9, y); b.bot('mini', 14.9, y);
     } },
 
-    { id: 'p7', world: 8, name: 'Falling for a Stripper', q: 'clod fluff fluff', tunnels: [{ a: [14.6, 0.75, UP], b: [14.6, 7.2, DOWN] }], build(b) {
+    { id: 'p7', world: 8, name: 'Falling Forever', q: 'clod fluff fluff', tunnels: [{ a: [14.6, 0.75, UP], b: [14.6, 7.2, DOWN] }], build(b) {
       const y = b.shelf(14.6, 2.6, 3.4, 'record'); b.bot('mini', 14, y); b.bot('mini', 15.2, y);      // whoever drops into the bottom sock falls out of the top one
       const z = b.prop('wall', 19.2, 0, 2.6, 2.2); b.hut('vial', 19.2, z, 1.7, 'record', { post: { h: 1.2 } }); b.bot('sweeper', 19.2, z);
       b.sock(18, 6.6);

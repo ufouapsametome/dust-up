@@ -1,15 +1,20 @@
 #!/bin/bash
-# bash pack.sh <number> [where to put it]      puts the handoff package together: the folder this project sits in (HANDOFF.md, Dust-Up project, Reference) becomes "Dust-Up handoff <number>.zip".
-# It stops if something is missing, if a number in one place does not match the same number in another, or if the package is too big to attach to a chat.
+# bash pack.sh <number> [where to put it]      puts the handoff package together: the folder this project sits in (HANDOFF.md, Dust-Up project, Reference) becomes one file, "Dust-Up handoff <number> complete.zip".
+# From 8.8 to 9.1 it made two and three, for a limit of 30 MB that a chat does not have (it takes 500 MB a file).
+# It stops if something is missing or if a number in one place does not match the same number in another, and at the end it unzips the file and compares it with the folder.
 set -e
 N=$1; [ -n "$N" ] || { echo "which number? The one before this is in the first line of HANDOFF.md"; exit 1; }
-P=$(cd "$(dirname "$0")/.." && pwd); TOP=$(dirname "$P"); OUT=${2:-$(dirname "$TOP")}; mkdir -p "$OUT"; ZIP="$OUT/Dust-Up handoff $N.zip"
-for f in "$TOP/HANDOFF.md" "$P/README.md" "$P/android/dustup.jks" "$P/android/key.txt" "$P/app/index.html" "$P/tools/check.sh" "$P/tools/lab.js" "$TOP/Reference"; do [ -e "$f" ] || { echo "missing: $f"; exit 1; }; done
+P=$(cd "$(dirname "$0")/.." && pwd); TOP=$(dirname "$P"); OUT=${2:-$(dirname "$TOP")}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd); ZIP="$OUT/Dust-Up handoff $N complete.zip"
+for f in "$TOP/HANDOFF.md" "$P/README.md" "$P/android/dustup.jks" "$P/android/key.txt" "$P/app/index.html" "$P/app/js/music/theme.js" "$P/app/js/music/mac_49.js" "$P/app/js/music/shaft.js" "$P/app/js/music/win_mars.js" "$P/app/js/rectall.js" "$P/app/js/rectall_levels.js" "$P/app/js/rectall_levels2.js" "$P/app/js/clock6.js" "$P/app/js/clock56.js" "$P/app/js/tidetv_levels.js" "$P/app/js/rectall3_levels.js" "$P/app/js/parcel_levels.js" "$P/app/js/parcel2_levels.js" "$P/app/js/music/win_mail.js" "$P/app/js/shag_levels.js" "$P/app/js/shag_more_levels.js" "$P/app/js/music/win_lodge.js" "$P/app/img/room-shaft.webp" "$P/app/img/title-aisle.avif" "$P/app/img/logo-rainbow.avif" "$P/app/img/campaign-shag-lodge.webp" "$P/app/css/discount-aisle.css" "$P/app/fonts_aisle.css" "$P/android/res/mipmap-xxxhdpi/ic_dust_up_foreground.webp" "$P/app/js/girls/cheri.js" "$P/app/img/girls/cheri-4.avif" "$P/app/js/dream.js" "$P/app/img/gags/mac_01_03.avif" "$P/app/js/macabre_novelas.js" "$P/app/js/macabre_type.js" "$P/app/fonts_gags.css" "$P/app/js/music/mac_60.js" "$P/app/img/gags/mac_60_07.avif" "$P/app/js/bonus.js" "$P/app/js/bonus_levels6.js" "$P/app/js/bonus_art6.js" "$P/app/js/music/b13theremin.js" "$P/tools/check.sh" "$P/tools/lab.js" "$P/tools/t_bonus.js" "$P/tools/stuck.js" "$TOP/Reference"; do [ -e "$f" ] || { echo "missing: $f"; exit 1; }; done
 V=$(sed -n "s/.*VERSION = '\([0-9.]*\)'.*/\1/p" "$P/app/js/main.js" | head -1)
 grep -q "^NAME=$V;" "$P/android/build.sh" || { echo "android/build.sh does not say $V"; exit 1; }
 head -1 "$TOP/HANDOFF.md" | grep -q "handoff $N, version $V" || { echo "the first line of HANDOFF.md should say: # Dust-Up handoff $N, version $V"; exit 1; }
 head -1 "$P/README.md" | grep -q "Dust-Up $V" || { echo "the first line of README.md does not say $V"; exit 1; }
-STRAY=$(cd "$TOP" && find . -name '*.apk' -o -name node_modules -o -name '*.wav' -o -name '.DS_Store' -o -name '*.log' | head -5); [ -z "$STRAY" ] || { echo "does not belong in the package: $STRAY"; exit 1; }
-rm -f "$ZIP"; (cd "$(dirname "$TOP")" && zip -qr9 "$ZIP" "$(basename "$TOP")" -x '*.apk')
-S=$(stat -c %s "$ZIP"); echo "$ZIP: $((S / 1000)) KB of 30000"; [ "$S" -lt 29900000 ] || { echo "TOO BIG to attach. See \"The next package\" in HANDOFF.md"; exit 1; }
-unzip -tq "$ZIP" | tail -1
+GAP=$(grep -no '@@[A-Z]*@@' "$TOP/HANDOFF.md" | head -5); [ -z "$GAP" ] || { echo "HANDOFF.md still has something to fill in: $GAP"; exit 1; }
+# 9.7: the finished app lies in the package too, beside HANDOFF.md, because the owner wants one file and nothing beside it. It has to be the one the notes describe. Leave it out if the file ever gets too big: android/build.sh makes an identical one
+if [ -e "$TOP/Dust-Up.apk" ]; then grep -q "$(sha256sum "$TOP/Dust-Up.apk" | cut -c1-64)" "$TOP/HANDOFF.md" || { echo "Dust-Up.apk is not the app HANDOFF.md describes (the SHA-256 is another one)"; exit 1; }; else echo "note: no Dust-Up.apk beside HANDOFF.md, so the app is not in the package"; fi
+STRAY=$(cd "$TOP" && find . -path ./Dust-Up.apk -prune -o \( -name '*.apk' -o -name node_modules -o -name __pycache__ -o -name '*.wav' -o -name '.DS_Store' -o -name '*.log' \) -print | head -5); [ -z "$STRAY" ] || { echo "does not belong in the package: $STRAY"; exit 1; }
+grep -q "Dust-Up handoff $N complete.zip" "$TOP/HANDOFF.md" || { echo "HANDOFF.md should name its file near the top: Dust-Up handoff $N complete.zip"; exit 1; }
+B=$(basename "$TOP"); rm -f "$ZIP"; (cd "$(dirname "$TOP")" && zip -qr9 "$ZIP" "$B")
+S=$(stat -c %s "$ZIP"); echo "$ZIP: $((S / 1000000)) MB of 419"; [ "$S" -lt 419000000 ] || { echo "TOO BIG: a chat hands the owner no file over 400 MiB (9.9). See Size in HANDOFF.md for what to leave out first"; exit 1; }
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; unzip -q "$ZIP" -d "$T"; diff -r "$TOP" "$T/$B" && echo "it holds the whole folder: $(find "$T/$B" -type f | wc -l) files"

@@ -11,7 +11,7 @@
     { id: 'm11', world: 5, ...MOON, name: 'Moon Base, Third Base', q: 'fluff clod fluff', build(b) {
       b.floors('can', 13.2, 0, 2.6, 'slab', 3.7, 'sweeper mini mini'); b.any('sweeper', 18.2, b.prop('crater', 18.2, 0, 2.6, 1.5)); b.put('boulder', 16.1, 0);
     } },
-    { id: 'm12', world: 5, ...MOON, name: 'Pole Farm', q: 'fluff fluff pocket', build(b) {
+    { id: 'm12', world: 5, ...MOON, name: 'Antenna Farm', q: 'fluff fluff pocket', build(b) {
       [11, 13, 15.1, 17.3].forEach((x, i) => { const y = b.put('tray', x, b.put('mast', x, 0, { h: 2.3 + i * .35 }), { w: 1.4 }); if (i !== 1) b.bot('mini', x, y); else b.put('nut', x, y); }); b.bot('sweeper', 19.8, 0);
     } },
     { id: 'm13', world: 5, ...MOON, name: 'Skinny-Dip Crater', q: 'clod pocket fluff', build(b) {
@@ -23,7 +23,7 @@
     { id: 'm15', world: 5, ...MOON, name: 'Rock Bottom', q: 'pocket clod fluff', build(b) {
       b.wall('rock', 12, 0, 2, 4); b.bot('mini', 12, 3.4); b.bot('sweeper', 14.6, 0); b.wall('rock', 17.4, 0, 2, 3); b.bot('sweeper', 17.4, 2.55); b.bot('mini', 20, 0);
     } },
-    { id: 'm16', world: 5, ...MOON, name: 'Low Gravity, High Tits', q: 'zip fluff clod', build(b) {
+    { id: 'm16', world: 5, ...MOON, name: 'Low Gravity, High Stakes', q: 'zip fluff clod', build(b) {
       b.floors('mast', 15, 0, 2.4, 'slab', 3.2, 'sweeper mini mini boulder', { weak: [0, -1] }); b.any('mini', 19.6, b.prop('crater', 19.6, 0, 2.4, 2.4));
     } },
     { id: 'm17', world: 5, ...MOON, name: 'T Minus Three Inches', q: 'zip clod pocket fluff', build(b) {
@@ -41,7 +41,7 @@
     } },
 
     /* ---------------- Tin Can Station ---------------- */
-    { id: 't11', world: 6, name: 'Condom Machine', q: 'fluff clod fluff', build(b) {
+    { id: 't11', world: 6, name: 'Vending Machine', q: 'fluff clod fluff', build(b) {
       hull(b, 20.8, .1, 2.7); b.wall('can', 12.8, 0, 3, 3); b.bot('mini', 12.8, 3.9); b.bot('sweeper', 15.8, 0); b.bot('mini', 17.4, 0); b.put('can', 18.8, 0);
     } },
     { id: 't12', world: 6, name: 'Zero-G Spot', q: 'fluff zip fluff', build(b) {
@@ -53,7 +53,7 @@
     { id: 't14', world: 6, name: 'Mooning the Skylight', q: 'fluff clod zip fluff', build(b) {
       hull(b, 20.6, 3.4, 2.6, 4); b.lever(10.4, 6); b.floors('can', 13.4, 0, 2.7, 'tray', 3.8, 'sweeper mini mini'); b.bot('scrap', 17.6, 0); b.bot('mini', 19.2, 0);
     } },
-    { id: 't15', world: 6, name: 'Oiled Up in the Can', q: 'zip clod zip', build(b) {
+    { id: 't15', world: 6, name: 'Can Opener', q: 'zip clod zip', build(b) {
       b.floors('can', 12.6, 0, 3, 'tray', 4.2, 'scrap mini'); b.floors('can', 17.8, 0, 3, 'tray', 4.2, 'scrap scrap'); b.bot('mini', 15.2, 0);
     } },
     { id: 't16', world: 6, name: 'Tonsil Hockey', q: 'fluff zip fluff fluff', build(b) {
@@ -65,7 +65,7 @@
     { id: 't18', world: 6, name: 'Take Us to Your Anus', q: 'fluff clod fluff zip', build(b) {
       b.prop('bulkhead', 12, 3.4, .5, 3.6); b.lever(12.62, 5.2); b.floors('battery', 15.6, 0, 2.8, 'tin', 3.8, 'max scrap'); b.bot('sweeper', 19.4, 0); b.bot('mini', 11.6, 0); b.put('can', 12.9, 0);
     } },
-    { id: 't19', world: 6, name: 'Explosive Diarrhea in Space', q: 'clod zip fluff clod', build(b) {
+    { id: 't19', world: 6, name: 'Decompression', q: 'clod zip fluff clod', build(b) {
       hull(b, 22, .1, 2.8); b.prop('bulkhead', 19.6, 0, .4, 1.3); b.wall('tin', 20.75, 0, 1, 4); b.bot('sweeper', 17.8, 0); b.floors('can', 13.4, 0, 2.8, 'tray', 3.9, 'scrap mini+mini'); b.bot('hover', 17.6, 5); b.lever(9.6, 6.4);
     } },
     { id: 't20', world: 6, name: 'Everybody Pull Out', boss: true, q: 'clod zip fluff clod pocket clod', build(b) {
@@ -85,7 +85,7 @@
     { id: 'b14', world: 7, ...BELT, name: 'Full Moon, Pants Down', q: 'fluff clod fluff', planets: [globe(17, 3.8, 2.7), globe(10.4, 8.2, 1.1)], build(b) {
       b.on(1, 0, () => b.bot('mini', 0, 0)); b.on(0, -50, () => { b.stack('rock', 0, 0, 2); b.bot('mini', 0, 1.7); }); b.on(0, 14, () => { b.put('slab', 0, 0, { w: 2.6 }); b.bot('scrap', 0, .32); }); b.on(0, 74, () => b.bot('sweeper', 0, 0));
     } },
-    { id: 'b15', world: 7, ...BELT, name: 'Ring Piece', q: 'clod fluff fluff', planets: [globe(18.4, 4.4, 1.7)], build(b) {
+    { id: 'b15', world: 7, ...BELT, name: 'Ring Around', q: 'clod fluff fluff', planets: [globe(18.4, 4.4, 1.7)], build(b) {
       for (const [x, y] of [[10.4, 3], [12.2, 5], [10.4, 7]]) { b.put('slab', x, y, { w: 2.2 }); b.bot('mini', x, y + .32); } b.put('boulder', 12.2, 2.2); b.put('rock', 9.2, 5); b.on(0, -60, () => b.bot('sweeper', 0, 0)); b.on(0, 60, () => { b.put('rock', 0, 0); b.bot('mini', 0, .85); });
     } },
     { id: 'b16', world: 7, ...BELT, name: 'Threesome Problem', q: 'fluff pocket fluff', planets: [globe(10.8, 3, 1.4), globe(15.2, 7.2, 1.5), globe(18.6, 2.8, 1.8)], build(b) {
@@ -105,7 +105,7 @@
     } },
 
     /* ---------------- Planet Sock ---------------- */
-    { id: 'p11', world: 8, name: 'Side Boob', q: 'fluff clod fluff', tunnels: [{ a: [10.8, 6.4, LEFT], b: [21.4, 1.2, LEFT] }], build(b) {
+    { id: 'p11', world: 8, name: 'Side Door', q: 'fluff clod fluff', tunnels: [{ a: [10.8, 6.4, LEFT], b: [21.4, 1.2, LEFT] }], build(b) {
       b.prop('wall', 12.4, 0, .8, 3.2); b.bot('sweeper', 14.6, 0); b.bot('mini', 16.4, 0); b.floors('spool', 18.8, 0, 2, 'record', 2.9, 'mini mini');
     } },
     { id: 'p12', world: 8, name: 'Poop Chute', q: 'clod fluff fluff', tunnels: [{ a: [11.4, 5.4, UP], b: [16.2, 7.6, DOWN] }], build(b) {
@@ -123,7 +123,7 @@
     { id: 'p16', world: 8, name: 'Going Down', q: 'fluff clod fluff clod', tunnels: [{ a: [16, .75, UP], b: [16, 8.2, DOWN] }], build(b) {
       for (const [x, y] of [[12.2, 2.6], [19.8, 2.6], [12.2, 5], [19.8, 5]]) { const t = b.shelf(x, y, 3, 'record'); b.bot(y > 3 ? 'mini' : 'sweeper', x, t); } b.prop('wall', 13.9, 0, .5, 1.6); b.prop('wall', 18.1, 0, .5, 1.6); b.bot('mini', 14.7, 0);
     } },
-    { id: 'p17', world: 8, name: 'Foursome', q: 'fluff pocket fluff', tunnels: [{ a: [10.4, 6.6, LEFT], b: [15.6, 1.1, RIGHT] }, { a: [10.4, 3.2, LEFT], b: [20.8, 6, LEFT] }], build(b) {
+    { id: 'p17', world: 8, name: 'Pair of Pairs', q: 'fluff pocket fluff', tunnels: [{ a: [10.4, 6.6, LEFT], b: [15.6, 1.1, RIGHT] }, { a: [10.4, 3.2, LEFT], b: [20.8, 6, LEFT] }], build(b) {
       b.prop('wall', 12, 0, .7, 7.4); b.bot('sweeper', 17.6, 0); b.bot('mini', 19.4, 0); b.prop('wall', 17.6, 4, 3, .4); b.bot('mini', 17, 4.4); b.bot('mini', 18.3, 4.4);
     } },
     { id: 'p18', world: 8, name: 'Cold Feet, Warm Sock', q: 'clod shimmer pocket fluff', tunnels: [{ a: [13.6, 5.6, LEFT], b: [19.4, 6.4, DOWN] }], build(b) {
@@ -132,7 +132,7 @@
     { id: 'p19', world: 8, name: 'Down the Bunny Hole', q: 'fluff clod tacky pocket', tunnels: [{ a: [11.2, 1, LEFT], b: [18, 8, DOWN] }, { a: [18, .75, UP], b: [21.6, 5, LEFT] }], build(b) {
       b.prop('wall', 12.2, 0, .7, 4.5); b.prop('wall', 15.6, 3.2, 3.4, .4); b.bot('sweeper', 14.6, 3.6); b.put('sockball', 16.4, 3.6); b.bot('sweeper', 14.4, 0); b.bot('mini', 16.2, 0); b.floors('spool', 20.6, 0, 1.7, 'record', 2.7, 'mini mini', { weak: [0, -1] }); b.bot('mini', 12.2, 4.5);
     } },
-    { id: 'p20', world: 8, name: 'Nature Abhors a Dry Hump', boss: true, q: 'clod achoo zip shimmer tacky pocket clod', tunnels: [{ a: [10.4, 6.8, LEFT], b: [18.6, 8.6, DOWN] }], build(b) {
+    { id: 'p20', world: 8, name: 'Nature Abhors a Vacuum', boss: true, q: 'clod achoo zip shimmer tacky pocket clod', tunnels: [{ a: [10.4, 6.8, LEFT], b: [18.6, 8.6, DOWN] }], build(b) {
       b.bot('bigvac', 18.6, 0); b.floors('spool', 12.4, 0, 2.3, 'record', 3.2, 'sweeper mini+kernel'); b.put('kernel', 14.8, 0); b.put('kernel', 10.4, 0); const y = b.shelf(14, 5, 3, 'record'); b.put('mug', 13.4, y); b.put('kernel', 14.6, y); b.put('sockball', 8.6, 0);
     } }
   );

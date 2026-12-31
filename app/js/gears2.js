@@ -82,10 +82,10 @@
       if (o.out) continue; const q = clamp((t - o.glideT) / GLIDE, 0, 1), e = q * q * (3 - 2 * q); o.home[0] = o.from[0] + (o.goal[0] - o.from[0]) * e; o.home[1] = o.from[1] + (o.goal[1] - o.from[1]) * e + o.sag; if (q < 1) o.body.setAwake(true); }
   }
   X.riders = s => { const M = riders0(s); for (const o of s.swings || []) if (!M.has(o)) M.set(o, 'hung'); return M; };
-  /* is anything standing in a doorway? A door waits for it to move on */
-  function clear(s, o) { let free = true; const p = o.body.getPosition(), x = o.w / 2 + 0.03, y = o.h / 2; s.world.queryAABB(new pl.AABB(V(p.x - x, p.y - y), V(p.x + x, p.y + y)), f => { const u = f.getBody().getUserData(); if (u && u !== o && (u.type === 'bot' || u.type === 'bunny' || u.type === 'item' && !u.fixed && !u.still) && !f.isSensor()) free = false; return free; }); return free; }
+  /* is anything standing in a doorway? A door waits for it to move on. stirT: when anybody in there last moved, or somebody last pressed. The end of a lost game waits for a door only until three seconds after that (10.1): a bottle that has come to rest in a doorway is not going anywhere, and up to 10.0 such a game never ended */
+  function clear(s, o) { let free = true; const p = o.body.getPosition(), x = o.w / 2 + 0.03, y = o.h / 2; s.world.queryAABB(new pl.AABB(V(p.x - x, p.y - y), V(p.x + x, p.y + y)), f => { const u = f.getBody().getUserData(); if (u && u !== o && (u.type === 'bot' || u.type === 'bunny' || u.type === 'item' && !u.fixed && !u.still) && !f.isSensor()) { free = false; const v = f.getBody().getLinearVelocity(); if (v.x * v.x + v.y * v.y > 0.0025) o.stirT = s.t; } return true; }); return free; }
   function doors(s, t) {
-    for (const o of s.sliders) {                     // shutting waits for the doorway to clear, and opening waits for whatever has to shut first: two doors on one plunger are never both open
+    for (const o of s.sliders) { if (o.asked !== o.want) { o.asked = o.want; o.stirT = t; }                     // shutting waits for the doorway to clear, and opening waits for whatever has to shut first: two doors on one plunger are never both open
       if (o.want !== o.shut && (o.want ? clear(s, o) : !s.sliders.some(q => q.want && !q.shut && q.spec.by === o.spec.by))) { o.shut = o.want; o.body.setActive(o.shut); o.slideT = t; s.events.push({ e: 'slide', x: o.x, y: o.y, shut: o.shut, id: o.id }); awake(s); }
       o.slid = clamp(o.slid + (o.shut ? -1 : 1) * STEP / 0.3, 0, 1);                     // how far up it is, for the picture
     }
@@ -96,7 +96,7 @@
   X.air = (s, t, all) => { air0(s, t, all); if (s.held) return; if (s.sliders && s.sliders.length) doors(s, t); if (s.boats && s.boats.length) sinking(s, t); if (s.patrol && s.patrol.length) beat(s, t); if (s.clews && s.clews.length) knit(s, t); };
   /* a boat that is on her way down, however slowly, is still going somewhere: the end waits for her */
   function sinking(s, t) { for (const o of s.boats) { if (o.dead) continue; const y = o.body.getPosition().y; if (!o.log || t - o.log[0] > 0.5) { o.going = !!o.log && s.shots > 0 && o.log[1] - y > 0.02; o.log = [t, y]; } } }
-  X.busy = s => busy0(s) || !!(s.clews && s.clews.some(o => o.pulls && o.popT && s.t - o.popT < UNDO + 0.5 && (o.dead || hypot(o.gvx, o.gvy) > 0.3))) || !!(s.patrol && s.patrol.length && (s.shots > s.beats || s.t - s.beatT < GLIDE + 0.4) && s.patrol.some(o => !o.out && !o.dead)) || !!(s.sliders && s.sliders.some(o => o.want !== o.shut)) || !!(s.boats && s.boats.some(o => o.going && !o.dead));
+  X.busy = s => busy0(s) || !!(s.clews && s.clews.some(o => o.pulls && o.popT && s.t - o.popT < UNDO + 0.5 && (o.dead || hypot(o.gvx, o.gvy) > 0.3))) || !!(s.patrol && s.patrol.length && (s.shots > s.beats || s.t - s.beatT < GLIDE + 0.4) && s.patrol.some(o => !o.out && !o.dead)) || !!(s.sliders && s.sliders.some(o => o.want !== o.shut && s.t - o.stirT < 3)) || !!(s.boats && s.boats.some(o => o.going && !o.dead));
   /* the air only leaves the room that is open to space: whoever has a shut door between himself and the broken window feels nothing */
   X.lee = (s, o, p, L) => !!s.sliders && s.sliders.some(q => q.shut && q.spec.seal !== 0 && (q.x - p.x) * L.dir > 0 && (L.x - q.x) * L.dir > 0);
   return Sim;

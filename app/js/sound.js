@@ -1,7 +1,7 @@
 /* Dust-Up: every knock, crash and voice is made on the spot. Only the soundtrack is recorded: see js/music and tools/music. */
 (function () {
   'use strict';
-  let ac = null, out, fx, mus, air, hiss, timer = 0, song = null, want = null, room = null, wantRoom = null, bed = [];
+  let ac = null, out, hall, fx, mus, air, hiss, timer = 0, song = null, want = null, room = null, wantRoom = null, bed = [];
   const on = { music: 1, sfx: 1 };                                       // 0 is off, 1 is full
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -13,9 +13,10 @@
     try { ac = new C({ latencyHint: 'interactive' }); } catch (e) { return; }
     const squash = ac.createDynamicsCompressor(); squash.threshold.value = -14; squash.ratio.value = 5; squash.connect(ac.destination);
     out = ac.createGain(); out.gain.value = 0.9; out.connect(squash);
-    fx = ac.createGain(); fx.gain.value = on.sfx; fx.connect(out);
-    mus = ac.createGain(); mus.gain.value = on.music * MUS; mus.connect(out);
-    air = ac.createGain(); air.gain.value = on.sfx * AIR; air.connect(out);
+    hall = ac.createGain(); hall.connect(out);                              // everything the game itself plays goes through here, so that hush() can silence it all while a pin-up girl is on
+    fx = ac.createGain(); fx.gain.value = on.sfx; fx.connect(hall);
+    mus = ac.createGain(); mus.gain.value = on.music * MUS; mus.connect(hall);
+    air = ac.createGain(); air.gain.value = on.sfx * AIR; air.connect(hall);
     const n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; hiss = b;
     ac.resume().catch(() => {});
     tick(); if (want) play(want); if (wantRoom) ambience(wantRoom);
@@ -176,7 +177,7 @@
      A recording is exactly one turn of its loop, with a quarter of a second more at either end, so the seam falls in the middle of something that sounds the same on both sides.
      A tune is about three minutes long and a level is not, so a tune that comes back picks up at the bar where it was left, not at the top. Over a few levels the whole of it gets heard, the breaks and solos too. */
   const PRE = .25, RATE = 48000, ROOM = 300, shelf = new Map(), waiting = {}, long = {}, left = {}; let deck = null;
-  const WINS = ['win', 'win_far', 'win_tide', 'win_tv', 'win_yard', 'win_fridge'], short = k => k === 'lose' || k.startsWith('win');      // the stings: three seconds each, all kept ready
+  const WINS = ['win', 'win_far', 'win_tide', 'win_tv', 'win_yard', 'win_fridge', 'win_mars'], short = k => k === 'lose' || k.startsWith('win'); { const P = window.Levels && window.Levels.WORLDS.find(w => w.key === 'skyline'); if (P) { while (WINS.length < P.camp) WINS.push('win'); WINS[P.camp] = 'win_mail'; } } if (window.Sim && window.Sim.LODGE) WINS[window.Sim.LODGE.camp] = 'win_lodge';      // the stings: three seconds each, all kept ready
   function tape(name, len, data, bar) { const w = waiting[name]; if (!w) return; delete waiting[name]; const s = atob(data), n = s.length, d = new Uint8Array(n); for (let i = 0; i < n; i++) d[i] = s.charCodeAt(i); ac.decodeAudioData(d.buffer, b => { b.turn = len / RATE; b.bar = bar || 0; w.ok(b); }, () => w.no()); }
   function load(name) {
     if (shelf.has(name)) { const p = shelf.get(name); shelf.delete(name); shelf.set(name, p); return p; }
@@ -248,9 +249,10 @@
     go(name, ...a) { if (ac && on.sfx && ac.state === 'running') { try { S[name](...a); } catch (e) { console.error('a sound was skipped:', name, e.message); } } },      // 8.4: a sound that cannot be made must never stop the game
     set(k, v) { on[k] = +v || 0; if (ac) { if (k === 'music') { glide(mus, on.music * MUS); if (on.music ? !song : song) { const w = want; play(w); want = w; } } else { glide(fx, on.sfx); glide(air, on.sfx * AIR); } } },
     duck(v) { if (ac && on.music) glide(mus, (v ? DUCK : MUS) * on.music); if (ac && on.sfx) glide(air, (v ? AIR * .3 : AIR) * on.sfx); },
+    hush(v) { if (ac) { hall.gain.cancelScheduledValues(ac.currentTime); hall.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, .16); } },
     sleep() { if (ac && ac.state === 'running') ac.suspend().catch(() => {}); },
     wake() { if (ac && ac.state !== 'running') ac.resume().catch(() => {}); },
     tape, get names() { return Object.keys(S); }, get playing() { return deck && deck.name; }, get at() { return where(); }, get from() { return deck ? deck.off : 0; }, get kept() { return [...shelf.keys()]; }, get rang() { return rang; },
-    kit: { tone, puff, voice, hz, rand, HIT, BREAK, S, BEDS, BITS, PITCH, SIZE, get mus() { return mus; }, get fx() { return fx; }, get ac() { return ac; } }
+    kit: { tone, puff, voice, hz, rand, HIT, BREAK, S, BEDS, BITS, PITCH, SIZE, get mus() { return mus; }, get fx() { return fx; }, get out() { return out; }, get ac() { return ac; } }
   };
 })();

@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), acorn = (() => { for (const p of ['acorn', '/opt/npm-tools/node_modules/acorn']) try { return require(p); } catch (e) { /* try the next place */ } console.log('this needs acorn: npm install acorn'); process.exit(1); })();
 const app = path.join(__dirname, '..', 'app'), dir = path.join(app, 'js'), R = [], spell = process.argv[2] === 'spell';
 const code = s => /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\(|M[\d.\s-]|\d+(\.\d+)?(px|em|%)?$)/i.test(s) || /^[\d\s.,MLHVCSQTAZmlhvcsqtaz-]+$/.test(s) || /^((italic|bold) )*(\d{3} )?\d+px /.test(s) || /^<(svg|path|circle|div|span|button|img|p|h\d|em|b|i|u|s|small|strong|canvas|textarea|input)\b/.test(s) && !/[A-Za-z]{3,} [A-Za-z]{2,}/.test(s.replace(/<[^>]*>/g, ''));
-const BUNNIES = new Set('fluff clod achoo zip shimmer tacky pocket squelch rerun turnip polly pom echo'.split(' '));
+const BUNNIES = new Set('fluff clod achoo zip shimmer tacky pocket squelch rerun turnip polly pom echo quickie rebound'.split(' '));
 const keep = v => { if (typeof v !== 'string') return false; const t = v.trim(); return t.length > 1 && /[A-Za-z]{2}/.test(t) && (/[A-Z]/.test(t) || /\s/.test(t)) && !code(t) && !t.split(/\s+/).every(w => BUNNIES.has(w)); };
 const walk = (n, f) => { if (!n || typeof n.type !== 'string') return; f(n); for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(c => walk(c, f)); else if (v && typeof v === 'object' && k !== 'loc') walk(v, f); } };
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) { let ast; try { ast = acorn.parse(fs.readFileSync(path.join(dir, f), 'utf8'), { ecmaVersion: 'latest', locations: true }); } catch (e) { console.log('cannot read', f, e.message); continue; }

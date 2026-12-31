@@ -108,7 +108,7 @@
   };
   X.busy = s => busy0(s) || !!(s.ships && s.ships.some(o => o.sailed && !o.dead && s.t - o.sailed < 3));
   Object.assign(Sim.GOALS, {
-    launched: { ok: s => !!s.stat.launched, say: () => 'Launch the ship and win. She slides right in' },
+    launched: { ok: s => !!s.stat.launched, say: () => 'Launch the ship and win' },
     snow: { ok: s => (s.stat.snow || 0) >= 1.2, say: () => 'Start a giant snowball and win' }
   });
   return Sim;

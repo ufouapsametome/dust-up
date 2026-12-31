@@ -1,0 +1,5 @@
+/* node shotpanel.js <out.png> mac_01 7 0.6 3.4      (handoff 12) one panel of a gag as a phone shows it, caption and balloons included, at the seconds named. The panel is counted from 0. Writes out_0.png, out_1.png and so on. */
+const T=__dirname + '/';const {open}=require(T+'pw.js');
+(async()=>{const [,,out,id,i,...ts]=process.argv;const {browser,page,errs}=await open({dpr:2.625,gags:1,args:['--allow-file-access-from-files']});await page.waitForTimeout(500);
+for(const [n,t] of ts.entries()){const im=await page.evaluate(async([id,i,t])=>{if(Macabre.current!==id){Macabre.stop();Macabre.play(id);}Macabre.panel=+i;await new Promise(r=>setTimeout(r,900));Macabre.panel=+i;Macabre.time=+t;const c=document.createElement('canvas');c.width=2402;c.height=1082;const g=c.getContext('2d');Macabre.draw(g,2402,1082,2.625,[47,47]);return c.toDataURL('image/png');},[id,i,t]);require('fs').writeFileSync(out.replace('.png','_'+n+'.png'),Buffer.from(im.split(',')[1],'base64'));}
+console.log('errs',errs.slice(0,3));await browser.close();})().catch(e=>{console.log(e.stack);process.exit(1)});

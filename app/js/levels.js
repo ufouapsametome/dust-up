@@ -1,7 +1,7 @@
 /* Dust-Up: every level, built from small stacking helpers.
    put() sets a thing down at height y and returns the height of its top, so stacks read top to bottom. */
 (function (root, make) {
-  if (typeof module === 'object' && module.exports) { let d = {}; try { d = require('./data.js'); } catch (e) { /* not made yet */ } require('./tricks.js'); require('./wild.js'); require('./wild2.js'); require('./gears.js'); require('./gears2.js'); require('./gears3.js'); require('./gears4.js'); module.exports = make(require('./sim.js'), d); for (const f of ['space', 'tide', 'tv', 'yard', 'fridge', 'more1', 'more2', 'more3', 'more4', 'more5', 'more6', 'show', 'show2', 'clock1', 'clock2', 'clock3', 'clock4', 'tweak1']) try { require(`./${f}.js`); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND' || !String(e.message).includes(`./${f}.js`)) throw e; } module.exports.sort(); require('./round2.js'); require('./plans.js'); }
+  if (typeof module === 'object' && module.exports) { let d = {}; try { d = require('./data.js'); } catch (e) { /* not made yet */ } require('./tricks.js'); require('./wild.js'); require('./wild2.js'); require('./gears.js'); require('./gears2.js'); require('./gears3.js'); require('./gears4.js'); require('./parcel_rules.js'); require('./parcel_more.js'); require('./gears5.js'); require('./gears56.js'); require('./gears6.js'); require('./tidetv_rules.js'); try { require('./rectall_rules.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } /* RECTALL */ require('./shag_rules.js'); require('./parcel2_rules.js'); require('./shag_more_rules.js'); module.exports = make(require('./sim.js'), d); for (const f of ['space', 'tide', 'tv', 'yard', 'fridge', 'more1', 'more2', 'more3', 'more4', 'more5', 'more6', 'show', 'show2', 'clock1', 'clock2', 'clock3', 'clock4', 'tweak1', 'clock5', 'clock56', 'clock6', 'tidetv_levels']) try { require(`./${f}.js`); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND' || !String(e.message).includes(`./${f}.js`)) throw e; } try { require('./rectall_levels.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } /* RECTALL */ try { require('./rectall_levels2.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } /* RECTALL 2 */ for (const f of ['parcel_levels', 'parcel2_levels', 'shag_levels', 'shag_more_levels', 'rectall3_levels']) require(`./${f}.js`); module.exports.sort(); require('./round2.js'); require('./plans.js'); require('./bonus_levels.js'); }
   else root.Levels = make(root.Sim, root.DustData || {});
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (Sim, DATA) {
   'use strict';
@@ -126,8 +126,8 @@
   const WORLDS = [
     { key: 'couch', name: 'The Casting Couch' },
     { key: 'kitchen', name: 'The Sticky Floor' },
-    { key: 'attic', name: 'The Porn Attic' },
-    { key: 'laundry', name: 'The Skidmark Room' },
+    { key: 'attic', name: 'The Attic' },
+    { key: 'laundry', name: 'The Laundry Room' },
     { key: 'socks', name: 'Crusty Sock Drawer' }           // bonus levels, one for each room's three lost socks
   ];
 
@@ -139,7 +139,7 @@
       b.bot('sweeper', 15.5, y);
     } },
 
-    { id: 'c2', world: 0, name: 'Cock Block Party', q: 'fluff fluff fluff', build(b) {
+    { id: 'c2', world: 0, name: 'Block Party', q: 'fluff fluff fluff', build(b) {
       const r = b.hut('matchv', 12.6, 0, 2.3, 'stick', { roof: { w: 3 } });
       b.bot('sweeper', 12.6, 0); b.put('superball', 12.6, r);                      // hit the ball and it goes looking for trouble
       b.bot('mini', 16.1, 0);
@@ -163,14 +163,14 @@
       b.sock(20.2, 6.3);
     } },
 
-    { id: 'c4', world: 0, name: 'Glass Half Fucked', q: 'fluff fluff fluff', build(b) {
+    { id: 'c4', world: 0, name: 'Under Glass', q: 'fluff fluff fluff', build(b) {
       b.put('tumbler', 13, 0); b.bot('sweeper', 13, 0);
       b.put('mug', 13, b.shelf(13, 4.3, 2.4, 'stick'));                            // something heavy, on something flimsy, over something fragile
       const y = b.stack('book', 17.3, 0, 2, { w: 2.8 });
       b.put('tumbler', 17.3, y); b.bot('mini', 17.3, y);
     } },
 
-    { id: 'c6', world: 0, name: 'Drop Trou', q: 'clod clod', build(b) {
+    { id: 'c6', world: 0, name: 'Drop In', q: 'clod clod', build(b) {
       for (const x of [13.9, 17.1]) { b.put('crayon', x, 0, { weak: x < 15 }); b.stack('block', x, 1.9, 3); }
       const y = b.put('stick', 15.5, 4.9, { w: 3 });
       b.bot('mini', 15.5, y);
@@ -178,7 +178,7 @@
       b.put('die', 13.6, 4.9, { w: .7, h: .7 }); b.put('die', 17.4, 4.9, { w: .7, h: .7 });
     } },
 
-    { id: 'c8', settle: true, world: 0, name: 'Bumping Uglies', q: 'clod fluff clod fluff', build(b) {
+    { id: 'c8', settle: true, world: 0, name: 'Seesaw', q: 'clod fluff clod fluff', build(b) {
       b.prop('wedge', 14.4, 0, 1.1, 1.5);
       b.lay('ruler', 14.455, 1.5956, -0.58, { w: 5.4, strong: 9, heavy: 9 });
       b.lay('mug', 16.762, 0.929, -0.58);                                          // land on the high end and the mug goes flying
@@ -253,7 +253,7 @@
       b.sock(23, 5.2);
     } },
 
-    { id: 'k4', tough: 1.35, world: 1, name: 'Nipping Out', q: 'fluff clod fluff', build(b) {
+    { id: 'k4', tough: 1.35, world: 1, name: 'Cold Snap', q: 'fluff clod fluff', build(b) {
       for (const x of [12.6, 17.7]) {
         const g = x < 15 ? 1.2 : 1.42;
         b.put('ice', x - g, 0, { weak: true }); b.stack('ice', x - g, 1, 2); b.stack('ice', x + g, 0, 3);
@@ -263,7 +263,7 @@
       }
     } },
 
-    { id: 'k6', world: 1, name: 'Salt, Battery, Buggery', q: 'zip zip fluff', build(b) {
+    { id: 'k6', world: 1, name: 'Salt and Battery', q: 'zip zip fluff', build(b) {
       const y = b.hut('battery', 13.2, 0, 2.2, 'tin', { roof: { w: 3 } });
       b.bot('sweeper', 13.2, 0);
       b.put('shaker', 13.2, y);
@@ -362,7 +362,7 @@
       b.bot('sweeper', 20.2, 2.2); b.bot('mini', 18.4, 0);
     } },
 
-    { id: 'a4', world: 2, name: 'Crayon Dicks', q: 'fluff clod shimmer fluff', build(b) {
+    { id: 'a4', world: 2, name: 'Crayon Box', q: 'fluff clod shimmer fluff', build(b) {
       const xs = [12.2, 14.4, 16.6, 18.8];
       xs.forEach((x, i) => b.put('crayon', x, 0, { weak: i === 1 || i === 2 }));
       b.row('pencil', [13.3, 17.7], 1.9, { w: 2.9 });
@@ -452,7 +452,7 @@
       b.sock(23.2, 4.6);
     } },
 
-    { id: 'l5', world: 3, name: 'Shit-Shape', q: 'fluff tacky shimmer clod', build(b) {
+    { id: 'l5', world: 3, name: 'Shipshape', q: 'fluff tacky shimmer clod', build(b) {
       const y = b.prop('hull', 15.8, 0, 7.4, 1.3);
       b.bot('mini', 12.7, y);
       b.put('block', 14.3, y, { weak: true }); b.put('spool', 14.3, y + 1); let m = b.put('crayon', 14.3, y + 2.1, { deco: 'sail' }); m = b.put('stick', 14.3, m, { w: 2.2 });
@@ -463,7 +463,7 @@
       b.bot('sweeper', 17.5, t);
     } },
 
-    { id: 'l6', world: 3, name: 'Storm the Back Gate', q: 'clod tacky fluff clod', build(b) {
+    { id: 'l6', world: 3, name: 'Castle Keep', q: 'clod tacky fluff clod', build(b) {
       for (const x of [11.8, 19.4]) { b.put('crayon', x, 0); b.stack('block', x, 1.9, 2); b.put('mug', x, 3.9, { w: .8, h: .8 }); }
       for (const x of [14, 17.2]) { b.put('block', x, 0, { weak: x < 15 }); b.put('block', x, 1); }
       b.bot('mini', 21, 0);
@@ -494,7 +494,7 @@
       b.row('candle', [c - 1, c + 1], y); b.bot('sweeper', c, y);
     } },
 
-    { id: 'l7', world: 3, name: 'Blowing a Full Load', q: 'tacky clod zip fluff', build(b) {
+    { id: 'l7', world: 3, name: 'Full Load', q: 'tacky clod zip fluff', build(b) {
       let y = 0; const who = ['sweeper', 'mini', 'mini'];
       for (let f = 0; f < 3; f++) { const g = 3.1 - f * 0.4; b.put('mug', 15 - g / 2, y, { weak: f < 2 }); b.put('mug', 15 + g / 2, y, { weak: f === 0 }); b.bot(who[f], 15, y); y = b.put('tile', 15, y + 1.2, { w: g + 1.3 }); }
       b.put('bowling', 15, y);                                                    // on top of it all, a bowling ball
@@ -535,7 +535,7 @@
     } },
 
     /* ---------------- The Sock Drawer (bonus) ---------------- */
-    { id: 's1', world: 4, room: 0, name: 'Odd Cocks', q: 'fluff fluff fluff fluff', build(b) {
+    { id: 's1', world: 4, room: 0, name: 'Odd Socks', q: 'fluff fluff fluff fluff', build(b) {
       let y = 0; const odd = [2, 0, 1, 1];
       for (let f = 0; f < 4; f++) { const n = 5 - f; for (let i = 0; i < n; i++) b.put(i === odd[f] ? 'superball' : 'sockball', 15.4 + (i - (n - 1) / 2) * 1.3, y, i === odd[f] ? { w: .84, h: .84 } : undefined); y = b.put('stick', 15.4, y + 0.84, { w: n * 1.3 + 0.3 }); }      // one ball in every row is not a sock
       b.bot('sweeper', 15.4, y); b.bot('mini', 11.4, 0); b.bot('mini', 19.4, 0);

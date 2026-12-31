@@ -57,7 +57,7 @@
         }
       }
     },
-    /* BLOWING A FULL LOAD (Skidmark Room 7). Was: a rickety tower with a bowling ball on top that fell over however you hit it. Now it is a shaft with glass floors and a hole in the roof, and the ball beside the hole goes through everybody on the way down.
+    /* FULL LOAD, once Blowing a Full Load (The Laundry Room 7, once The Skidmark Room). Was: a rickety tower with a bowling ball on top that fell over however you hit it. Now it is a shaft with glass floors and a hole in the roof, and the ball beside the hole goes through everybody on the way down.
        Round 2: the ball is on the far side of the hole, where a push is no use. Tacky pulls. And there is a charger that gets them up again, unless all three go down at once: that is the star. */
     l7: {
       q: 'fluff', tough: 0.6, star: ['plain'], pom: [5000, 5600], tip: 'It’s all about getting the ball in the hole',
@@ -77,7 +77,7 @@
         else { b.put('bowling', X + 1.7, y, { heavy: 5 }); if (!0) b.put('dock', 12.2, 0); }
       }
     },
-    /* SIDE BOOB (Planet Cumsock 11). Was: a sock tunnel nobody needed. Now there is a wall in front and a roof on top, and the sock is the way round. A rubber ball waits at the exit.
+    /* SIDE DOOR, once Side Boob (Planet Sock 11, once Planet Cumsock). Was: a sock tunnel nobody needed. Now there is a wall in front and a roof on top, and the sock is the way round. A rubber ball waits at the exit.
        Round 2: the high sock leads back to where you came from. The low one comes out up on a ledge, behind a bowling ball. */
     p11: {
       q: 'fluff clod fluff', tough: 0.6, star: ['multi', 4], pom: [6900, 10900], tip: 'Front’s closed. Go round the back', tunnels: [{ a: [10.8, 6.4, PI], b: [21.8, 1.1, PI] }],

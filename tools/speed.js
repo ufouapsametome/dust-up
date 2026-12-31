@@ -1,3 +1,0 @@
-const L = require('../app/js/levels.js'), P = require('./player.js'); let n = 0, st = 0; const t0 = Date.now();
-for (const id of ['c1','c4','c10','k6','a7','l8','m5','t6','b4','p6','d6','h7','r6','e8','q6','n8','x7','g8','o6','v5','u4','z6','i3','y6','f8','w10']) { const t1 = Date.now(), lv = L.get(L.index(id)); P.seed(5); let w = 0, k = 12, q = 0; for (let i = 0; i < k; i++) { const r = P.play(lv); w += r.win; q += r.sim.n; } n += k; st += q; console.log(id, lv.name, 'win', w + '/' + k, ((Date.now() - t1) / k).toFixed(0) + 'ms/play', (q / k / 120).toFixed(1) + 's'); }
-console.log(n, 'plays', ((Date.now() - t0) / n).toFixed(0), 'ms each', (st / ((Date.now() - t0) / 1000) / 1000).toFixed(1), 'ksteps/s');

@@ -25,7 +25,7 @@
       }
     } },
     /* the moon is full of holes, and this is where they come from */
-    m15: { settle: 240, tip: 'Bust the gate and stand clear of the load', q: 'pocket clod fluff', tough: 1.6, two: { q: 'pocket clod fluff clod zip', tough: 0.6 }, build(b, two) {
+    m15: { settle: 240, tip: 'Knock out the gate and stand clear', q: 'pocket clod fluff', tough: 1.6, two: { q: 'pocket clod fluff clod zip', tough: 0.6 }, build(b, two) {
       const lo = [[17, .3], [23.6, .3], [23.6, 1.8], [23.1, 2.3], [17.5, 2.3]], hi = [[17, 3.1], [25.8, 3.1], [25.8, 5], [25.2, 5.5], [21, 5.5]], G = [21.3, 7.34], A = atan2(1.6, 4);
       b.hill('moon', [[17, 0], ...lo, [17, 2.6], ...hi, [20.3, 5.8], [20.2, 6.5], [20.9, 7.18], [25.2, 8.9], ...b.soft([[26.2, 9], [27.2, 8.2], [27.6, 6], [28.9, 3.6], [29.6, 0]])], [[...lo, [17.1, 2.5]], [[20.4, 3.1], [25.8, 3.1], [25.8, 5], [25.2, 5.5], [21, 5.5], [20.4, 5.7]]], { bits: [['props', 21, 3.1, 4.4, 2.4], ['props', 18.2, .3, 4.8, 2], ['rail', 17.2, 3.1, 8.4], ['lamp', 23.2, 5], ['lamp', 20.4, 1.9], ['gems', 24.6, 6.6], ['gems', 27.2, 2.2], ['gems', 19.2, 2.7], ['sign', 26.6, 9.5, 'HARD ROCK', 1.5, .5]] });
       b.gate('beam', G[0], G[1], { w: .34, h: 1.25, a: A }); b.key(); rep(two ? 4 : 3, i => { const s = .2 + .64 + i * 1.29, r = .63; b.lay('boulder', G[0] + cos(A) * s - sin(A) * r, G[1] + sin(A) * s + cos(A) * r, 0, { w: r * 2, h: r * 2, heavy: 3 }); });
@@ -76,7 +76,7 @@
       if (two) { b.stack('prize', 10.2, 0, 4); b.bot('mini', 10.2, 4.4); b.push('buzzer', 10.2, 7.4); } else { b.pyramid('prize', 9.8, 0, 2, 'mini'); b.push('buzzer', 8.6, 5.6); } b.key();
     } },
     /* last year's seeds, this year's surprise */
-    v14: { tip: 'Make it piss down and the cellar fills up', q: 'clod turnip fluff clod', tough: 0.8, two: { q: 'clod turnip fluff clod clod', tough: 0.95 }, build(b, two) {
+    v14: { tip: 'Make it rain and the cellar fills up', q: 'clod turnip fluff clod', tough: 0.8, two: { q: 'clod turnip fluff clod clod', tough: 0.95 }, build(b, two) {
       const hut = (x, y, who) => { both(s => b.put('log', x + s * 1, y, { w: .4, h: 1.15 })); b.line(who, x, y); return b.put('thatch', x, y + 1.15, { w: 2.9, h: 1.2 }); }, pip = (x, y, big = 1.2) => b.seed('gourd', x, y, { big, pop: 1 }), jars = (x, y, n) => rep(n, i => b.put('jar', x + i * .7, y));
       if (!two) {
         const A = [[10.4, .4], [16.8, .4], [16.8, 2.8], [16.2, 3.3], [11.2, 3.3]], B1 = [[19.1, 3.7], [18.5, 3.4], [17.9, 2.8], [17.9, .4], [25.2, .4], [25.2, 2.8], [24.5, 3.5], [21, 3.7]];
@@ -100,7 +100,7 @@
       const f = C[0][1], cy = C[4][1]; b.bot('sweeper', C[0][0] + 1.5, f); b.bot('mini', C[0][0] + 3.1, f); for (const q of [1.5, 3.1, 4.6]) b.drip(C[0][0] + q, cy, .62, two ? 1.3 : 1.05); if (two) { b.bot('max', C[0][0] + 4.7, f); lift(15.6, 7.4, 'mini'); lift(12.6, 6, 'mini'); } else { b.bot('sweeper', C[0][0] + 4.6, f); lift(14.6, 6.3, 'mini'); }
     } },
     /* every room has a view, and none of them has a floor plan */
-    w18: { tip: 'Snip a strand near the top, vasectomy style', q: 'clod rerun fluff clod zip', tough: 1.1, two: { q: 'clod rerun fluff clod polly clod', tough: 1 }, build(b, two) {
+    w18: { tip: 'Cut a strand near the top', q: 'clod rerun fluff clod zip', tough: 1.1, two: { q: 'clod rerun fluff clod polly clod', tough: 1 }, build(b, two) {
       const W = 3, tower = (x, y, top, who, gap = 1) => { let on = -1; who.forEach((k, i) => { if (i === 0) b.web('room', x, y, top, { w: W, two: false }); else b.slung('room', x, y, on, { w: W, web: 1 }); on = b.last(); b.line(k, x, y + .18); if (i === 0) both(s => b.put('candle', x + s * .5, y + 1.9)); y -= 1.9 + gap; }); };
       const lo = [[22, .3], [26.4, .3], [26.4, 2.3], [25.8, 2.8], [22.4, 2.8]], x = 22;
       b.hill('dark', [[x, 0], ...lo, [x - .2, 3.1], [x - .3, 3.7], [x, 4.1], [24.2, 4.1], [24.2, 7.2], [24.6, 7.8], [26.8, 7.8], [27.4, 7], [27.6, 0]], [[...lo, [x, 3]]], { bits: [['web', 22.6, 2.8, 1.4], ['web', 26.4, 2.4, -1.1], ['web', 24.3, 4.2, 1.2], ['hotel', 25.8, 6, 3], ['window', 25, 3.5], ['window', 26.4, 3.5], ['lamp', 24.4, 2.4], ['awning', x - .1, 3.1, 2.4]] });

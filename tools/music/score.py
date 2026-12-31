@@ -484,3 +484,6 @@ STINGS = {
  'win_fridge': D(bpm=108, secs=3.3, top=59, hits=[(0, .7, 'Gm9'), (2, .7, 'Bb13'), (3, 1.6, 'C9'), (5, 2.4, 'Ebmaj7'), (8, 6, 'G7#9')], lead='D5 D5 E5 G5 Bb5',                      # The Fridge Door: a climb in two short steps and two long ones. Muted trumpet on top
                  bass=[(0, .8, 43), (2, .7, 46), (3, 1.8, 48), (5, 2.6, 39), (8, 6, 43)], kick=[0, 3, 5, 8], snare=[(2, .6), (4, .5), (7, .7), (7.5, .9)], cym=[0, 8], run=(8, [67, 70, 73, 74, 77, 79])),
 }
+import score_mail; score_mail.add(SONGS, STINGS, D, _q, _BASS)          # and the tunes of Nice Package
+
+import lodge; lodge.add(SONGS, STINGS, D, _q, _BASS)          # The Shag Lodge

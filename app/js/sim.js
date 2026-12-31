@@ -979,12 +979,17 @@
       if (this.loaded || this.queue.length) return;
       const busy = this.bunnies.some(q => q.touchT < 0 || q.pound || q.slam && !q.boom || q.inside || q.teeter || q.well || q.again || q.swing && q.swing < 3 || !q.used && (q.power === 'sneeze' || q.power === 'yank')) || this.bots.some(q => q.out || q.carried) || this.floating() || this.leak && t - this.leak.t < 2.6 || this.extra && X.busy(this) || this.bunnies.some(q => q.trick);
       this.lastT = this.lastT || t;
-      if (busy) { this.quietT = 0; this.hope = null; return; }
+      if (!busy || this.n % 5 === 0 && this.astir()) this.stirT = t;
+      if (busy && (this.m13 || t - Math.max(this.stirT || 0, this.lastT) < 15 && t - this.lastT < 90)) { this.quietT = 0; this.hope = null; return; }          // 10.1: see astir
       if (this.n % 5 === 0) this.hope = this.stirring();
       if (this.hope) this.quietT = 0; else this.quietT += STEP;
       if (this.extra && !this.bunnies.length && t - this.lastT > 3) X.ease(this);
       if (this.quietT > 0.6 || t - this.lastT > (this.level.planets ? 30 : 50)) this.finish('lose');
     }
+
+    /* 10.1: waiting has an end. Whatever a rule says it is still busy with, once nothing at all in the room has moved for 15 seconds, it is not coming any more, and after a minute and a half the game is over in any case.
+       The longest that everything stands still in the 726 levels and something happens after all is 11.5 seconds (tr27), and the latest that a robot goes down after the last throw is 37 (m6r). Up to 10.0 a game could wait for good. The bonus levels (m13) see to their own ends. */
+    astir() { for (const l of [this.items, this.bots, this.bunnies]) for (const o of l) { if (o.fixed || o.still || o.dead || (o.home || o.roam || o.driven) && !o.out) continue; const v = o.body.getLinearVelocity(); if (v.x * v.x + v.y * v.y > 0.0025 || Math.abs(o.body.getAngularVelocity()) > 0.1) return true; } return false; }
 
     /* Everybody has been thrown. Is anything still on its way somewhere, however slowly? A ball creeping toward an edge may yet win this, so the end waits for it.
        A thing counts as settled once it has kept to one spot for a second and a half, or has only rocked about in one place for a good while.
@@ -1036,16 +1041,16 @@
   /* Optional goals. Each has a test and the words the player sees. */
   const GOALS = {
     shots: { ok: (s, n) => s.shots <= n, say: n => n === 1 ? 'Win with one bunny, you stud' : `Win with ${['', '', 'two', 'three', 'four', 'five'][n] || n} bunnies or fewer` },
-    leave: { ok: s => s.stat.total < s.level.items.filter(o => !o.fixed).length, say: () => 'Win and leave at least one thing unfucked' },
+    leave: { ok: s => s.stat.total < s.level.items.filter(o => !o.fixed).length, say: () => 'Win with at least one thing left unbroken' },
     out: { ok: s => (s.kos || []).some(k => k.how === 'swept'), say: () => 'Get a robot sucked out the window' },
     drain: { ok: (s, n) => (s.stat.drained || 0) >= n, say: n => `Send ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} down the shitter` },
-    warp: { ok: s => (s.stat.warps || 0) >= 1, say: () => 'Go through a sock, then nail a robot' },
+    warp: { ok: s => (s.stat.warps || 0) >= 1, say: () => 'Hit a robot after traveling through a sock' },
     plain: { ok: s => s.stat.taps === 0, say: () => 'Win without tapping. Look, no hands' },
-    multi: { ok: (s, n) => s.stat.best >= n, say: n => `Bang ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n]} robots with one bunny` },
+    multi: { ok: (s, n) => s.stat.best >= n, say: n => `Knock out ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n]} robots with one bunny` },
     dock: { ok: s => s.docks().length > 0, say: () => 'Win with a charging dock still up' },
-    spareMat: { ok: (s, m) => !s.stat.broke[m], say: (m, lv) => m === 'seed' ? 'Win without popping a kernel. No premature popping' : `Win without breaking any ${lv && { glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } }[m] && (lv.items.map(o => ({ glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } })[m][o.k]).find(q => q)) || { card: 'cardboard', paper: 'books', wax: 'crayons', ceramic: 'ceramic', rock: 'moon rock', can: 'cans', vinyl: 'records', hay: 'hay', brick: 'bricks', veg: 'vegetables' }[m] || m}` },
+    spareMat: { ok: (s, m) => !s.stat.broke[m], say: (m, lv) => m === 'seed' ? 'Win without popping a kernel' : `Win without breaking any ${lv && { glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } }[m] && (lv.items.map(o => ({ glass: { ice: 'ice' }, plastic: { set: 'televisions', letter: 'letters' }, can: { car: 'cars' }, card: { prize: 'prizes' } })[m][o.k]).find(q => q)) || { card: 'cardboard', paper: 'books', wax: 'crayons', ceramic: 'ceramic', rock: 'moon rock', can: 'cans', vinyl: 'records', hay: 'hay', brick: 'bricks', veg: 'vegetables' }[m] || m}` },
     neat: { ok: (s, n) => s.stat.total <= n, say: n => n === 0 ? 'Win without breaking a damn thing' : `Win and break no more than ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things'][n]}` },
-    wreck: { ok: (s, n) => s.stat.total >= n, say: n => `Fuck up ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things', 'nine things', 'ten things', 'eleven things', 'twelve things'][n] || n + ' things'} and win` },
+    wreck: { ok: (s, n) => s.stat.total >= n, say: n => `Break ${['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things', 'nine things', 'ten things', 'eleven things', 'twelve things'][n] || n + ' things'} and win` },
     ramp: { ok: s => !!s.stat.ramp, say: () => 'Ride up Wedgie’s crack and win' },
     bowl: { ok: (s, n) => (s.kos || []).filter(k => k.how === 'bowled').length >= n, say: n => `Let Nutsack roll over ${['', 'a robot', 'two robots', 'three robots'][n]}` },
     pop: { ok: (s, n) => (s.stat.broke.seed || 0) >= n, say: n => `Pop ${['', 'one kernel', 'two kernels', 'three kernels', 'four kernels', 'five kernels', 'six kernels', 'seven kernels', 'eight kernels'][n] || n + ' kernels'} and win` }

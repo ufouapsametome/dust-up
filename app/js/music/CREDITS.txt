@@ -1,6 +1,7 @@
-The Dust-Up soundtrack (the tunes of the 24 places, the tunes of the six campaign maps, the
-theme song and the stings for winning and losing) was written for the game (tools/music/score.py) and played on the FluidR3 GM sound
-bank by Frank Wen, which is used under the MIT licence:
+The Dust-Up soundtrack (the tunes of the 36 places, the tunes of the nine campaign maps, the
+theme song and the stings for winning and losing) was written for the game (score.py, rectall_music.py,
+score_mail.py, lodge.py and, for the bonus levels, bonus_music.py in tools/music) and played on the FluidR3 GM sound bank by Frank Wen, which
+is used under the MIT licence:
 
 Copyright (c) 2000-2002, 2008 Frank Wen
 

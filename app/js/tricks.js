@@ -180,33 +180,41 @@
     for (const l of [s.items, s.bots]) for (const q of l) { if (q.fixed || q.pin || q.dead) continue; const v = q.body.getLinearVelocity(); s.held.push([q, v.x, v.y, q.body.getAngularVelocity(), q.still]); if (q.still) { q.body.setLinearVelocity(V(0, 0)); q.body.setAngularVelocity(0); } else q.body.setType('static'); }
   }
   function thaw(s) { for (const [q, x, y, w, still] of s.held) { if (q.dead) continue; if (!still) { q.body.setType('dynamic'); if (q.home && !q.out) q.body.setGravityScale(0); } q.body.setLinearVelocity(V(x, y)); q.body.setAngularVelocity(w); q.body.setAwake(true); } s.held = null; for (const o of s.items) if (o.style === 'pause') o.down = false; s.events.push({ e: 'thaw' }); }
-  /* In a cartoon nothing falls until it has noticed there is nothing underneath. */
-  const NOTICE = 0.85;
+  /* In a cartoon nothing falls until it has noticed there is nothing underneath.
+     9.0: one beat to a fall. Up to 8.9 anything that so much as brushed against something on its way down forgot that it had already noticed, and hung in the air all over again: things came down in little steps, up to sixteen of them.
+     Now the beat is used up once (hung: how much of it is gone). A brush only interrupts it. The next one has to be earned: a thing by standing still on something for STOOD seconds (a ball may roll along it), a bunny by running on it for RAN, so that both can still run off a second ledge.
+     And there has to be some air to look down into (LOW): a pile that shifts by a hand's breadth, or a bounce on the floor, is no reason to stop and stare. */
+  const NOTICE = 0.85, STOOD = 0.4, RAN = 0.2, LOW = 0.4;
   function cartoon(s, t) {
     const every = 3; if (s.n % every) return; const L = s.items.concat(s.bots).filter(o => !o.fixed && !o.still && !o.pin && !o.dead && !(o.home && !o.out)), ok = new Set(), q = [];
     const touching = (o, f) => { for (let c = o.body.getContactList(); c; c = c.next) { if (!c.contact.isTouching()) continue; const u = c.other.getUserData(); if (u) f(u); } };
     for (const o of L) { let on = !o.body.isAwake(); if (!on) touching(o, u => { if (u.type === 'ground' || u.fixed || u.still || u.pin) on = true; }); if (on) { ok.add(o); q.push(o); } }
     while (q.length) touching(q.pop(), u => { if ((u.type === 'item' || u.type === 'bot') && !ok.has(u) && !u.fixed && !u.dead) { ok.add(u); q.push(u); } });
-    const hang = (o, up, T, g) => {
-      if (!up) { if (o.hangT) { o.hangT = 0; if (o.fell) { o.fell = 0; } o.body.setGravityScale(1); } return; }
+    const firm = o => { if (o.type === 'bunny' || o.r) return true; const v = o.body.getLinearVelocity(); return v.x * v.x + v.y * v.y < 0.16 && abs(o.body.getAngularVelocity()) < 0.6; };          // a crate tipping over an edge is not standing on it
+    const shallow = (o, p) => { let near = false; const c = o.body.getAngle(), h = o.r || (abs(Math.cos(c)) * o.h + abs(Math.sin(c)) * o.w) / 2; s.world.rayCast(V(p.x, p.y), V(p.x, p.y - h - LOW), fx => { const b = fx.getBody(), u = b.getUserData(); if (b === o.body || fx.isSensor() || !u || u.type === 'bunny' || !(u.type === 'ground' || u.fixed || u.still || u.pin || ok.has(u))) return -1; near = true; return 0; }); return near; };
+    const hang = (o, up, on, T, g, need) => {
+      if (!on || !firm(o)) o.stoodT = 0; else if (!o.stoodT) o.stoodT = t; else if (o.hung && t - o.stoodT >= need) o.hung = 0;
+      if (!up) { if (o.hangT) { if (!o.fell) o.hung = (o.hung || 0) + t - o.hangT; o.hangT = 0; o.fell = 0; o.body.setGravityScale(1); } return; }
       if (!o.hangT) {
         if (o.type !== 'bunny' && !s.shots) return;
         const p = o.body.getPosition();
         /* The kick down on "!" makes a little bounce. If that starts another hang, the bounce feeds itself.
            A bunny must clear her last "!" by one body width before she can run on air again. */
         if (o.lastNotice && hypot(p.x - o.lastNotice.x, p.y - o.lastNotice.y) < 2 * o.r) return;
-        o.hangT = t; o.fell = 0; o.body.setGravityScale(0); s.events.push({ e: 'hang', id: o.id, x: p.x, y: p.y, bot: o.type === 'bot', bunny: o.type === 'bunny' });
+        if (shallow(o, p)) return;
+        o.hangT = t; o.fell = 0; if (T - (o.hung || 0) < 0.05) { o.fell = 1; o.body.setGravityScale(g); return; }
+        o.body.setGravityScale(0); if (!o.hung) s.events.push({ e: 'hang', id: o.id, x: p.x, y: p.y, bot: o.type === 'bot', bunny: o.type === 'bunny' });
       }
-      const v = o.body.getLinearVelocity(); if (t - o.hangT < T) { const k = o.type === 'bunny' ? 1 : 0.93; o.body.setAwake(true); o.body.setLinearVelocity(V(v.x * k, v.y * 0.7)); o.body.setAngularVelocity(o.body.getAngularVelocity() * 0.93); }
+      const v = o.body.getLinearVelocity(); if (t - o.hangT < T - (o.hung || 0) && !o.fell) { const k = o.type === 'bunny' ? 1 : 0.93; o.body.setAwake(true); o.body.setLinearVelocity(V(v.x * k, v.y * 0.7)); o.body.setAngularVelocity(o.body.getAngularVelocity() * 0.93); }
       else if (!o.fell) {
-        o.fell = 1; o.body.setGravityScale(g); o.body.setLinearVelocity(V(v.x, -2));
+        o.fell = 1; o.hung = T; o.body.setGravityScale(g); o.body.setLinearVelocity(V(v.x, -2));
         const p = o.body.getPosition();
         if (o.type === 'bunny') o.lastNotice = { x: p.x, y: p.y };
         s.events.push({ e: 'notice', id: o.id, x: p.x, y: p.y, bot: o.type === 'bot' });
       }
     };
-    for (const o of L) hang(o, !ok.has(o), NOTICE, 1.7);
-    for (const b of s.bunnies) { if (b.sling || b.inside || b.touchT < 0 || b.well || b.swing || b.slam || b.pound || b.trick || b.stuck || b.k === 'glint' || b.k === 'tuft') continue; let on = false; touching(b, u => { if (u.type !== 'bunny') on = true; }); hang(b, !on && t - b.touchT > 0.15 && b.body.getLinearVelocity().y < 1.5, 0.6, 1.5); }
+    for (const o of L) hang(o, !ok.has(o), ok.has(o), NOTICE, 1.7, STOOD);
+    for (const b of s.bunnies) { if (b.sling || b.inside || b.touchT < 0 || b.well || b.swing || b.slam || b.pound || b.trick || b.stuck || b.k === 'glint' || b.k === 'tuft') continue; let on = false; touching(b, u => { if (u.type !== 'bunny') on = true; }); hang(b, !on && t - b.touchT > 0.15 && b.body.getLinearVelocity().y < 1.5, on, 0.6, 1.5, RAN); }
   }
   /* A thing nobody has touched stays exactly where the robots put it. It counts as touched once it has been hit, or has moved a little for any other reason.
      The cat's steps and the humming coils only work on what has been touched, so a fort can never fall to them by itself. */
@@ -384,9 +392,9 @@
   Object.assign(GOALS, {
     skip: { ok: (s, n) => (s.stat.skips || 0) >= n, say: n => n === 1 ? 'Skip a bunny off the water and win' : `Skip one bunny ${['', '', 'twice', 'three times', 'four times'][n]} and win` },
     dunk: { ok: (s, n) => (s.stat.dunked || 0) >= n, say: n => `Get ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} wet and win` },
-    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the tap. Hands off her', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer. No toys', cloud: 'Win without a golden shower', poles: 'Win without switch-hitting the magnets', cannon: 'Win without shooting the cannon’s load', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
+    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the tap', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer', cloud: 'Win without making it rain', poles: 'Win without flipping the magnets', cannon: 'Win without firing the cannon', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
     caught: { ok: s => !!s.stat.caught, say: () => 'Nail a robot while time is stopped' },
-    fallow: { ok: s => !s.stat.grown, say: () => 'Win without growing anything. Stay soft' },
+    fallow: { ok: s => !s.stat.grown, say: () => 'Win without growing a thing' },
     harvest: { ok: (s, n) => (s.stat.grown || 0) >= n, say: n => `Sprout ${['', 'a seed', 'two seeds', 'three seeds', 'four seeds'][n]} and win` },
     cut: { ok: (s, n) => (s.stat.cut || 0) >= n, say: n => `Snap ${['', 'a rope', 'two ropes', 'three ropes'][n]} and win` },
     neatly: { ok: (s, n) => (s.stat.unpin || 0) <= n, say: n => n === 0 ? 'Win with everything still pinned up' : `Win and knock down no more than ${['', 'one thing', 'two things'][n]}` }

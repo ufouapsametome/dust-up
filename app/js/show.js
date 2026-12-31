@@ -18,7 +18,7 @@
       b.bot('mini', two ? 26.2 : 25.4, H + .26); b.bot('sweeper', x0 + gap * .5, 0); b.put('tnt', x0 + gap * 1.5, 0); b.bot('mini', x0 + gap * 2.5, 0); if (two) b.bot('fan', x0 + gap * 3.5, 0);
     } },
     /* tier upon tier upon tier */
-    k17: { name: 'Let Them Eat Ass', tip: 'Go low and the top tiers come down on you', q: 'clod achoo clod fluff clod', tough: 0.8, two: { q: 'clod achoo clod fluff clod', tough: 0.9 }, build(b, two) {
+    k17: { name: 'Let Them Eat Ass', tip: 'Aim low and the top tiers follow', q: 'clod achoo clod fluff clod', tough: 0.8, two: { q: 'clod achoo clod fluff clod', tough: 0.9 }, build(b, two) {
       const cx = 17, tier = (y, xs, tops, who) => { for (const x of xs) for (const s of [-1, 1]) b.put('cake', cx + s * x, y); for (const [k, x] of who) b.bot(k, cx + x, y); for (const [l, r] of tops) b.put('icing', cx + (l + r) / 2, y + 1, { w: r - l - .02 }); return y + 1.3; };
       let y = b.prop('cookie', cx, 0, 10.8, .5); y = tier(y, [.62, 3.3, 4.52], [[-5.2, 0], [0, 5.2]], [['sweeper', -1.96], ['sweeper', 1.96]]); for (const s of [-1, 1]) { b.put('candle', cx + s * 4.8, y); if (two) b.bot('mini', cx + s * 4.1, y); }
       y = tier(y, [1.6, 2.82], [[-3.5, -1.7], [-1.7, 1.7], [1.7, 3.5]], [[two ? 'max' : 'sweeper', 0]]); for (const s of [-1, 1]) b.put('candle', cx + s * 3.1, y); y = tier(y, [1.3], [[-1.95, 1.95]], [[two ? 'sweeper' : 'mini', 0]]);
@@ -32,7 +32,7 @@
       const x = two ? 11.2 : 12.6; b.wall('brick', x, 0, 1, 4, { w: 1.2 }); b.any('mini', x, 2.48); b.put('birdhouse', two ? 24.2 : 22.8, 0); b.bot('mini', two ? 24.2 : 22.8, 1.5);
     } },
     /* the clothesline has been put to use */
-    l19: { name: 'Well Hung', tip: 'Cut a rope, or rock her basket', q: 'clod tacky zip clod', tough: 2.13, two: { q: 'clod tacky zip clod shimmer clod', tough: 0.65 }, build(b, two) {
+    l19: { name: 'Well Hung', tip: 'Cut a rope, or rock the basket', q: 'clod tacky zip clod', tough: 2.13, two: { q: 'clod tacky zip clod shimmer clod', tough: 0.65 }, build(b, two) {
       const top = 9.6, car = (x, y, who, o = {}) => { b.hang('bucket', x, y, top, { w: 2.2, two: true, narrow: .3, ...o }); b.line(who, x, y + .14); };
       b.prop('basket', 9.4, 0, 1.5, 2.3); if (two) b.any('mini', 9.4, 2.3); car(12.4, 3.9, 'mini'); car(16.2, 5, two ? 'sweeper' : 'mini'); car(20, 6.1, two ? 'mini+mini' : 'mini'); if (two) { car(14.3, 6.7, 'mini'); car(18.1, 2.4, 'fan'); }
       b.floors('soap', 14.6, 0, 2.6, 'tile', 3.6, 'sweeper -', { post: { w: 1, h: 1.1 } });
@@ -50,7 +50,7 @@
       for (const [x, k, m] of [[11.6, 'sweeper', 'mini'], [21.2, 'fan', '-']]) { b.put('cabin', x, 0); b.bot(k, x, .18); b.put('cabin', x, 1.9); if (m !== '-') b.bot(m, x, 2.08); } b.put('tray', 11.6, 3.8, { w: 2.6 }); b.put('tnt', 11.6, 3.98); b.bot(two ? 'scrap' : 'sweeper', 16.4, 0); for (const s of [-1, 1]) b.put('can', 16.4 + s * 1.6, 0); b.put('tray', 16.4, 1.3, { w: 4.2 }); if (two) b.bot('mini', 16.4, 1.48);
     } },
     /* a small world with a ring of stones round it, and people living on both */
-    b17: { name: 'Cock Ring World', tip: 'Break one stone and the whole ring gapes', q: 'clod fluff zip', tough: 1.2, planets: [globe(16.4, 4.6, 1.5)], two: { q: 'clod fluff zip clod pocket', tough: 0.53, planets: [globe(15.6, 4.7, 1.8), globe(23, 7.4, .9)] }, build(b, two) {
+    b17: { name: 'Cock Ring World', tip: 'Break one stone and the ring falls apart', q: 'clod fluff zip', tough: 1.2, planets: [globe(16.4, 4.6, 1.5)], two: { q: 'clod fluff zip clod pocket', tough: 0.53, planets: [globe(15.6, 4.7, 1.8), globe(23, 7.4, .9)] }, build(b, two) {
       const x = two ? 15.6 : 16.4, y = two ? 4.7 : 4.6, r = two ? 1.8 : 1.5, r0 = r + 1.1, r1 = r0 + .7, n = two ? 18 : 16, up = r1 * Math.cos(PI / n) - r, st = 360 / n; b.ring('rvous', x, y, r0, r1, n);
       for (const q of two ? [30, 90, 150, 210, 270, 330] : [45, 135, 225, 315]) b.on(0, q, () => b.put('can', 0, 0, { w: .6, h: 1.09 })); const at = (k, i) => b.on(0, 90 - (i + .5) * st, () => b.bot(k, 0, up));
       if (two) { at('sweeper', 4); at('mini', 6); at('sweeper', 8); at('mini', 1); at('mini', 13); for (const q of [0, 120, 240]) b.on(0, q, () => b.bot(q ? 'mini' : 'sweeper', 0, 0)); b.on(1, -40, () => b.bot('sweeper', 0, 0)); } else { at('sweeper', 3); at('mini', 6); at('mini', 12); b.on(0, 0, () => b.bot('sweeper', 0, 0)); b.on(0, 180, () => b.bot('mini', 0, 0)); }
@@ -88,7 +88,7 @@
       b.floors('crate', 12.2, 0, 2.6, 'plank', 3.6, two ? 'sweeper sweeper' : 'sweeper mini'); b.floors('crate', 16.4, 0, 2.8, 'plank', 3.8, two ? 'fan mini+mini' : 'sweeper -'); b.prop('tile', 9.6, 0, 1, two ? 4.4 : 3.8); b.bot('mini', 9.6, two ? 4.4 : 3.8); if (two) { b.prop('tile', 14.3, 0, .6, 5); b.bot('sweeper', 14.3, 5); }
     } },
     /* one thing leads to another */
-    q17: { name: 'The Fucking Machine', tip: 'Just the tip: tip the first domino', q: 'rerun clod fluff clod clod', tough: 0.7, two: { q: 'rerun clod fluff clod rerun clod', tough: 0.7 }, build(b, two) {
+    q17: { name: 'The Contraption', tip: 'Just the tip: tip the first domino', q: 'rerun clod fluff clod clod', tough: 0.7, two: { q: 'rerun clod fluff clod rerun clod', tough: 0.7 }, build(b, two) {
       if (!two) {
         b.land('mesa', [[8.4, 4], [8.4, 4.6], [12.7, 4.6], [17.4, 2.7], [19.8, 2.7], [19.8, 0], [18.9, 0], [18.9, 2.1], [17.2, 2.1], [12.6, 4]], { bits: [['plate', 10.4, 4.28, 'JUST THE TIP', .4, '#fff6e2', 3.4]] }); rep(5, i => b.put('domino', 8.9 + i * .72, 4.6)); b.put('bowling', 12.45, 4.6, { w: 1, h: 1 });
         b.gun(19, 2.7, 6, { v: 16 }); b.bot('sweeper', 13.4, 0); b.put('tnt', 14.7, 0); b.bot('mini', 15.9, 0);
@@ -119,12 +119,12 @@
       if (two) { b.wheel(22.6, 3.6, 1.9, ['mini', '-', 'sweeper', '-'], { turn: -.5 }); b.bot('fan', 9.8, 0); } else { b.pyramid('prize', 22.4, 0, 3, 'sweeper'); b.any('mini', 10.4, b.stack('prize', 10.4, 0, 2)); }
     } },
     /* it is the baskets that are the problem */
-    o17: { name: 'Up Yours and Away', tip: 'Pop the balloon over the arches. It goes limp fast', q: 'turnip clod fluff clod shimmer', tough: 0.49, two: { q: 'turnip clod fluff clod shimmer clod', tough: 0.4 }, build(b, two) {
+    o17: { name: 'Up, Up and Away', tip: 'Pop the balloon above the arches', q: 'turnip clod fluff clod shimmer', tough: 0.49, two: { q: 'turnip clod fluff clod shimmer clod', tough: 0.4 }, build(b, two) {
       const xs = two ? [13.6, 17, 20.4] : [15, 18.4], A = { flat: 1, n: 7 }; xs.forEach((x, i) => { b.arch('vous', x, 0, 2.2, .58, A); b.bot(['sweeper', 'sweeper', 'mini'][i], x, 0); }); const y = 1.1 + .58; xs.forEach(x => b.put('plank', x, y, { w: 3.36, h: .26, strong: true })); b.put('pot', xs[0] - .8, y + .26); b.bot('sweeper', (xs[0] + xs[xs.length - 1]) / 2, y + .26); if (two) b.put('pot', xs[2] + .8, y + .26);
       b.balloon(10.2, 3, 'mini'); b.balloon(13.4, 5.2, 'mini'); b.balloon(20.6, 4.4, two ? 'sweeper' : 'mini'); { const i = b.last(); b.balloon(16.9, 4.6, ''); b.put('anvil', 16.9, 4.75); } if (two) b.balloon(7.9, 5.6, 'mini');
     } },
     /* with a vacuum here, and a vacuum there */
-    v17: { name: 'Old MacRobot Had a Hoe', tip: 'Bang out a wall and the roof finishes on top of them', q: 'turnip clod shimmer clod', tough: 1.1, two: { q: 'turnip clod shimmer clod fluff', tough: 1.8 }, build(b, two) {
+    v17: { name: 'Old MacRobot Had a Hoe', tip: 'Knock out a wall and the roof does the rest', q: 'turnip clod shimmer clod', tough: 1.1, two: { q: 'turnip clod shimmer clod fluff', tough: 1.8 }, build(b, two) {
       const cx = 16.6; for (const s of [-1, 1]) b.put('room', cx + s * 1.52, 0); b.bot('sweeper', cx - 1.52, .18); b.bot(two ? 'fan' : 'mini', cx + 1.52, .18); if (two) { for (const s of [-1, 1]) b.put('room', cx + s * 1.52, 1.9); b.bot('mini', cx - 1.52, 2.08); b.bot('sweeper', cx + 1.52, 2.08); b.put('gable', cx, 3.8, { w: 6.6, h: 2 }); } else { for (const s of [-1, 1]) b.put('hay', cx + s * 2.2, 1.9); b.bot('mini', cx, 1.9); b.put('plank', cx, 2.85, { w: 6 }); b.put('gable', cx, 3.09, { w: 6, h: 1.8 }); }
       let y = b.stack('can', 21.6, 0, two ? 4 : 3, { w: 1.5 }); b.put('thatch', 21.6, y, { w: 1.9, h: 1 }); b.prop('bed', 25, 0, .9, 3.6); b.arm(25, 4.4, 4, -1.2, .6); b.bot('mini', 23.2, 0); b.put('gourd' in KIND ? 'hay' : 'hay', 11.6, 0); b.bot('sweeper', 11.6, .95); if (two) { b.bot('mower', 9.6, 0); }
     } },
@@ -137,12 +137,12 @@
     } },
     /* every evil genius needs one */
     z16: { name: 'Volcano Blows Its Load', tip: 'Pop the boulder out and the volcano blows its load', q: 'clod turnip zip clod fluff', tough: 0.7, two: { q: 'clod turnip zip clod fluff', tough: 0.83 }, build(b, two) {
-      const H = two ? 6.2 : 5.4; b.land('heap', [[13.2, 0], [13.6, .5], [16.6, .5], [16.6, 2.5], [14.2, 2.5], [15.2, 3.4], [16.6, 3.5], [17.6, H], [18.4, H], [18.6, H - .8], [20, H - .8], [20.2, H], [21, H], [22, 3.5], [23.4, 3.4], [24.6, 2], [25.6, 0]], { bits: [['port', 19.3, 2.2, .4], ['port', 20.8, 2.2, .4], ['sign', 24.1, 1.5, 'SEX LAIR', 1.2, .5]] }); b.put('boulder', 19.3, H - .8, { w: 1.3, h: 1.3 }); b.vent(19.3, H - .3, two ? 20 : 16);
+      const H = two ? 6.2 : 5.4; b.land('heap', [[13.2, 0], [13.6, .5], [16.6, .5], [16.6, 2.5], [14.2, 2.5], [15.2, 3.4], [16.6, 3.5], [17.6, H], [18.4, H], [18.6, H - .8], [20, H - .8], [20.2, H], [21, H], [22, 3.5], [23.4, 3.4], [24.6, 2], [25.6, 0]], { bits: [['port', 19.3, 2.2, .4], ['port', 20.8, 2.2, .4], ['sign', 24.1, 1.5, 'LAIR', 1.2, .5]] }); b.put('boulder', 19.3, H - .8, { w: 1.3, h: 1.3 }); b.vent(19.3, H - .3, two ? 20 : 16);
       b.bot(two ? 'max' : 'sweeper', 15.2, .5); b.bot('mini', 16, 3.5); b.bot(two ? 'sweeper' : 'mini', 22.7, 3.48); b.floors('core', 10.2, 0, 1.9, 'eggbox', 2.9, two ? 'sweeper mini' : 'sweeper -'); b.bot('mini', 26.8, 0); if (two) b.bot('sweeper', 12.4, 0);
     } },
     /* insert coin */
-    i19: { name: 'The Nipple Clamp', tip: 'Flip the magnet and it drops what it’s clamping', q: 'polly clod zip clod', tough: 1.55, two: { q: 'polly clod zip clod', tough: 2.19 }, build(b, two) {
-      b.land('door', [[22.6, 0], [22.6, 8.2], [12, 8.2], [11.4, 8.7], [11.4, 9.2], [23.4, 9.2], [24.2, 8.4], [24.2, 0]], { bits: [['plate', 17.4, 8.7, 'THE CLAMP', .5], ['lamp', 23.4, 7], ['lamp', 23.4, 5]] }); if (two) b.push('poles', 13.4, 9.9); else b.push('poles', 9, 5.6);
+    i19: { name: 'The Claw', tip: 'Flip the magnet to drop what it’s holding', q: 'polly clod zip clod', tough: 1.55, two: { q: 'polly clod zip clod', tough: 2.19 }, build(b, two) {
+      b.land('door', [[22.6, 0], [22.6, 8.2], [12, 8.2], [11.4, 8.7], [11.4, 9.2], [23.4, 9.2], [24.2, 8.4], [24.2, 0]], { bits: [['plate', 17.4, 8.7, 'THE CLAW', .5], ['lamp', 23.4, 7], ['lamp', 23.4, 5]] }); if (two) b.push('poles', 13.4, 9.9); else b.push('poles', 9, 5.6);
       b.mag(14.6, 7.6, { R: 4 }); b.put('anvil', 14.6, 6.26); if (two) { b.mag(19, 7.6, { R: 4 }); b.put('anvil', 19, 6.26); } b.floors('ice', 14.6, 0, 3, 'plank', 4.2, two ? 'max sweeper mini+mini' : 'sweeper mini+mini'); b.floors('pint', 19.4, 0, 2.6, 'plank', 3.8, two ? 'fan sweeper mini' : 'sweeper mini'); b.bot(two ? 'sweeper' : 'mini', 10.8, 0);
     } },
     /* the best addresses in town */
@@ -153,7 +153,7 @@
       else { let y = block(12.4, ['PORN', 'SHOP'], 2.6, ['sweeper', 'mini']); b.bot('mini', 12.4, y); y = block(18, ['MOTELS', 'HOURLY'], 2.8, ['sweeper', '-', 'mini']); b.bot('sweeper', 18, y); }
     } },
     /* the queen is not at home to visitors */
-    f17: { name: 'The Ice Queen’s Castle', tip: 'Bust her gate and the whole wall comes with it', q: 'rerun clod polly', tough: 2.39, two: { q: 'rerun clod polly clod', tough: 1.86 }, build(b, two) {
+    f17: { name: 'The Ice Queen’s Castle', tip: 'Bring down the gate and the wall goes with it', q: 'rerun clod polly', tough: 2.39, two: { q: 'rerun clod polly clod', tough: 1.86 }, build(b, two) {
       const cx = two ? 17.4 : 17, A = { flat: 1, n: 7 }, tower = (x, y0, n, who, w = 1.5) => { let y = b.wall('frost', x, y0, 1, n, { w, h: 1.1 }); y = b.put('rampart', x, y, { w: w + .7, h: .7 }); b.bot(who, x, y - .3); };
       const W = two ? 5.4 : 4.6; b.land('ice', [[cx - W - .5, 0], [cx - W, .6], [cx - 2.46, .6], [cx - 2.46, .25], [cx + 2.46, .25], [cx + 2.46, .6], [cx + W, .6], [cx + W + .5, 0]]);
       const t = b.arch('fvous', cx, .25, 3.2, .8, A); b.bot(two ? 'max' : 'sweeper', cx, .25); for (const s of [-1, 1]) { const y = b.wall('frost', cx + s * 3.4, .6, 1, 3, { w: 1.6, h: 1.1 }); b.put('spire', cx + s * 3.4, y, { h: two ? 2.4 : 2 }); }

@@ -53,7 +53,7 @@
        The secret, Round 2: both strings with one bunny, so that the blind is down before the stone has found the window. 40 degrees without a hop, or 37 with one at 1.1, or 43 with one at 1.5. */
     k7: {
       settle: 0, q: 'fluff fluff fluff fluff', tough: 1, star: ['spareMat', 'glass'], pom: [12000, 16000], tip: 'People in glass houses should wear pants',
-      hints: ['It really is shatterproof, from the inside. Like a good condom.', 'Break a pane, and their own peach stone shoots out through the hole.', 'Fly over the roof and cut the string on the way. Do not touch the glass.'],
+      hints: ['It really is shatterproof, from the inside.', 'Break a pane, and their own peach stone leaves through the hole.', 'Fly over the roof and cut the string on the way. Do not touch the glass.'],
       lines: [['cut the string, and touch nothing else', 'fluff:35'], ['through the glass: does not work', 'fluff:12', 'fluff:35', 'fluff:12']],
       two: { q: 'fluff fluff fluff fluff', tough: 1, star: ['shots', 2], pom: [12000, 16000], hints: ['Somebody left a window open. Probably the farting.', 'There are two strings. One of them holds up the blind.', 'Cut the high string on the right first, and the blind comes down. Then the other one.'], lines: [['shut the window, then cut the string', 'fluff:50', 'fluff:35:-:1:2'], ['the string first: does not work', 'fluff:35', 'fluff:50:-:1:9', 'fluff:35']] },
       build(b, two) {
@@ -69,9 +69,9 @@
        Another way, and the slogan means it: a bump against the near end (Clod at 21) sets the slab rocking, and if it is left alone for ten seconds the rocks walk off the far end by themselves, into the crater, with both men still up there. In Round 2 from left to right works about two times in three. */
     m6: {
       settle: 0, q: 'clod clod clod clod', tough: 1, star: ['shots', 2], pom: [14500, 18500], tip: 'You get your rocks off, we roll',
-      hints: ['Whoever lets go first gets the whole load on his side.', 'The boulders belong in the hole. The slab belongs on the big bastard.', 'The far one first, over the head of the near one. Then the near one.'],
+      hints: ['Whoever lets go first gets everything on his side.', 'The boulders belong in the crater. The slab belongs on the big one.', 'The far one first, over the head of the near one. Then the near one.'],
       lines: [['the far one first, over the top, then the near one', 'clod:39', 'clod:31:-:1:5'], ['rock the slab and wait, and the rocks roll off by themselves. Then the far one and the near one', 'clod:22', 'clod:39:-:1:13', 'clod:31:-:1:4'], ['the near one first: does not work', 'clod:31', 'clod:39:-:1:5', 'clod:39:-:1:2', 'clod:39:-:1:2']],
-      two: { q: 'clod clod clod clod', tough: 1, star: ['shots', 3], pom: [14500, 18500], hints: ['The one in the middle is holding an end of each. Lucky Pierre.', 'Two craters, so the boulders have to roll outward, both ways.', 'The two at the ends first, in any order. The one in the middle last.'], lines: [['the outer two, then the middle one', 'clod:31', 'clod:41:-:1:4', 'clod:37:-:1:4'], ['from the far one to the near one: does not work', 'clod:41', 'clod:37:-:1:5', 'clod:31:-:1:5', 'clod:31:-:1:2']] },
+      two: { q: 'clod clod clod clod', tough: 1, star: ['shots', 3], pom: [14500, 18500], hints: ['The one in the middle holds an end of each.', 'Two craters, so the boulders have to roll outward, both ways.', 'The two at the ends first, in any order. The one in the middle last.'], lines: [['the outer two, then the middle one', 'clod:31', 'clod:41:-:1:4', 'clod:37:-:1:4'], ['from the far one to the near one: does not work', 'clod:41', 'clod:37:-:1:5', 'clod:31:-:1:5', 'clod:31:-:1:2']] },
       build(b, two) {
         const M = (...p) => b.hill('moon', p, null, {}); b.placard([two ? 'HARD & SON & SON' : 'HARD & SON', two ? 'STILL HARD' : 'ERECTIONS SINCE TUESDAY'], 5.95, 0, 3.5, 2, { b: 1.15 });
         if (!two) {
@@ -95,11 +95,11 @@
     p6: {
       settle: 0, q: 'fluff shimmer fluff shimmer', tough: 1, star: ['popped', 3], pom: [8500, 12500], tip: 'Do not blow. Bubbles, I mean',
       tunnels: [{ a: [9.9, 1.25, PI], b: [20.9, 3.5, -PI / 2], hue: 1 }],
-      hints: ['In a glass that thick, nobody can lay a finger on them.', 'The pump is at the other end of the pipe, and the sock comes out right above it. Pump it.', 'Into the sock, and up they go in bubbles. Pop them before they come back down.'],
+      hints: ['In a glass that thick, nobody can lay a finger on them.', 'The pump is at the other end of the pipe, and the sock comes out right above it.', 'Into the sock, and up they go in bubbles. Pop them before they come back down.'],
       lines: [['the pump, then pop them all', 'fluff:-3', 'shimmer:26:-:1:2.2'], ['straight at the glasses: does not work', 'fluff:12', 'shimmer:12', 'fluff:12', 'shimmer:12']],
       two: {
         q: 'fluff fluff fluff', tough: 1, star: ['popped', 2], pom: [4000, 8000], tunnels: [{ a: [11.8, 6.5, -PI / 2], b: [18, 4.9, -PI / 2], hue: 0 }, { a: [14.2, 6.5, -PI / 2], b: [20.6, 4.9, -PI / 2], hue: 1 }],
-        hints: ['This time only the cherries are in the glasses.', 'A bubble drops its load wherever it’s popped.', 'Hit the pump, wait until the cherries hang over their heads, and pop them. Pop those cherries.'], lines: [['the pump, wait, then pop them over their heads', 'fluff:-8', 'fluff:26:-:1:3'], ['pop them at once: does not work', 'fluff:-8', 'fluff:26:-:1:.4', 'fluff:26:-:1:.4']]
+        hints: ['This time only the cherries are in the glasses.', 'A bubble lets go wherever it is popped.', 'Hit the pump, wait until the cherries hang over their heads, and pop them. Pop those cherries.'], lines: [['the pump, wait, then pop them over their heads', 'fluff:-8', 'fluff:26:-:1:3'], ['pop them at once: does not work', 'fluff:-8', 'fluff:26:-:1:.4', 'fluff:26:-:1:.4']]
       },
       build(b, two) {
         const T = 1;
@@ -119,13 +119,13 @@
       settle: 0, q: 'turnip turnip turnip', tough: .9, star: ['mown', 3], pom: [8500, 12500], tip: 'No bush too small',
       hints: ['He’s harmless, as long as nothing grows. Like you in cold water.', 'Show him a weed and he takes the shortest way to it. Somebody is always in the way.', 'Plant one beyond the far end of the lawn. He won’t look where he’s going.'],
       lines: [['a weed beyond the far end', 'turnip:38:x20.8'], ['a weed at the far end, and then one beyond it', 'turnip:36:x18.4', 'turnip:38:x20.8:1:3'], ['knock the mower out: does not work', 'turnip:12', 'turnip:38:x20.8', 'turnip:38:x20.8']],
-      two: { q: 'turnip turnip turnip', tough: 1.3, star: ['crashed'], pom: [9000, 13000], hints: ['They both want it, and they both want it first. Nobody likes sloppy seconds.', 'A weed that’s nearer to one of them only does half the job. Story of your life.', 'Dive into the gap in the middle, so both of them have the same distance to come.'], lines: [['a weed exactly between them', 'turnip:44:x15.6'], ['a weed too near to one of them: does not work', 'turnip:44:x12.5', 'turnip:44:x18.7'], ['too near, and then between where they are now', 'turnip:44:x12.5', 'turnip:44:x15.6:1:4']] },
+      two: { q: 'turnip turnip turnip', tough: 1.3, star: ['crashed'], pom: [9000, 13000], hints: ['They both want it, and they both want it first. Nobody likes sloppy seconds.', 'A weed that’s nearer to one of them only does half the job. Story of your life.', 'Dive through the gap in the middle, so that both of them have the same way to go.'], lines: [['a weed exactly between them', 'turnip:44:x15.6'], ['a weed too near to one of them: does not work', 'turnip:44:x12.5', 'turnip:44:x18.7'], ['too near, and then between where they are now', 'turnip:44:x12.5', 'turnip:44:x15.6:1:4']] },
       build(b, two) {
         if (!two) {
           const A = 9.4, E = 19.2, H = 2.3; b.land('lawn', [[A, 0], [A, H], [E, H], [E, 0]]); b.awning(11.8, 17.3, 4.9, [[12, H], [17.1, H]]); b.placard(['BUSH TRIMMING', 'NO BUSH TOO FAR'], 14.3, .55, 3.9, 1.2);
           b.keen(10.5, H); b.bot('mini', 13.4, H); b.bot('sweeper', 15.6, H); b.bot('mini', 18.2, H);
         } else {
-          const A = 9.3, B = 22.7, H = 2.75, G = [12.9, 16, 19.1], g = .84; b.placard(['BUSH TRIMMING', 'TWICE AS HORNY'], 6.6, 0, 3, 1.8, { b: .98 });
+          const A = 9.3, B = 22.7, H = 2.75, G = [12.9, 16, 19.1], g = .84; b.placard(['BUSH TRIMMING', 'TWICE AS KEEN'], 6.6, 0, 3, 1.8, { b: .98 });
           for (const [x, u] of [[A - .5, A], [B, B + .5]]) b.land('bark', [[x, 0], [x, H], [u, H], [u, 0]]); let x = A - .5; for (const q of [...G, B + .5 + g]) { b.awning(x, q - g, H + .2, q === G[0] ? [] : [[(x + q - g) / 2, 0]]); x = q + g; }
           b.keen(10.5, 0, 1, [A, B]); b.keen(21.5, 0, -1, [A, B]); b.bot('mini', 12.9, 0); b.bot('mini', 19.1, 0);
         }
@@ -135,7 +135,7 @@
        Round 2: the peas are at the sides, so the needle must not go down there at all. High on this side and high beyond it, and it is the blue end that goes along the bottom, first one way and then the other. Two Pollys are enough for all three. */
     i3: {
       settle: 0, q: 'polly polly polly', tough: 1, star: ['shots', 2], pom: [6000, 10000], tip: 'Points at Cougar. Everything does',
-      hints: ['It points at Cougar for as long as she pulls, and it swings the short way round.', 'Over the top there’s a pea waiting to jam it. It has to go round underneath. Under is better anyway.', 'Let Cougar pull low on this side. Then throw her over it, and let her pull low on the far side.'],
+      hints: ['It points at Cougar for as long as she pulls, and it swings the short way round.', 'Over the top there is a pea waiting to jam it. It has to go round underneath.', 'Let Cougar pull low on this side. Then throw her over it, and let her pull low on the far side.'],
       lines: [['low on this side, then low on the far side', 'polly:-4:.5', 'polly:62:2.5'], ['the far side first: does not work', 'polly:62:2.5', 'polly:-4:.5', 'polly:62:2.5']],
       two: { q: 'polly polly fluff', tough: 1, star: ['shots', 2], pom: [6500, 10500], hints: ['This needle has two ends, and it swings both ways.', 'Down low, the peas get in the way.', 'Keep Cougar high, first on this side and then beyond it. The blue end sweeps the bottom.'], lines: [['high on this side, then high beyond it', 'polly:38:.75', 'polly:50:1.8'], ['low and low, like last time: does not work', 'polly:-4:.5', 'polly:62:2.5', 'fluff:59']] },
       build(b, two) {
@@ -152,7 +152,7 @@
           b.cased(() => both(e => b.bot('sweeper', X + e * 1.03, Y - 2.6, { hpk: 5 })));
           both(e => pea(e * 1.9, .4, 1));
         }
-        b.bot('mini', X + 6.7, 0); b.placard(['SEX', 'SHOP'], X + 8, 0, 1.5, 2, { b: 1 }); b.aim(3, [-1, -.5]);
+        b.bot('mini', X + 6.7, 0); b.placard(['GIFT', 'SHOP'], X + 8, 0, 1.5, 2, { b: 1 }); b.aim(3, [-1, -.5]);
       }
     }
   };

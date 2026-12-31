@@ -19,7 +19,7 @@
       const y = b.prop('mesa', 11.2, 0, 2, 2.6); b.prop('mesa', 17.4, 0, 2, 2.6); b.put('plank', 14.3, y, { w: 5.6, weak: true }); b.bot('mini', 13.4, y + .24); b.bot('mini', 15.2, y + .24);
       b.put('crate', 17.6, y); b.bot('mini', 20, 0);
     } },
-    { id: 'q2', tough: 0.65, world: 14, ...TOON, name: 'Anvil on the Nuts', q: 'fluff clod fluff', build(b) {
+    { id: 'q2', tough: 0.65, world: 14, ...TOON, name: 'Anvil Chorus', q: 'fluff clod fluff', build(b) {
       for (const [x, h] of [[12.4, 3.2], [17.6, 4]]) { const y = b.shelf(x, h, 2.4, 'plank'); b.put('anvil', x, y, { w: 1.1, h: .8, heavy: .6 }); b.bot(x > 15 ? 'sweeper' : 'mini', x, 0); } b.bot('mini', 15, 0);       // they have not looked up yet
     } },
     { id: 'q3', tough: 0.6, world: 14, ...TOON, name: 'Free Balling', q: 'fluff fluff fluff fluff fluff', build(b) {
@@ -29,10 +29,10 @@
     { id: 'q4', world: 14, ...TOON, name: 'Again! Harder!', q: 'rerun rerun fluff', build(b) {
       b.stack('hay', 11.4, 0, 3); b.bot('sweeper', 13.4, 0); b.stack('hay', 15.6, 0, 3); b.bot('sweeper', 17.8, 0); b.bot('mini', 15.6, 2.85);
     } },
-    { id: 'q5', world: 14, ...TOON, name: 'The Long Drop Toilet', q: 'clod fluff rerun', build(b) {
+    { id: 'q5', world: 14, ...TOON, name: 'The Long Drop', q: 'clod fluff rerun', build(b) {
       [[11.6, 4], [14.6, 5], [17.6, 4]].forEach(([x, n], i) => { let y = 0; for (let k = 0; k < n; k++) y = b.put('spool', x, y, { weak: k === 0 && i === 1 }); b.bot('mini', x, y); }); b.bot('sweeper', 13.1, 0); b.bot('sweeper', 16.1, 0);
     } },
-    { id: 'q6', tough: 0.87, world: 14, ...TOON, name: 'Wait and Pee', q: 'fluff clod fluff rerun clod', build(b) {
+    { id: 'q6', tough: 0.87, world: 14, ...TOON, name: 'Weight and See', q: 'fluff clod fluff rerun clod', build(b) {
       let y = b.hut('crate', 13.4, 0, 2.6, 'plank', { roof: { w: 3.8 } }); b.bot('sweeper', 13.4, 0); y = b.hut('crate', 13.4, y, 2.4, 'plank', { roof: { w: 3.4 } }); b.bot('sweeper', 13.4, 1.34); b.put('anvil', 13.4, y);
       const z = b.prop('mesa', 18.4, 0, 2.6, 1.8); b.stack('set', 17.8, z, 2); b.bot('mini', 17.8, z + 2.2); b.bot('mini', 19.2, z);
     } },
@@ -57,7 +57,7 @@
     { id: 'n2', world: 15, name: 'Padded Bras', q: 'fluff fluff clod', build(b) {
       [11.2, 14.6, 18].forEach((x, i) => { b.put('front', x, 0, { h: 3.6 + i * .3 }); b.bot(i === 1 ? 'sweeper' : 'mini', x + 2, 0); }); b.put('crate', 9.6, 0);                                                       // there is nothing behind any of these buildings, apart from the obvious
     } },
-    { id: 'n3', tough: 0.55, world: 15, name: 'Water Sports Tower', q: 'fluff clod fluff', build(b) {
+    { id: 'n3', tough: 0.55, world: 15, name: 'Water Tower', q: 'fluff clod fluff', build(b) {
       for (const x of [12.6, 14.2, 15.8]) b.put('spar', x, 0, { h: 3.2, w: .28, weak: x === 12.6 }); const y = b.put('plank', 14.2, 3.2, { w: 3.8 }); b.put('keg', 13.2, y, { heavy: 1.6 }); b.put('keg', 14.2, y, { heavy: 1.6 }); b.put('keg', 15.2, y, { heavy: 1.6 }); b.bot('sweeper', 13.4, 0); b.bot('mini', 15, 0);
       b.stack('hay', 18.6, 0, 2); b.bot('mini', 18.6, 1.9); b.sock(20.2, 4);
     } },
@@ -69,7 +69,7 @@
       const at = (u, v) => [12.8 + u * Math.cos(.14) + v * Math.sin(.14), 3.42 - u * Math.sin(.14) + v * Math.cos(.14)]; let p = at(-.66, .62); b.lay('keg', p[0], p[1], 0); p = at(.33, .6); b.bot('sudsy', p[0], p[1] - .48); p = at(1.32, .62); b.lay('keg', p[0], p[1], 0); p = at(2.1, .52); b.lay('crate', p[0], p[1], -.14, { w: .5, h: .8, heavy: 6, weak: true });
       b.bot('sweeper', 16.8, 0); b.bot('mini', 18.4, 0); b.bot('sweeper', 20, 0); b.stack('hay', 21.6, 0, 2); b.sock(20.6, 5.2);
     } },
-    { id: 'n6', tough: 1.15, world: 15, name: 'The Whorehouse Saloon', q: 'clod fluff achoo fluff', build(b) {
+    { id: 'n6', tough: 1.15, world: 15, name: 'The Saloon', q: 'clod fluff achoo fluff', build(b) {
       let y = b.hut('crate', 14.2, 0, 4.2, 'plank', { roof: { w: 5.6 } }); b.bot('sweeper', 13.4, 0); b.bot('mini', 15.1, 0); y = b.hut('hay', 14.2, y, 3.9, 'plank', { roof: { w: 5 } }); b.bot('mini', 13.6, 1.34); b.bot('mini', 14.8, 1.34); b.put('front', 11.2, 0, { h: 3.4 }); b.put('keg', 14.2, y); b.bot('sweeper', 19, 0);
     } },
     { id: 'n7', tough: 1.15, world: 15, settle: 300, name: 'Hung Like a Horse', q: 'fluff rerun clod fluff', build(b) {
@@ -89,7 +89,7 @@
     { id: 'x1', world: 16, ...STOMP, name: 'Afterbirth', q: 'fluff fluff fluff', build(b) {
       for (const [x, n] of [[12.2, 2], [15.4, 3]]) { const y = b.stack('tower', x, 0, n, { h: 1.7 }); b.bot('mini', x, y); } b.bot('sweeper', 18.6, 0);                             // wait for the next one
     } },
-    { id: 'x2', tough: 0.75, world: 16, ...STOMP, name: 'Titty City Limits', q: 'fluff clod fluff fluff', build(b) {
+    { id: 'x2', tough: 0.75, world: 16, ...STOMP, name: 'City Limits', q: 'fluff clod fluff fluff', build(b) {
       [[10.4, 1.4], [12.2, 2.6], [14, 1.8], [15.8, 3.2], [17.6, 2]].forEach(([x, h], i) => { const y = b.put('tower', x, 0, { h, w: 1.3 }); if (i % 2) b.bot('mini', x, y); }); b.bot('sweeper', 14, 1.8); b.put('car', 19.4, 0); b.bot('mini', 21, 0); b.sock(15.8, 6);
     } },
     { id: 'x3', tough: 0.55, world: 16, ...STOMP, name: 'Morning Rush, Evening Rash', q: 'fluff rerun fluff', build(b) {
@@ -119,7 +119,7 @@
     } },
 
     /* ---------------- Spin to Win: trapdoors, conveyor belts and fabulous prizes ---------------- */
-    { id: 'g1', tough: 1.52, world: 17, name: 'Glory Hole Number Three', q: 'fluff fluff fluff', build(b) {
+    { id: 'g1', tough: 1.52, world: 17, name: 'Door Number Three', q: 'fluff fluff fluff', build(b) {
       b.push('buzzer', 9.4, 3.8); [[11.8, 3.4], [15, 4.6], [18.2, 3.4]].forEach(([x, h], i) => { b.trap(x, h, 2.3, i + 1); b.bot(i === 1 ? 'sweeper' : 'mini', x, h); });                                   // press it and see what is behind them. It is the floor
     } },
     { id: 'g2', tough: 0.65, world: 17, name: 'Passed Around', q: 'fluff rerun fluff clod clod', build(b) {
@@ -128,7 +128,7 @@
     { id: 'g3', tough: 0.6, world: 17, name: 'And It Can All Be Up Yours', q: 'fluff clod fluff rerun', build(b) {
       b.push('buzzer', 9, 5.6); const y = b.belt(13.6, 3, 5, 3); b.bot('sweeper', 12.4, y); b.put('prize', 14, y); b.bot('mini', 14, y + 1.1); b.bot('mini', 15.4, y); b.put('anvil', 17.8, 0); b.bot('mini', 13.6, 0);      // the belt only runs one way: off
     } },
-    { id: 'g4', tough: 1.32, world: 17, name: 'Pile of Piles', q: 'achoo clod fluff', build(b) {
+    { id: 'g4', tough: 1.32, world: 17, name: 'Prize Pile', q: 'achoo clod fluff', build(b) {
       for (let r = 0; r < 4; r++) for (let c = 0; c < 4 - r; c++) { const x = 12 + c * 1.16 + r * .58, y = r * 1.1; if (r === 1 && c === 1) b.bot('mini', x, y); else b.put('prize', x, y); } b.bot('mini', 13.74, 4.4); b.bot('sweeper', 18, 0); b.stack('prize', 19.6, 0, 2); b.sock(17.9, 3.2); b.bot('mini', 19.6, 2.2);
     } },
     { id: 'g5', tough: 1.32, world: 17, name: 'The Quickie Round', q: 'zip fluff zip', build(b) {
@@ -137,11 +137,11 @@
     { id: 'g6', tough: 0.87, world: 17, name: 'Double Ds or Nothing', q: 'rerun fluff rerun fluff clod', build(b) {
       b.arm(11.4, 5.4, 3, 1.7); b.arm(17.6, 3.6, 3.2, -1.3); const y = b.prop('stagebox', 14.4, 0, 1.8, 2); b.bot('sweeper', 14.4, y); b.bot('mini', 17.6, 0); b.stack('prize', 20.4, 0, 2); b.sock(19, 5.6);
     } },
-    { id: 'g7', tough: 1.15, world: 17, name: 'A Brand-New Rash', q: 'clod fluff rerun', build(b) {
+    { id: 'g7', tough: 1.15, world: 17, name: 'A Brand-New Car', q: 'clod fluff rerun', build(b) {
       const y = b.prop('stagebox', 14.6, 0, 1.2, 2.2); b.put('plank', 14.6, y, { w: 5.8, h: .3 }); b.bot('wedge', 14.6, y + .3);                 // tonight's prize is not very pleased about it
       b.put('trophy', 12.4, y + .3); b.put('trophy', 16.8, y + .3); b.bot('sweeper', 12.2, 0); b.bot('mini', 17, 0); b.bot('mini', 18.2, 0); b.stack('prize', 20.6, 0, 3); b.bot('mini', 20.6, 3.3);
     } },
-    { id: 'g8', tough: 1, world: 17, name: 'Human Centipede Line', q: 'rerun shimmer', build(b) {
+    { id: 'g8', tough: 1, world: 17, name: 'Assembly Line', q: 'rerun shimmer', build(b) {
       b.push('buzzer', 9, 6.8); let y = b.belt(13.4, 4.6, 4.4, 3); b.put('ice', 12.4, y); b.bot('mini', 13.8, y); b.bot('mini', 15, y); y = b.belt(17.4, 2.6, 4.6, -3); b.bot('sweeper', 16.4, y); b.put('prize', 18.2, y); b.bot('mini', 19.2, y); b.bot('sweeper', 12.6, 0); b.sock(21, 6);
     } },
     { id: 'g9', tough: 1.15, world: 17, name: 'The Tie-Me-Upper', q: 'clod rerun zip fluff', build(b) {

@@ -405,3 +405,63 @@
 .scroll.shelf {
   max-height: 17em;
 }
+
+/* ---------------- Nine campaigns and sixteen bunnies (9.3) ----------------
+   Every new campaign used to bring rules of its own for these three screens. Now they are here.
+   main.js gives the posters a class with their number in it, and says "more" on the guide and on the heads in the toy box when there are more than twelve bunnies. */
+#posters.n9, #posters.n10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+#posters.n9 button, #posters.n10 button {
+  grid-column: span 2;
+}
+/* five, and four in the middle below them */
+#posters.n9 button:nth-child(6) {
+  grid-column: 2 / span 2;
+}
+#posters.n9 b, #posters.n10 b {
+  font-size: 1.03em;
+  left: 0.75em;
+  bottom: 1.8em;
+}
+#posters.n9 span, #posters.n10 span {
+  font-size: 0.82em;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+.slim #posters.n9 span, .slim #posters.n10 span {
+  font-size: 0.72em;
+  gap: 0.45em;
+}
+/* the guide: four rows of four */
+.crew.seven.more {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.38em 0.5em;
+  max-height: 19.2em;
+}
+.crew.seven.more button {
+  min-height: 4.35em;
+  padding: 0.12em 0.4em 0.16em 0.25em;
+}
+.crew.seven.more canvas {
+  width: 3.3em;
+  height: 3.3em;
+}
+.crew.seven.more span {
+  font-size: 0.82em;
+  line-height: 1.18;
+}
+/* the toy box: sixteen heads in one row */
+.heads.many.more {
+  gap: 0.18em;
+}
+.heads.many.more button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+.heads.many.more canvas {
+  width: 3.05em;
+  height: 3.05em;
+  max-width: 100%;
+}

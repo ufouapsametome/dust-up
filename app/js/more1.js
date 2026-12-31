@@ -6,7 +6,7 @@
   'use strict';
   Levels.defs.push(
     /* ---------------- Under the Couch ---------------- */
-    { id: 'c11', world: 0, name: 'Reading on the Shitter', q: 'fluff clod fluff', build(b) {
+    { id: 'c11', world: 0, name: 'Reading Nook', q: 'fluff clod fluff', build(b) {
       b.bot('mini', 11.6, b.stack('book', 11.6, 0, 2)); b.put('superball', 14.2, 0);
       b.floors('spool', 17, 0, 2.3, 'book', 3.4, 'sweeper mini');
     } },
@@ -17,7 +17,7 @@
       [10.4, 12, 13.7, 15.5].forEach((x, i) => b.put('book', x, 0, { w: .55, h: 2 + i * .32 }));                      // four library books, each tall enough to reach the next
       b.bot('mini', 13.7, 2.64); b.bot('sweeper', 17.7, 0); b.bot('mini', 20.6, b.stack('book', 20.6, 0, 3, { w: 1.8 }));
     } },
-    { id: 'c14', world: 0, name: 'Pillow Biter', q: 'clod fluff clod', build(b) {
+    { id: 'c14', world: 0, name: 'Pillow Fort', q: 'clod fluff clod', build(b) {
       for (const x of [11.6, 18.8]) b.stack('sponge', x, 0, 2); b.stack('sponge', 15.2, 0, 2, { w: 1 });
       b.put('ruler', 13.38, 1.6, { w: 3.62 }); b.put('ruler', 17.02, 1.6, { w: 3.62 }); b.bot('sweeper', 13.6, 0); b.bot('sweeper', 16.8, 0);
       b.floors('domino', 15.2, 1.8, 2.2, 'stick', 2.8, 'mini mini');
@@ -31,7 +31,7 @@
       b.floors('crayon', 13.6, 0, 2.4, 'stick', 3, 'sweeper mini bowling', { weak: [1, -1] });
       b.floors('crayon', 18.6, 0, 2.4, 'stick', 3, 'sweeper mini bowling', { weak: [0, 1] });
     } },
-    { id: 'c17', world: 0, name: 'Bouncing Boobies', q: 'fluff clod fluff', build(b) {
+    { id: 'c17', world: 0, name: 'Bounce House', q: 'fluff clod fluff', build(b) {
       b.floors('matchv', 13.4, 0, 2.7, 'pencil', 3.7, 'sweeper superball+superball+superball'); b.put('block', 16.4, 0); b.bot('mini', 17.6, 0);
       b.any('mini', 20.4, b.prop('mags', 20.4, 0, 1.9, 1.1));
     } },
@@ -49,10 +49,10 @@
     } },
 
     /* ---------------- The Kitchen Floor ---------------- */
-    { id: 'k11', world: 1, name: 'Tossed Salad for Two', q: 'achoo clod fluff', build(b) {
+    { id: 'k11', world: 1, name: 'Table for Two', q: 'achoo clod fluff', build(b) {
       b.floors('mug', 13, 0, 2.8, 'tile', 4.2, 'sweeper mini'); b.floors('mug', 18.6, 0, 2.8, 'tile', 4.2, 'sweeper mini');
     } },
-    { id: 'k12', world: 1, name: 'Sugar Tits', q: 'achoo fluff clod', build(b) {
+    { id: 'k12', world: 1, name: 'Sugar Rush', q: 'achoo fluff clod', build(b) {
       b.pyramid('sugar', 15.2, 0, 6, 'mini'); b.bot('sweeper', 11.6, 0); b.bot('sweeper', 18.9, 0); b.bot('mini', 21, 0);
     } },
     { id: 'k13', world: 1, name: 'Nice Rack', q: 'fluff zip achoo', build(b) {
@@ -86,14 +86,14 @@
     { id: 'a11', world: 2, name: 'Jimmy Hats', q: 'fluff shimmer clod', build(b) {
       b.pyramid('carton', 13.4, 0, 3, 'mini'); b.bot('sweeper', 17.4, 0); b.floors('spool', 20.2, 0, 2, 'stick', 2.9, 'mini mini');
     } },
-    { id: 'a12', world: 2, name: 'Old Flames, Old Rashes', q: 'shimmer clod fluff', build(b) {
+    { id: 'a12', world: 2, name: 'Old Records', q: 'shimmer clod fluff', build(b) {
       b.floors('spool', 12.8, 0, 2.3, 'record', 3.2, 'sweeper mini mini', { weak: [0, -1] }); b.floors('spool', 18, 0, 2.3, 'record', 3.2, 'sweeper mini', { weak: [0, 1] });
     } },
     { id: 'a13', world: 2, name: 'The Mile-High Club', q: 'fluff shimmer clod', build(b) {
       b.prop('suitcase', 13.6, 2.6, 4.4, 1); b.bot('sweeper', 12.8, 0); b.bot('mini', 14.8, 0); b.bot('mini', 12.6, 3.6); b.put('mug', 14.6, 3.6);
       b.floors('crayon', 19, 0, 2.2, 'pencil', 3, 'sweeper mug');
     } },
-    { id: 'a14', world: 2, name: 'Docking', q: 'zip clod fluff shimmer', build(b) {
+    { id: 'a14', world: 2, name: 'Dock and Cover', q: 'zip clod fluff shimmer', build(b) {
       b.bot('mini', 11, 0); b.bot('scoop', 11, 0);                                // the one with the roof over his head is the one to worry about: he is next to the charger
       b.floors('battery', 14.8, 0, 2.6, 'tin', 3.6, 'dock sweeper'); b.bot('mini', 18, 0); b.bot('scoop', 18, 0); b.stack('book', 21, 0, 2, { w: 2.4 }); b.bot('mini', 21, 1.2);
     } },
@@ -101,7 +101,7 @@
       for (const x of [11.6, 15.2, 18.8]) { b.put('button', x - .85, 0); b.put('button', x + .85, 0); const y = b.put('pencil', x, 1, { w: 2.8 }); b.bot(x > 16 ? 'sweeper' : 'mini', x, y); }
       b.prop('suitcase', 21.4, 0, 1.6, 1.5); b.bot('mini', 21.4, 1.5);
     } },
-    { id: 'a16', world: 2, name: 'Pencil Dick', q: 'clod shimmer fluff', build(b) {
+    { id: 'a16', world: 2, name: 'Pencil Case', q: 'clod shimmer fluff', build(b) {
       b.row('pencil', [11.8, 14.2, 16.6, 19], 0, { w: .3, h: 2.8 }); for (const x of [13, 15.4, 17.8]) { b.put('stick', x, 2.8, { w: 2.36 }); b.bot(x === 15.4 ? 'sweeper' : 'mini', x, 0); } b.row('die', [11.9, 18.9], 2.96); b.floors('domino', 15.4, 2.96, 1.8, 'stick', 2.4, 'sweeper mini');
     } },
     { id: 'a17', world: 2, name: 'Junk in the Trunk', q: 'clod shimmer fluff clod', build(b) {
@@ -119,10 +119,10 @@
     } },
 
     /* ---------------- The Laundry Room ---------------- */
-    { id: 'l11', world: 3, name: 'Pubes on the Soap', q: 'fluff tacky clod', build(b) {
+    { id: 'l11', world: 3, name: 'Bar Soap', q: 'fluff tacky clod', build(b) {
       b.wall('soap', 12.8, 0, 2, 4); b.bot('mini', 12.8, 2.4); b.bot('sweeper', 16, 0); b.floors('spool', 19, 0, 2, 'stick', 2.9, 'mini mini');
     } },
-    { id: 'l12', world: 3, name: 'Reach-Arounds', q: 'tacky clod fluff', build(b) {
+    { id: 'l12', world: 3, name: 'Hand-Me-Downs', q: 'tacky clod fluff', build(b) {
       b.floors('block', 14, 0, 2.6, 'book', 3.8, 'sweeper mini mini mini', { in: .2, weak: [1, -1] }); b.bot('mini', 18, 0); b.stack('soap', 19.8, 0, 3);
     } },
     { id: 'l13', world: 3, name: 'Commando Day', q: 'clod fluff tacky', build(b) {

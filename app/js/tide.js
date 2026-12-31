@@ -19,7 +19,7 @@
       const y = b.raft(10.8, 3.2); b.bot('mini', 10.8, y);
       const d = b.boat(16, 4.4); b.put('duck', 14.7, d, { w: 1, h: .86 }); b.bot('mini', 16.4, d);
     } },
-    { id: 'd2', tough: 0.65, world: 10, ...SEA, name: 'Skipping Kidney Stones', q: 'fluff fluff fluff fluff fluff', build(b) {
+    { id: 'd2', tough: 0.65, world: 10, ...SEA, name: 'Skipping Stones', q: 'fluff fluff fluff fluff fluff', build(b) {
       b.prop('pier', 12.6, 4.5, 4.4, .45); b.prop('pier', 12.6, 4.95, .5, 2.2);                    // too tall to lob over in comfort. The water is right there
       b.put('duck', 9.2, 1.7, { heavy: .4 });
       const y = b.raft(12.6, 2.8); b.bot('mini', 12.6, y);
@@ -30,7 +30,7 @@
       const d = b.boat(19, 4.6); b.stack('crate', 17.8, d, 2); b.bot('mini', 17.8, d + 2.2); b.bot('sweeper', 19.6, d);
       const y = b.raft(12, 3); b.bot('mini', 12, y); b.sock(6.9, 4.7);
     } },
-    { id: 'd4', world: 10, ...SEA, name: 'That Sharting Feeling', q: 'squelch squelch fluff', build(b) {
+    { id: 'd4', world: 10, ...SEA, name: 'That Sinking Feeling', q: 'squelch squelch fluff', build(b) {
       for (const x of [11.6, 17.4]) { const d = b.boat(x, 4.6); const y = b.hut('battery', x, d, 2.4, 'tin', { post: { h: 1.2, heavy: .5 }, roof: { w: 3.4, h: .4, heavy: .5 } }); b.bot('sweeper', x, d); if (x > 12) b.bot('mini', x, y); }      // tin all round: knocking is no use, but it is only a boat
     } },
     { id: 'd5', tough: 1.52, world: 10, ...SEA, name: 'Walk of Shame', q: 'fluff clod fluff', build(b) {
@@ -47,12 +47,12 @@
       b.bot('sweeper', 14.4, d); b.bot('sweeper', 16, d); b.put('anchor', 17.8, d, { weak: true }); const y = b.shelf(14.9, d + 1.9, 3.4, 'plank'); b.bot('mini', 14.9, y);
       b.sock(14.9, .55);
     } },
-    { id: 'd8', tough: 0.75, world: 10, ...SEA, name: 'Balls to the Harbor Wall', q: 'fluff clod fluff squelch fluff', build(b) {
+    { id: 'd8', tough: 0.75, world: 10, ...SEA, name: 'Harbor Wall', q: 'fluff clod fluff squelch fluff', build(b) {
       const y = b.prop('pier', 10.4, 0, 1.6, 4); b.bot('mini', 10.4, y);
       const d = b.boat(14, 4.2); b.hut('spool', 14, d, 2.2, 'plank'); b.bot('sweeper', 14, d); b.put('crate', 14, d + 1.34);
       const r = b.raft(19, 3.4); b.stack('cork', 18.4, r, 2); b.bot('mini', 18.4, r + 1.8); b.bot('mini', 19.8, r);
     } },
-    { id: 'd9', tough: 1.52, world: 10, ...SEA, name: 'Backed-Up Traffic', q: 'fluff achoo clod squelch', build(b) {
+    { id: 'd9', tough: 1.52, world: 10, ...SEA, name: 'Traffic Jam', q: 'fluff achoo clod squelch', build(b) {
       [8.6, 12.1, 15.6, 19.1].forEach((x, i) => { const y = b.raft(x, 3.1); if (i % 2) { b.stack('matchbox', x - .6, y, 2); b.bot('mini', x + .7, y); } else { b.hut('matchv', x, y, 1.7, 'stick', { post: { h: 1.1 }, roof: { w: 2.5 } }); b.bot('mini', x, y); } }); b.sock(12.4, 6.2);
     } },
     { id: 'd10', tough: 1.52, world: 10, ...SEA, name: 'The Harbor Masturbator', boss: true, q: 'clod squelch fluff clod squelch', build(b) {
@@ -69,7 +69,7 @@
       b.push('faucet', 8.8, 5); for (const x of [12.4, 15.6]) b.stack('crate', x, 0, 1); const d = b.put('hull', 14, 1.1, { w: 5, h: .9 }); b.bot('sweeper', 14, 0); b.hut('spool', 14, d, 2.2, 'plank'); b.bot('sweeper', 14, d);
       b.bot('mini', 18.6, 0); b.put('keg', 19.8, 0);
     } },
-    { id: 'h3', world: 11, ...TAP, name: 'High, Dry and Chafing', q: 'fluff squelch fluff clod', build(b) {
+    { id: 'h3', world: 11, ...TAP, name: 'High and Dry', q: 'fluff squelch fluff clod', build(b) {
       b.push('faucet', 17.4, 6.1); const y = b.prop('scaffold', 12, 0, .6, 2.6), z = b.prop('scaffold', 15.6, 0, .6, 2.6); b.put('plank', 13.8, y, { w: 4.8 }); b.bot('mini', 12.8, y + .24); b.bot('mini', 14.8, z + .24);
       b.put('hull', 13.8, 0, { w: 2.6, h: .8 }); b.bot('sweeper', 13.8, .8); b.stack('crate', 19.4, 0, 2); b.bot('mini', 19.4, 2.2); b.sock(20.6, 5.2);
     } },
@@ -90,7 +90,7 @@
       b.stack('crate', 14.2, 0, 1, { weak: true }); const d = b.put('hull', 15.8, 1.1, { w: 4.6, h: .9 }); b.stack('crate', 17.4, 0, 1); b.bot('sweeper', 15.8, 0); b.put('keg', 14.6, d); b.bot('mini', 16, d); b.bot('mini', 17.2, d);
       b.bot('sweeper', 20.4, 0); b.sock(12.6, 5.4);
     } },
-    { id: 'h8', tough: 1.52, world: 11, ...FULL, name: 'Drain the Main Vein', q: 'fluff squelch clod fluff', build(b) {
+    { id: 'h8', tough: 1.52, world: 11, ...FULL, name: 'Drain the Dock', q: 'fluff squelch clod fluff', build(b) {
       b.push('faucet', 9.4, 5.4); const y = b.prop('scaffold', 12.6, 0, .7, 1.4); b.prop('scaffold', 16.4, 0, .7, .5);                                        // let it out and the boat comes down on something uneven
       const d = b.boat(14.5, 5.6, 1); b.stack('spool', 13, d, 2); b.stack('spool', 16, d, 2); const z = b.put('plank', 14.5, d + 2.2, { w: 4.4 }); b.bot('sweeper', 14.5, d); b.bot('mini', 14.5, z);
       const r = b.raft(20, 2.8); b.bot('mini', 20, r);
@@ -108,7 +108,7 @@
       b.bot('diver', 11, 0); b.bot('diver', 15.6, 0); const y = b.raft(15.6, 3.6); b.put('mug', 15.6, y, { w: .9, h: .95 }); b.put('mug', 11, 1.4, { heavy: .35 });               // things that sink are your friends
       b.prop('coral', 18.6, 0, 1.6, 1.2);
     } },
-    { id: 'r2', tough: 0.87, world: 12, ...SEA, name: 'A Jolt to the Junk', q: 'zip fluff zip zip', build(b) {
+    { id: 'r2', tough: 0.87, world: 12, ...SEA, name: 'Shock to the System', q: 'zip fluff zip zip', build(b) {
       b.bot('diver', 9.8, 0); b.bot('diver', 12.4, 0); b.bot('diver', 18.4, 0); b.prop('coral', 15.4, 0, 1.2, 2.9); const y = b.raft(18.6, 3.2); b.bot('sweeper', 18.6, y);
     } },
     { id: 'r3', world: 12, ...SEA, name: 'Put a Cork in It', q: 'fluff clod fluff', build(b) {
@@ -144,7 +144,7 @@
     { id: 'e2', tough: 0.87, world: 13, ...FULL, name: 'Spit or Swallow', q: 'fluff clod squelch fluff clod', build(b) {
       b.push('faucet', 13.8, 6); const d = b.boat(10.8, 4.6, 1); b.hut('spool', 10.8, d, 2.2, 'plank'); b.bot('sweeper', 10.8, d); b.put('mug', 10.8, d + 1.34, { w: .8, h: .8 }); const e = b.boat(17.2, 4.6); b.stack('crate', 16.2, e, 2); b.bot('mini', 16.2, e + 2.2); b.bot('sweeper', 18, e); b.bot('diver', 14, 0);
     } },
-    { id: 'e3', world: 13, ...RUN(-.7), name: 'Pissing Upstream', q: 'clod fluff squelch fluff', build(b) {
+    { id: 'e3', world: 13, ...RUN(-.7), name: 'Upstream', q: 'clod fluff squelch fluff', build(b) {
       const d = b.boat(16.8, 6, 1); b.stack('crate', 15.4, d, 3); b.bot('mini', 15.4, d + 3.3); b.bot('sweeper', 17, d); b.stack('crate', 18.6, d, 1); const e = b.raft(11, 3); b.bot('mini', 11, e); b.put('cork', 12, e); b.bot('diver', 13.8, 0); b.sock(21, 1.2);
     } },
     { id: 'e4', world: 13, ...SEA, name: 'The Motion of the Ocean', q: 'clod clod fluff', build(b) {
@@ -156,7 +156,7 @@
     { id: 'e6', world: 13, ...RUN(.6), name: 'Slow Boat, Fast Finish', q: 'clod shimmer fluff squelch', build(b) {
       const d = b.boat(11.4, 6.4, 1.1); b.stack('ice', 9.4, d, 2); b.stack('ice', 13.4, d, 2); const y = b.put('plank', 11.4, d + 2, { w: 5 }); b.bot('sweeper', 11.4, d); b.bot('mini', 10.6, y); b.put('mug', 12.2, y); b.bot('diver', 17, 0); const t = b.prop('tile', 20.6, 0, 1.6, 3.6); b.bot('mini', 20.6, t); b.sock(19.4, 6.4);
     } },
-    { id: 'e7', world: 13, ...SEA, settle: 300, name: 'Muff Diving Board', q: 'fluff clod fluff squelch', build(b) {
+    { id: 'e7', world: 13, ...SEA, settle: 300, name: 'Diving Board', q: 'fluff clod fluff squelch', build(b) {
       const y = b.prop('tile', 19.6, 0, 2.2, 5); b.put('plank', 17.2, y, { w: 6, h: .3 }); b.put('anchor', 19.6, y + .3, { heavy: 2 }); b.bot('sweeper', 15, y + .3); b.bot('mini', 16.4, y + .3); b.bot('sweeper', 18.2, 0, { wet: 1 }); const d = b.boat(11, 4.4); b.hut('spool', 11, d, 2.2, 'plank'); b.bot('sweeper', 11, d); b.bot('diver', 15, 0);
     } },
     { id: 'e8', world: 13, ...FULL, name: 'Plugging the Hole', q: 'squelch fluff zip clod', build(b) {

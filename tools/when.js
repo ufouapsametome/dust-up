@@ -1,0 +1,15 @@
+/* node when.js f15,f15r      when does the cutaway of a level cut in, second by second, against the written ways to win? (9.8)
+   For a level with a gag that has been rebuilt. t_gags.js says whether the cue still comes; this says whether it comes at a bad moment. Read it like this: the throws are at these seconds, the cue came at that one, and the gag cut in there, with so many robots still standing.
+   A cut between two throws is fine in most levels. It is not where the next throw has to be timed (a wait written behind it, as in fluff:26:-:1:4.6). Then give the gag another cue in HOME (macabre_player.js); end is the one that never gets in the way.
+   These throws come as fast as the game allows. Somebody who takes a moment to aim meets a gag with the cue load before the next throw, not after it. */
+const { open } = require('./pw.js'), S = require('./saves.js'), L = require('../app/js/levels.js'), Sim = require('../app/js/sim.js'), B = require('./lab.js'), P = require('./player.js'), helpers = require('./drive.js');
+if (!process.argv[2]) { console.log('which levels? For example: node when.js f15,f15r'); process.exit(1); }
+(async () => { const q = await open({ dpr: 1, gags: 1, init: helpers, save: S.met() }), p = q.page; await p.waitForTimeout(400); await p.evaluate(() => { window.requestAnimationFrame = () => 0; });
+ for (const key of process.argv[2].split(',')) { const two = L.index(key) < 0, id = two ? key.slice(0, -1) : key, lv = B.level(key);
+  for (const [tag, ...th] of B.linesOf(key)) { P.seed(5); let s = null; for (let i = 0; i < 12; i++) { s = B.finish(B.play(lv, th.map(t => i ? B.unsteady(t, .4) : B.parse(t)), { still: 1 })); if (s.over === 'win' || /does not/.test(tag)) break; }
+   const r = await p.evaluate(([i, two, log]) => { const D = Dust; D.save.gags = {}; D.play(i, { mode: two ? 'two' : 'one' }); for (let k = 0; k < 400 && D.screen !== 'play'; k++) { const b = [...document.querySelectorAll('#card [data-go], #tale button, #lesson button')].find(q => q.offsetParent); if (b) b.click(); D.tickBy(1 / 60); }
+     const ev = []; const q = log.slice(), dt = Sim.STEP / D.pace / [.8, 1, 1.25][D.opt.pace] * 1.0000001; let g = 0, cut = null, dueAt = null, bots = D.sim.bots.length; 
+     while (g++ < 20000) { const s = D.sim; if (Macabre.active) { cut = { t: +(s.n / 120).toFixed(2), over: s.over, loaded: !!s.loaded, bots: s.bots.filter(b => !b.out).length }; break; } if (dueAt === null && Macabre.due) dueAt = +(s.n / 120).toFixed(2); if (!document.getElementById('shade').hidden) break; while (q.length && q[0][1] <= s.n) { const e = q.shift(); if (e[0] === 'L') D.fire(e[2], e[3]); else s.tap(); } D.tickBy(dt); }
+     Macabre.stop(); return { dueAt, cut, total: bots }; }, [L.index(id), two, s.log.slice()]);
+   console.log(key, '|', tag, '|', s.over, '| throws at', s.log.filter(e => e[0] === 'L').map(e => (e[1] / 120).toFixed(2)).join(', '), '| ends', (s.n / 120).toFixed(1), '| cue', r.dueAt, '| cuts in', JSON.stringify(r.cut)); } }
+ console.log('errors', q.errs.slice(0, 2)); await q.browser.close(); })();

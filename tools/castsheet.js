@@ -1,0 +1,9 @@
+/* node castsheet.js <out.png> "fluff:FLUFF,clod:CLOD,tacky:TACKY"      (handoff 12) a big reference sheet of the bunnies in one gag, three moods each, to attach to its first Gemini prompt. */
+const fs=require('fs'),T=__dirname + '/';const {open}=require(T+'pw.js'),S=require(T+'saves.js');
+const src=fs.readFileSync(T+'refsheet.js','utf8');const a=src.indexOf('const finer = '),b=src.indexOf('(async',a);const finer=eval('('+src.slice(a+'const finer = '.length,b).trim().replace(/;\s*$/,'')+')');
+(async()=>{const list=process.argv[3].split(',').map(x=>x.split(':'));
+const {browser,page,errs}=await open({w:1200,h:800,dpr:1,save:S.met(),init:finer});await page.waitForTimeout(600);
+const url=await page.evaluate(list=>{const moods=['calm','happy','hurt'],cw=800,ch=900,c=document.createElement('canvas');c.width=cw*3;c.height=ch*list.length;const q=c.getContext('2d');for(let i=0;i<4;i++)Art.tidy();window.__F=4;const {BUNNY}=Sim;q.fillStyle='#ece4d6';q.fillRect(0,0,c.width,c.height);
+const bunny=(k,cx,cy,s,mood)=>{const r=BUNNY[k].r,at=(sp,x,y,a)=>{q.save();q.translate(cx+x*s,cy+y*s);q.rotate(a);q.drawImage(sp.c,-sp.w/2*s,-sp.h/2*s,sp.w*s,sp.h*s);q.restore();},ears=f=>{for(const [ex,ey,er,e,front] of Art.EARS[k])if(!!front===f)at(Art.ear(k,e),ex,ey,er);};ears(false);at(Art.body(k,r),0,0,0);at(Art.face(k,r,mood),0,0,0);ears(true);};
+list.forEach(([k,n],j)=>{moods.forEach((m,i)=>bunny(k,cw*(i+.5),ch*j+560,300/BUNNY[k].r*.72,m));q.fillStyle='#2b1a33';q.font='700 44px system-ui, sans-serif';q.textAlign='center';q.fillText(n,cw*1.5,ch*j+868);});window.__F=1;return c.toDataURL('image/png');},list);
+fs.writeFileSync(process.argv[2],Buffer.from(url.split(',')[1],'base64'));console.log('errs',[...new Set(errs)].slice(0,3));await browser.close();})().catch(e=>{console.log(e.stack);process.exit(1)});

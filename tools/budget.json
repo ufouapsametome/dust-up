@@ -1,0 +1,15 @@
+{
+  "about": "The app may weigh 94 million bytes at most: the owner set that limit on December 31, 2026. tools/weigh.js, at the end of android/build.sh, stops above it. Change it only if the owner says so. Below is what each part weighed in 10.0, to see where the app has grown since; nothing stops because of those numbers.",
+  "limit": 94,
+  "in 10.0": {
+    "cutaway pictures": 32.72,
+    "films": 0.94,
+    "music": 30.88,
+    "pin-ups": 3.63,
+    "title, posters, rooms, signs": 1.43,
+    "code and levels": 1.38,
+    "typefaces": 0.78,
+    "the rest": 0.13,
+    "the whole app": 71.99
+  }
+}

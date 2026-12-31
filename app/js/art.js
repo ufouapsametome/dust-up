@@ -99,7 +99,7 @@
       p(); g.fillStyle = lin(g, 0, -h / 2, 0, h / 2, mix(c, '#ffffff', .14), c); g.fill();
       g.fillStyle = '#4a2c26'; g.fillRect(-w / 2, h / 2 - h * .24, w, h * .24); g.fillStyle = 'rgba(255,220,190,.22)'; for (let i = 0; i < 40; i++) g.fillRect(-w / 2 + r() * w, h / 2 - h * .23 + r() * h * .2, 0.016, 0.016);
       rr(g, -w * .36, -h * .4, w * .72, h * .56, 0.05); g.fillStyle = '#fbeccb'; g.fill();
-      txt(g, 'TINY DICKS', 0, -h * .125, h * .3, c, { max: w * .62 });
+      txt(g, 'TINY STICKS', 0, -h * .125, h * .3, c, { max: w * .62 });
       bevel(g, p, 0.02, 'rgba(255,235,210,.6)', 'rgba(40,10,10,.4)');
     },
     carton(g, w, h, r) {
@@ -108,7 +108,7 @@
       g.fillStyle = 'rgba(255,238,200,.62)'; g.fillRect(-0.14, -h / 2, 0.28, h * 0.34); g.fillStyle = 'rgba(120,76,38,.3)'; g.fillRect(-w / 2, -h / 2 + 0.035, w, 0.018);
       g.strokeStyle = '#7a4a24'; g.fillStyle = '#7a4a24'; g.lineWidth = 0.05; g.lineCap = 'round';
       for (const x of [w * .26, w * .37]) { g.beginPath(); g.moveTo(x, h * .33); g.lineTo(x, h * .12); g.stroke(); g.beginPath(); g.moveTo(x - .075, h * .17); g.lineTo(x, h * .06); g.lineTo(x + .075, h * .17); g.closePath(); g.fill(); }
-      txt(g, 'PORN', -w * .18, h * .2, 0.27, '#7a4a24', { max: w * .5 });
+      txt(g, 'SOCKS', -w * .18, h * .2, 0.27, '#7a4a24', { max: w * .5 });
       bevel(g, p, 0.024, 'rgba(255,240,210,.7)', 'rgba(80,40,14,.42)');
     },
     cereal(g, w, h, r) {
@@ -125,7 +125,7 @@
     },
     book(g, w, h, r) {
       const c = pick(r, ['#8c2f3c', '#1f5f6e', '#c27a1c', '#5a3d7c', '#a8452a', '#2d4f86']);
-      const t = pick(r, ['KAMA SUTRA', 'TAINT: A HISTORY', 'THE JOY OF SOCKS', 'ANAL, VOL. 1', 'CRABS', 'MOSTLY FLUFFING', 'WHERE IT WENT IN']);
+      const t = pick(r, ['KAMA SUTRA', 'TAINT: A HISTORY', 'THE JOY OF SOCKS', 'SOCKS, VOL. 1', 'CRABS', 'MOSTLY FLUFFING', 'WHERE IT ROLLED']);
       const p = () => rr(g, -w / 2, -h / 2, w, h, 0.06);
       p(); g.fillStyle = lin(g, 0, -h / 2, 0, h / 2, mix(c, '#ffffff', .24), c, mix(c, '#1a0818', .38)); g.fill();
       g.fillStyle = '#f0cf86'; for (const s of [-1, 1]) for (const d of [.16, .25]) g.fillRect(s * (w / 2 - d) - 0.018, -h / 2, 0.036, h);
@@ -323,7 +323,7 @@
       g.save(); p(); g.clip(); for (let i = 0; i < 120; i++) { g.fillStyle = r() < .5 ? 'rgba(255,230,190,.06)' : 'rgba(20,0,10,.07)'; g.beginPath(); g.arc((r() - .5) * w, (r() - .5) * h, 0.03 + r() * .06, 0, TAU); g.fill(); }
       for (const s of [-1, 1]) { const x = s * w * .3; g.fillStyle = '#e3bc84'; g.fillRect(x - .11, -h / 2, 0.22, h); g.fillStyle = 'rgba(70,30,10,.45)'; g.fillRect(x + .07, -h / 2, 0.04, h); g.strokeStyle = '#f6cf74'; g.lineWidth = 0.04; g.strokeRect(x - .14, -h / 2 + Math.min(.36, h * .3), 0.28, 0.2); }
       g.restore(); g.fillStyle = '#d9a24e'; for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.save(); g.translate(x * w / 2, y * h / 2); g.scale(-x, -y); g.beginPath(); g.moveTo(0.02, 0.1); g.quadraticCurveTo(0.02, 0.02, 0.1, 0.02); g.lineTo(0.3, 0.02); g.lineTo(0.02, 0.3); g.fill(); g.restore(); }
-      if (h > 1.2) { const y = h > 2 ? h * .12 : h * .1; g.save(); g.translate(0, y); g.rotate(-.12); rr(g, -.42, -.26, .84, .52, .05); g.fillStyle = '#f7e9c8'; g.fill(); g.lineWidth = 0.03; g.strokeStyle = '#c8452f'; g.stroke(); txt(g, pick(r, ['BANGKOK', 'PHUKET', 'TITICACA', 'DILDO']), 0, 0, 0.26, '#2c6f8c', { max: .7 }); g.restore(); }
+      if (h > 1.2) { const y = h > 2 ? h * .12 : h * .1; g.save(); g.translate(0, y); g.rotate(-.12); rr(g, -.42, -.26, .84, .52, .05); g.fillStyle = '#f7e9c8'; g.fill(); g.lineWidth = 0.03; g.strokeStyle = '#c8452f'; g.stroke(); txt(g, pick(r, ['BANGKOK', 'PHUKET', 'TITICACA', 'DUSTIN']), 0, 0, 0.26, '#2c6f8c', { max: .7 }); g.restore(); }
       bevel(g, p, 0.035, 'rgba(255,225,185,.5)', 'rgba(20,4,16,.55)');
     },
     board(g, w, h, r) {
@@ -518,7 +518,7 @@
       const beam = (x0, y0, x1, y1, w) => { const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0); g.save(); g.translate(x0, y0); g.rotate(a); g.fillStyle = lin(g, 0, -w / 2, 0, w / 2, '#6d5288', '#46325f', '#251a40'); g.fillRect(0, -w / 2, L, w); g.strokeStyle = 'rgba(16,8,38,.4)'; g.lineWidth = .04; for (let i = 0; i < 5; i++) { const y = (r() - .5) * w; g.beginPath(); g.moveTo(0, y); g.lineTo(L, y + .1); g.stroke(); } g.restore(); };
       beam(-10, -7.2, 7.6, -17, 1); beam(34, -7.2, 21, -17, 1); beam(-10, -12.8, 34, -12.8, .85); beam(1.2, -12.6, 4, -hz, .5);
       const box = (x, w, h, c, t) => { const y = -hz + .1; g.fillStyle = lin(g, x, 0, x + w, 0, mix(c, '#fff2d0', .12), c, mix(c, '#100a30', .4)); g.fillRect(x, y - h, w, h); g.fillStyle = 'rgba(14,8,44,.35)'; g.fillRect(x, y - h + .3, w, .06); g.fillStyle = 'rgba(255,230,190,.3)'; g.fillRect(x + w * .42, y - h, w * .16, h * .36); if (t) txt(g, t, x + w / 2, y - h * .38, .62, 'rgba(24,14,50,.55)', { max: w * .7 }); };
-      box(5.4, 4.6, 3.1, '#8a6480', 'XXX'); box(6.1, 3.2, 5.3, '#7a5878', 'BURN?'); box(5.4, 4.6, 3.1, '#8a6480', 'XXX'); box(24.4, 4.4, 4.1, '#7d5a7c', 'TOYS'); box(28.4, 5, 2.6, '#8d6782', 'PORN');
+      box(5.4, 4.6, 3.1, '#8a6480', 'XXX'); box(6.1, 3.2, 5.3, '#7a5878', 'BURN?'); box(5.4, 4.6, 3.1, '#8a6480', 'XXX'); box(24.4, 4.4, 4.1, '#7d5a7c', 'TOYS'); box(28.4, 5, 2.6, '#8d6782', 'CABLES');
       g.fillStyle = '#2a1f52'; g.save(); g.translate(12.7, -hz + .08); g.beginPath(); g.moveTo(-.9, 0); g.lineTo(.9, 0); g.lineTo(.12, -1); g.lineTo(.12, -2.1); g.quadraticCurveTo(1.15, -2.4, .95, -3.4); g.quadraticCurveTo(.6, -4.2, .95, -5.1); g.quadraticCurveTo(1, -5.9, .3, -6); g.lineTo(.22, -6.5); g.lineTo(-.22, -6.5); g.lineTo(-.3, -6); g.quadraticCurveTo(-1, -5.9, -.95, -5.1); g.quadraticCurveTo(-.6, -4.2, -.95, -3.4); g.quadraticCurveTo(-1.15, -2.4, -.12, -2.1); g.lineTo(-.12, -1); g.fill(); g.restore();
       floorBoards(g, hz, '#2c2050', '#6a5394', 'rgba(14,8,40,.6)', r);
       const bx = 1.6, by = -8.7; g.strokeStyle = '#17112f'; g.lineWidth = .08; g.beginPath(); g.moveTo(bx, -17); g.lineTo(bx, by - .7); g.stroke(); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, bx, by, 0, 9.5, [0, 'rgba(255,196,96,.85)'], [.12, 'rgba(255,170,80,.42)'], [.5, 'rgba(240,120,80,.14)'], [1, 'rgba(240,120,80,0)']); g.fillRect(bx - 10, by - 10, 20, 21); g.restore(); g.fillStyle = '#2d2348'; g.fillRect(bx - .2, by - .75, .4, .45); g.fillStyle = rad(g, bx, by, 0, .5, '#ffffff', '#fff0b8', '#ffc65c'); g.beginPath(); g.arc(bx, by, .42, 0, TAU); g.fill();

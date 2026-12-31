@@ -21,7 +21,7 @@
 
   window.Scenes = [
     /* 0. Under the couch: the box */
-    { room: 0, len: 12.7, lines: [[.4, 'Rent under the couch was one cracker a month. And a handjob.'], [3.6, 'Then the landlord, that cheap prick, ordered robot vacuums.'], [6.4, '“They suck up dust,” said Chode. “We’re dust. Do the math, shitheads.”'], [9.5, 'Fluffer found a fork. “Then let’s go fork them up.”']],
+    { room: 0, len: 12.7, lines: [[.4, 'Rent under the couch was a cracker a month.'], [3.6, 'Then the landlord, that cheap prick, ordered robot vacuums.'], [6.4, '“They suck up dust,” said Chode. “We’re dust. Do the math, shitheads.”'], [9.5, 'Fluffer found a fork. “Then let’s go fork them up.”']],
       cam: t => { const q = smooth(seg(t, 0, 2.6)) - smooth(seg(t, 2.8, 3.5)); return { x: -3.4 * q, z: 1 + .34 * q, y: 0 }; },
       cues(t, cue, K) {
         [.7, 1.6, 2.5].forEach((q, i) => cue(q, 'z' + i, () => { zed(K, i % 2 ? 6.6 : 5.4, 1.4); K.Sound('say', i % 2 ? 'clod' : 'fluff', 'zzz'); }));
@@ -41,7 +41,7 @@
       } },
 
     /* 1. The kitchen: Achoo */
-    { room: 1, len: 10.8, lines: [[.4, 'The vacuums holed up in the kitchen, sucking crumbs.'], [3.3, 'Blowie was allergic to oat bran. Blowie blows.'], [6.1, 'He blew his load all over breakfast.'], [8.5, '“Again!” cheered Shocker. “In my face this time!”']],
+    { room: 1, len: 10.8, lines: [[.4, 'The vacuums holed up in the kitchen, sucking crumbs.'], [3.3, 'Blowie was allergic to oat bran. Blowie blows.'], [6.1, 'He blew his load all over breakfast.'], [8.5, '“Again!” cheered Shocker.']],
       cues(t, cue, K) {
         cue(.3, 'roll', () => K.Sound('roll')); for (let i = 0; i < 9; i++) cue(.5 + i * .24, 'd' + i, () => K.dust(1 + i * 1.6, .2, 2, 1.2, .24)); [1.5, 1.95, 2.4, 2.85].forEach((q, i) => cue(q, 'h' + i, () => K.Sound('hit', 'fluff', 9)));
         cue(4.5, 'ah', () => { K.say(10.7, 1.9, 'ah...', .6, '#fff6e2'); K.Sound('say', 'achoo', 'hm'); }); cue(5.15, 'ah2', () => { K.say(10.7, 2.2, 'AH...', .8, '#fff6e2'); K.Sound('say', 'achoo', 'eep'); });

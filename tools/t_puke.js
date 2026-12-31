@@ -1,0 +1,41 @@
+/* Stress vomit (app/js/puke.js), in the real page.   node t_puke.js [out.jpg]      about a minute
+ * How often, when and when not, everybody who can, in every place of the game, and that the rules never notice. Whether it is funny is not for a script: Dust.puke('sling'), Dust.puke(0), Dust.puke('bot', 1). */
+const { open } = require('./pw.js'), S = require('./saves.js'), helpers = require('./drive.js'); let good = 0, bad = 0;
+const is = (what, ok, more) => { ok ? good++ : bad++; console.log(`${ok ? 'ok   ' : 'FAIL '} ${what}${ok || more === undefined ? '' : '   ' + JSON.stringify(more)}`); };
+(async () => {
+  const { browser, page, errs } = await open({ save: S.met(), dpr: 1, puke: 1, init: helpers }); await page.waitForTimeout(500);
+  const go = (id, mode = 'one') => page.evaluate(([id, mode]) => { Dust.play(Levels.index(id), { mode }); for (let n = 0; n < 9 && Dust.screen !== 'play'; n++) { const b = document.querySelector(Dust.screen === 'demo' ? '#lesson button' : '#tale button'); if (b) b.click(); } for (let i = 0; i < 170; i++) Dust.tickBy(1 / 60); Dust.draw(); return Dust.screen; }, [id, mode]);
+
+  /* ---- how often ---- */
+  await go('c10'); const rate = await page.evaluate(() => { let n = 0; const N = 60000, who = 1 + Dust.sim.queue.length + Dust.sim.bots.length; for (let i = 0; i < N; i++) { Puke.clear(); Puke.roll(); if (Puke.now) n++; } Puke.clear(); return { n: n / N, want: 1 - Math.pow(1 - Puke.ODDS, who), who, odds: Puke.ODDS }; });
+  is('each of them rolls one in 200', rate.odds === 1 / 200 && Math.abs(rate.n - rate.want) < .003, rate);
+
+  /* ---- when ---- */
+  const when = await page.evaluate(() => { const r = Math.random, o = {}, run = s => { for (let i = 0; i < s * 60; i++) Dust.tickBy(1 / 60); }; Math.random = () => .004; const D = Dust; D.play(Levels.index('c10'), { mode: 'one' }); o.intro = Puke.now; run(1); o.early = !!Puke.now; run(4); o.waiting = !!Puke.now; Puke.clear();
+    D.fire(-1.7, -1.2); run(.6); o.flying = !!Puke.now; Math.random = r; o.still = D.screen === 'play'; return o; });
+  is('not while the level is being shown', !when.intro && !when.early, when); is('but when the player is left to think', when.waiting, when); is('not while somebody is flying', !when.flying, when);
+  const calm = await page.evaluate(() => { const r = Math.random; Math.random = () => .004; Dust.title(); for (let i = 0; i < 400; i++) Dust.tickBy(1 / 60); const t = !!Puke.now; Dust.teach('rerun', 12, () => { }); for (let i = 0; i < 400; i++) Dust.tickBy(1 / 60); const l = !!Puke.now; Math.random = r; return { t, l }; }); is('never on the title or in a lesson', !calm.t && !calm.l, calm);
+
+  /* ---- everybody, everywhere ---- */
+  await page.evaluate(() => { window.PUKE_OFF = 1; });                                  // from here on only when asked
+  const first = await page.evaluate(() => { const seen = new Set(), L = []; Levels.defs.forEach((d, i) => { if (d.bonus13) return; for (const two of [0, 1]) { const lv = two ? Levels.round2(d.id) : Levels.get(i), ks = [...lv.bots.map(b => 'b ' + b.k), ...lv.q.slice(0, 3).map(k => 'q ' + k), 'w ' + d.world]; if (ks.some(k => !seen.has(k))) { ks.forEach(k => seen.add(k)); L.push([d.id, two ? 'two' : 'one']); } } }); return L; });
+  const done = new Set(), off = []; let marks = 0, tried = 0;
+  for (const [id, mode] of first) {
+    if (await go(id, mode) !== 'play') { off.push(id + ' did not open'); continue; }
+    const r = await page.evaluate(([id, met]) => { const D = Dust, out = [], s0 = JSON.stringify([D.sim.score, D.sim.shots, D.sim.bots.length]), seen = new Set(met), one = (w, n) => { const G = D.gore.stains.length + Puke.mess.length; if (!D.puke(w, n)) return; const k = Puke.now && Puke.now.k; if (!k) return; const J = []; for (let i = 0; i < 20 * 4; i++) { D.tickBy(1 / 20); if (i % 2 || i > 60) D.draw(); for (const j of Puke.jets) if (!J.includes(j)) J.push(j); } out.push({ k, bot: w === 'bot', saw: J.length, gone: !Puke.now && J.every(j => j.t1 !== undefined), mark: D.gore.stains.length + Puke.mess.length > G }); };
+      if (!seen.has('bunny ' + D.sim.loaded)) one('sling'); D.sim.queue.slice(0, 3).forEach((k, i) => { if (!seen.has('bunny ' + k)) { seen.add('bunny ' + k); one(i); } }); const K = new Set(), n0 = out.length; D.sim.bots.filter(b => !b.out).forEach((b, i) => { if (!K.has(b.k) && (!seen.has('bot ' + b.k) || out.length === 0) && !(D.sim.sea && b.y < D.sim.sea.y)) { K.add(b.k); one('bot', i); } }); return { out, same: s0 === JSON.stringify([D.sim.score, D.sim.shots, D.sim.bots.length]), over: D.sim.over }; }, [id, [...done]]);
+    for (const q of r.out) { tried++; done.add((q.bot ? 'bot ' : 'bunny ') + q.k); if (q.mark) marks++; if (q.saw < 2 || !q.gone) off.push([id, q]); } if (!r.same) off.push(id + ' changed the score');
+  }
+  const kinds = await page.evaluate(() => ({ bunnies: Object.keys(Puke.MOUTH), bots: Object.keys(Puke.GOB), all: Object.keys(Sim.BOT).filter(k => !/13$/.test(k)) })); is('every robot there is has a mouth to do it with', kinds.all.every(k => kinds.bots.includes(k)), kinds.all.filter(k => !kinds.bots.includes(k)));
+  const never = [...kinds.bunnies.map(k => 'bunny ' + k), ...kinds.bots.map(k => 'bot ' + k)].filter(k => !done.has(k) && k !== 'bot diver');          /* he is under water, where it would not show */ is(`${done.size} kinds of bunnies and robots in ${first.length} levels, ${tried} times`, !off.length, off.slice(0, 5)); is('nobody was left out', !never.length, never); is('and nearly always it leaves something behind', marks > tried * .7, [marks, tried]);
+
+  /* ---- the rules know nothing about it ---- */
+  const same = await page.evaluate(() => { const D = Dust, go = sick => { D.play(Levels.index('c10'), { mode: 'one' }); const wait = s => { for (let i = 0; i < s * 60; i++) { D.tickBy(1 / 60); if (i % 5 === 0) D.draw(); } }, o = []; wait(3); for (const a of [.2, .45, .7]) { if (!D.sim.loaded || D.sim.over) break; if (sick) { D.puke('bot', 0); wait(1.3); } else wait(1.3); D.fire(-Math.cos(a) * Sim.SLING.pull, -Math.sin(a) * Sim.SLING.pull); wait(6); o.push([D.sim.score, D.sim.bots.map(b => [b.x.toFixed(6), b.y.toFixed(6), !!b.out])]); } return JSON.stringify(o); }; const O = D.gore.GORE, was = { ...O }; Object.assign(O, { odds: 0, boss: 0, lone: 0, bunny: 0 }); const r = [go(false), go(true)]; Object.assign(O, was); return r; });          /* without the blood that comes every once in a while: it holds the picture .05 s longer, so whatever swings has moved on a little when the next one is thrown (9.2) */ is('the same throws come out the same to the last digit, sick or not', same[0] === same[1] && same[0].length > 60, same.map(s => s.length));
+
+  /* ---- being interrupted ---- */
+  const cut = await page.evaluate(() => { const D = Dust, wait = s => { for (let i = 0; i < s * 60; i++) { D.tickBy(1 / 60); D.draw(); } }, o = {}; D.play(Levels.index('k2'), { mode: 'one' }); wait(3); D.puke('sling'); wait(1.2); o.was = !!Puke.now; D.fire(-1.7, -1.2); wait(.1); o.thrown = !!Puke.now; wait(6);
+    D.puke(1); wait(1); const q = Puke.now && Puke.now.q; D.fire(-1.7, -1.2); let g = 0; while (Puke.now && Puke.now.q === q && g++ < 200) wait(1 / 60); o.moved = Puke.now ? Puke.now.q : 'gone'; D.play(Levels.index('c1'), { mode: 'one' }); o.left = [!!Puke.now, Puke.mess.length, Puke.jets.length]; return o; });
+  is('thrown in the middle of it, she stops', cut.was && !cut.thrown, cut); is('the line moves up and he moves with it', cut.moved === 0 || cut.moved === 'gone', cut); is('a new level starts clean', !cut.left[0] && !cut.left[1] && !cut.left[2], cut);
+  const dead = await page.evaluate(() => { const D = Dust, wait = s => { for (let i = 0; i < s * 60; i++) { D.tickBy(1 / 60); D.draw(); } }; D.play(Levels.index('c10'), { mode: 'one' }); wait(3); D.puke('bot', 0); wait(1.1); const o = D.sim.bots.find(b => b.id === Puke.now.id); o.out = true; o.outT = D.sim.t; o.fade = 1; wait(.05); return !Puke.now; }); is('knocked out in the middle of it, he stops', dead);
+  is('no errors anywhere', !errs.length, [...new Set(errs)].slice(0, 4)); await browser.close(); console.log(`\n${good} good, ${bad} failed`); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('FAIL', e.stack); process.exit(1); });

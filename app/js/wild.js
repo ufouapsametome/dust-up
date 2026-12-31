@@ -140,7 +140,7 @@
   const some = (n, one, more) => n < 2 ? one : `${['', '', 'two', 'three', 'four'][n]} ${more}`;
   Object.assign(Sim.GOALS, {
     boom: { ok: (s, n) => (s.stat.bangs || 0) >= n, say: n => `Set off ${some(n, 'a bang crate', 'bang crates')} and win` }, noboom: { ok: s => !s.stat.bangs, say: () => 'Win without banging a single crate' },
-    popped: { ok: (s, n) => (s.stat.popped || 0) >= n, say: n => `Pop ${some(n, 'a balloon', 'balloons')} and win` }, fired: { ok: s => !!s.stat.fired, say: () => 'Shoot the cannon’s load and win' }
+    popped: { ok: (s, n) => (s.stat.popped || 0) >= n, say: n => `Pop ${some(n, 'a balloon', 'balloons')} and win` }, fired: { ok: s => !!s.stat.fired, say: () => 'Fire the cannon and win' }
   });
   X.busy = s => busy0(s) || !!(s.guns && s.guns.some(G => G.t)) || !!(s.vent && s.vent.on && s.vent.left > 0) || s.items.some(o => o.burn);
   X.riders = s => {

@@ -25,10 +25,10 @@
     { id: 'i3', world: 22, ...M, name: 'Cougar Wants a Pole', q: 'polly polly fluff', build(b) {
       for (const x of [12, 17]) { b.hut('hay', x, 0, 2.5, 'plank', { post: { w: .9, h: 1.3 }, roof: { w: 3.6 } }); b.bot('sweeper', x, 0); b.bot('mini', x, 1.54); } b.stack('hay', 14.5, 0, 2, { w: 1.1 });
     } },
-    { id: 'i4', tough: 1.15, world: 22, ...M, name: 'Dick Pics', q: 'fluff clod polly', build(b) {
+    { id: 'i4', tough: 1.15, world: 22, ...M, name: 'Family Photos', q: 'fluff clod polly', build(b) {
       let y = b.pin('photo', 11.6, .9); y = b.put('photo', 11.6, y); b.bot('mini', 11.6, y); y = b.pin('photo', 14.8, 2.4); b.put('mug', 14.4, y, { w: .8, h: .8 }); b.bot('mini', 15.3, y); b.bot('sweeper', 14.8, 0); y = b.pin('photo', 18, 1.2); y = b.put('photo', 18, y); b.bot('sweeper', 18, y); b.sock(16.4, 5); b.bot('mini', 20.4, 0);
     } },
-    { id: 'i5', tough: 0.6, world: 22, ...M, name: 'Stuck Together Like Dogs', q: 'polly fluff clod', build(b) {
+    { id: 'i5', tough: 0.6, world: 22, ...M, name: 'Stuck Together', q: 'polly fluff clod', build(b) {
       b.mag(13.4, 5, { R: 4.2, pull: 66 }); b.put('pan', 13.4, 4.32, { w: 2.6 }); b.bot('mini', 13.4, 3.86); b.push('poles', 17.2, 5.8); const y = b.hut('lolly', 17.2, 0, 2.2, 'plank'); b.bot('sweeper', 17.2, 0); b.bot('mini', 17.2, y); b.bot('sweeper', 11, 0); b.stack('pint', 20, 0, 2); b.bot('mini', 20, 2.4);
     } },
     { id: 'i6', tough: 1.32, world: 22, ...M, name: 'Pegging Board', q: 'fluff fluff polly clod', build(b) {
@@ -91,13 +91,13 @@
     { id: 'f3', tough: 1.32, world: 24, ...ICE, name: 'Suck It Slowly', q: 'fluff polly fluff', build(b) {
       for (const x of [11.4, 13, 14.6, 16.2]) b.put('lolly', x, 0); b.put('slide', 12.2, 1.9, { w: 2.6 }); b.put('slide', 15.4, 1.9, { w: 2.6 }); b.bot('sweeper', 12.2, 2.1); b.bot('sweeper', 15.4, 2.1); b.bot('max', 21, 0); b.bot('mini', 13.8, 0); b.prop('frost', 18.8, 0, 1.4, 1.4); b.bot('mini', 18.8, 1.4); b.sock(13.8, 4.8);
     } },
-    { id: 'f4', tough: 0.87, world: 24, ...ICE, name: 'Avalanche in My Shorts', q: 'clod fluff fluff', build(b) {
+    { id: 'f4', tough: 0.87, world: 24, ...ICE, name: 'Avalanche', q: 'clod fluff fluff', build(b) {
       b.prop('frost', 11.4, 0, 4.2, 3.2); b.put('snowball', 11, 3.2); b.put('snowball', 12.4, 3.2); b.bot('mini', 14.8, 0); b.bot('sweeper', 16.4, 0); b.stack('ice', 18.4, 0, 2); b.bot('mini', 18.4, 2); b.prop('frost', 20.4, 0, .8, 1);
     } },
-    { id: 'f5', tough: 1.15, world: 24, ...ICE, name: 'Ice Cube on the Nipple', q: 'clod polly', build(b) {
+    { id: 'f5', tough: 1.15, world: 24, ...ICE, name: 'Ice Cube Tray', q: 'clod polly', build(b) {
       for (let c = 0; c < 3; c++) b.put('ice', 11.6 + c * 1.02, 0); b.put('ice', 11.5, 1); b.bot('sweeper', 12.62, 1); b.put('ice', 13.74, 1); const y = b.put('slide', 12.62, 2, { w: 3.4 }); b.put('ice', 11.8, y); b.bot('mini', 13, y); b.bot('max', 17, 0); b.prop('frost', 19, 0, .8, 1.8); b.bot('mini', 19, 1.8); b.bot('sweeper', 15.2, 0);
     } },
-    { id: 'f6', tough: 1.52, world: 24, ...ICE, name: 'Frozen Peas on the Balls', q: 'fluff clod rerun fluff', build(b) {
+    { id: 'f6', tough: 1.52, world: 24, ...ICE, name: 'Peas and Quiet', q: 'fluff clod rerun fluff', build(b) {
       let y = b.stack('peas', 12.4, 0, 3); b.bot('mini', 12.4, y); y = b.hut('pint', 16, 0, 2.6, 'slide', { roof: { w: 3.8 } }); b.bot('sweeper', 16, 0); b.put('peas', 16, y, { w: 2 }); b.bot('mini', 16, y + .8); b.bot('sweeper', 19.4, 0); b.prop('frost', 21.4, 0, .8, 1.4);
     } },
     { id: 'f7', tough: 1.32, world: 24, ...ICE, ...M, name: 'Cold Front, Hard Nips', q: 'polly fluff clod', build(b) {
@@ -117,7 +117,7 @@
     { id: 'w1', tough: 0.87, world: 25, ...HUM, name: 'The Hummer', q: 'fluff fluff fluff fluff', build(b) {
       b.mag(13.2, 4.4, { coil: true, R: 5.4, pull: 76 }); b.bot('mini', 12.4, 0); b.bot('mini', 14, 0); b.stack('lintball', 16.6, 0, 1); b.bot('mini', 18.4, 0);                                                                                 // up, and down, and up, and down
     } },
-    { id: 'w2', tough: 0.75, world: 25, ...HUM, name: 'Inbred Bunny Village', q: 'fluff clod polly fluff', build(b) {
+    { id: 'w2', tough: 0.75, world: 25, ...HUM, name: 'Dust Bunny Village', q: 'fluff clod polly fluff', build(b) {
       b.mag(12.4, 4.6, { coil: true, R: 5.2 }); let y = b.hut('crate', 12.4, 0, 2.6, 'cable', { roof: { w: 3.8 } }); b.bot('sweeper', 12.4, 0); b.bot('mini', 12.4, y); y = b.hut('crate', 17, 0, 2.4, 'cable', { roof: { w: 3.6 } }); b.bot('sweeper', 17, 0); b.put('lintball', 17, y); b.sock(14.7, 1.2);
     } },
     { id: 'w3', tough: 1.32, world: 25, ...HUM, ...M, name: 'Loose Wires, Loose Women', q: 'fluff polly fluff', build(b) {
@@ -129,10 +129,10 @@
     { id: 'w5', tough: 0.55, world: 25, ...HUM, name: 'The Ball Compressor', q: 'zip polly clod', build(b) {
       b.mag(11.8, 3.8, { coil: true, R: 4.6 }); b.mag(16.8, 5, { coil: true, R: 5.4 }); b.hut('battery', 11.8, 0, 2.2, 'cable', { post: { h: 1.4 }, roof: { w: 3.2 } }); b.bot('sweeper', 11.8, 0); let y = b.hut('crate', 16.8, 0, 2.6, 'pan', { roof: { w: 3.8 } }); b.bot('sweeper', 16.8, 0); b.bot('mini', 16.8, y); b.bot('mini', 19.8, 0);
     } },
-    { id: 'w6', tough: 1.15, world: 25, ...HUM, name: 'Cobwebs Down There', q: 'fluff clod polly rerun', build(b) {
+    { id: 'w6', tough: 1.15, world: 25, ...HUM, name: 'Cobwebs', q: 'fluff clod polly rerun', build(b) {
       for (let i = 0; i < 3; i++) { const x = 11.6 + i * 3; const y = b.stack('lintball', x, 0, 1); b.put('cable', x, y, { w: 2 }); b.put('crate', x - .78, 0, { w: .4, h: 1 }); b.put('crate', x + .78, 0, { w: .4, h: 1 }); b.bot(i === 1 ? 'sweeper' : 'mini', x, y + .24); } b.mag(14.6, 5, { coil: true, R: 5.6 }); b.bot('sweeper', 20.4, 0); b.bot('mini', 13.2, 0); b.sock(20.4, 4.6);
     } },
-    { id: 'w7', tough: 1.15, world: 25, ...HUM, name: 'Penis Extension Cord', q: 'zip fluff polly clod', build(b) {
+    { id: 'w7', tough: 1.15, world: 25, ...HUM, name: 'Extension Cord', q: 'zip fluff polly clod', build(b) {
       b.bot('fan', 13.4, 0); const y = b.prop('pipe', 16.4, 0, 2, 2.6); b.bot('max', 16.4, y); b.mag(16.4, 6.4, { coil: true, R: 5 }); b.stack('crate', 11.2, 0, 2); b.bot('mini', 11.2, 2.2); b.put('cable', 18.9, y, { w: 3.4 }); b.stack('crate', 20, 0, 2, { h: 1.3 }); b.bot('mini', 19.6, y + .24); b.bot('mini', 18.4, 0);
     } },
     { id: 'w8', tough: 1.52, world: 25, ...HUM, name: 'Junk Overflowing the Drawers', q: 'polly shimmer clod fluff', build(b) {

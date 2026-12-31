@@ -23,7 +23,7 @@
     { id: 'i15', world: 22, ...M, name: 'Viagra Falls', q: 'polly clod shimmer', build(b) {
       b.pyramid('takeout', 12.8, 0, 3, 'mini'); b.put('anvil', 16, 0); b.bot('mini', 16, .9); const y = b.pin('pan', 19, 3); b.stack('ice', 18.4, y, 1); b.bot('mini', 18.4, y + 1); b.bot('sweeper', 19.8, y); b.bot('sweeper', 19, 0); b.bot('mini', 21.8, b.pin('note', 21.8, 1)); b.bot('max', 21.6, 0);
     } },
-    { id: 'i16', world: 22, ...M, name: 'North Pole, South Mouth', q: 'zip clod polly', build(b) {
+    { id: 'i16', world: 22, ...M, name: 'North and South', q: 'zip clod polly', build(b) {
       [[11.4, 5], [14.2, 3.6], [17, 5], [19.8, 3.6]].forEach(([x, y], i) => { b.mag(x, y); b.under(i % 2 ? 'mini' : 'sweeper', x, y); }); b.push('poles', 14.2, 7.4); b.bot('max', 14.2, 0); b.floors('ice', 18.6, 0, 2.6, 'plank', 3.6, 'sweeper -');
     } },
     { id: 'i17', world: 22, ...M, name: 'The Prenup', q: 'polly clod fluff clod', build(b) {
@@ -32,7 +32,7 @@
     { id: 'i18', world: 22, ...M, name: 'High-Fiber Diet', q: 'clod polly clod', build(b) {
       b.pin('photo', 12.6, 1.6); let y = b.pin('photo', 16.6, 1.6); y = b.put('plank', 14.6, y, { w: 6.6, h: .3 }); b.stack('pint', 12.2, y, 1); b.bot('mini', 12.2, y + 1.2); b.stack('pint', 17, y, 1); b.bot('mini', 17, y + 1.2); b.bot('max', 14.6, y); b.bot('max', 12.6, 0); b.bot('sweeper', 16.6, 0); b.mag(20.4, 4.4); b.under('sweeper', 20.4, 4.4);
     } },
-    { id: 'i19', world: 22, ...M, name: 'The Nipple Clamp', q: 'polly clod zip clod', build(b) {
+    { id: 'i19', world: 22, ...M, name: 'The Claw', q: 'polly clod zip clod', build(b) {
       b.push('poles', 9.6, 6.6); b.mag(12, 5.6, { R: 4 }); b.under('sweeper', 12, 5.6); let y = b.pin('plank', 13.4, 2.4, { w: 4.6 }); b.stack('ice', 12, y, 1); b.bot('sweeper', 14.4, y); b.bot('max', 13.4, 0); y = b.pin('photo', 17.4, 1.4); y = b.put('photo', 17.4, y); b.bot('mini', 17.4, y); b.bot('sweeper', 17.4, 0); b.mag(20.4, 4.6); b.under('sweeper', 20.4, 4.6); b.bot('max', 20.4, 0);
     } },
     { id: 'i20', world: 22, ...M, name: 'Ten Inches or Fewer', boss: true, q: 'clod polly fluff clod polly clod', build(b) {
@@ -61,7 +61,7 @@
     { id: 'y17', world: 23, name: 'The Red-Light District', q: 'clod polly achoo clod', build(b) {
       let y = spell(b, 12, 0, ['u   u', 'S   S']); b.bot('max', 13.94, 0); y = b.put('plank', 13.94, y, { w: 5 }); y = spell(b, 12, y, ['DuStY']); b.bot('mini', 12.4, y); b.bot('sweeper', 13.94, y); b.bot('mini', 15.5, y); y = spell(b, 19, 0, ['aT', 'Ta']); b.bot('sweeper', 19.48, y); b.bot('sweeper', 21.6, 0);
     } },
-    { id: 'y18', world: 23, name: 'Alphabet Poop', q: 'polly clod rerun clod', build(b) {
+    { id: 'y18', world: 23, name: 'Alphabet Soup', q: 'polly clod rerun clod', build(b) {
       b.push('poles', 9.6, 6.4); let y = spell(b, 11.6, 0, ['Ab', 'bA', 'Ab']); y = b.put('plank', 12.1, y, { w: 3, h: .3 }); b.bot('sweeper', 12.1, y); b.bot('sweeper', 14.6, 0); y = spell(b, 16.4, 0, ['x  X', 'X  x', 'x  X']); b.bot('max', 17.86, 0); y = b.put('plank', 17.86, y, { w: 4.2, h: .3 }); b.floors('ice', 17.86, y, 2.1, 'plank', 3.2, 'mini mini', { post: { w: .8 } }); b.bot('mini', 21, 0);
     } },
     { id: 'y19', world: 23, name: 'The Longest Swear Word', q: 'clod polly clod rerun', build(b) {
@@ -78,10 +78,10 @@
     { id: 'f12', world: 24, ...ICE, settle: 300, name: 'Snowballing', q: 'fluff clod rerun', build(b) {
       b.prop('frost', 11, 0, 2.6, 3.4); b.put('snowball', 10.4, 3.4, { heavy: 1.4 }); b.put('snowball', 11.65, 3.4, { heavy: 1.4 }); b.prop('ramp', 13.7, 0, 2.8, 1.6); b.bot('sweeper', 15.8, 0); b.bot('mini', 17.4, 0); b.floors('pint', 20.4, 0, 2.8, 'plank', 4.1, 'sweeper mini');
     } },
-    { id: 'f13', world: 24, ...ICE, name: 'Ball Freeze', q: 'clod rerun fluff', build(b) {
+    { id: 'f13', world: 24, ...ICE, name: 'Brain Freeze', q: 'clod rerun fluff', build(b) {
       b.floors('lolly', 13.2, 0, 2.6, 'slide', 3.5, 'max sweeper mini', { weak: [0, -1] }); b.floors('lolly', 18.6, 0, 2.6, 'slide', 3.5, 'max sweeper mini', { weak: [1, 1] });
     } },
-    { id: 'f14', world: 24, ...ICE, name: 'Ice Fisting', q: 'polly clod fluff', build(b) {
+    { id: 'f14', world: 24, ...ICE, name: 'Ice Fishing', q: 'polly clod fluff', build(b) {
       b.prop('frost', 11.2, 0, 1.2, 2.6); b.prop('frost', 16.4, 0, 1.2, 2.6); b.bot('sweeper', 12.5, 0); b.bot('max', 14.7, 0); const y = b.put('pan', 13.8, 2.6, { w: 6, h: .4, heavy: 1.4 }); b.stack('ice', 12.6, y, 1); b.bot('sweeper', 14.6, y); b.bot('sweeper', 18.6, 0); b.any('mini', 20.8, b.prop('frost', 20.8, 0, 1.2, 1.4));
     } },
     { id: 'f15', world: 24, ...ICE, ...M, name: 'Thaw Out Your Junk', q: 'zip clod polly', build(b) {
@@ -104,7 +104,7 @@
     } },
 
     /* ---------------- Behind the Fridge ---------------- */
-    { id: 'w11', world: 25, ...HUM, name: 'Short Fuse, Shorter Dick', q: 'polly clod zip', build(b) {
+    { id: 'w11', world: 25, ...HUM, name: 'Short Fuse', q: 'polly clod zip', build(b) {
       b.mag(13.2, 5, { coil: true, R: 5 }); b.floors('crate', 13.2, 0, 2.9, 'cable', 4, 'max mini'); b.any('sweeper', 17.8, b.prop('pipe', 17.8, 0, 2, 2)); b.bot('mini', 20, 0); b.bot('fan', 21.6, 0);
     } },
     { id: 'w12', world: 25, ...HUM, name: 'Ashes to Asses', q: 'clod fluff polly', build(b) {
@@ -113,10 +113,10 @@
     { id: 'w13', world: 25, ...HUM, name: 'Coil, Recoil, Regret', q: 'clod rerun polly', build(b) {
       b.mag(11.8, 5.2, { coil: true, R: 5 }); b.mag(19, 5.2, { coil: true, R: 5 }); b.floors('crate', 15.4, 0, 3, 'cable', 4.1, 'max sweeper sweeper', { in: .2 }); b.bot('max', 11.6, 0); b.bot('sweeper', 19, 0);
     } },
-    { id: 'w14', world: 25, ...HUM, name: 'Tangled Pubes', q: 'rerun clod polly', build(b) {
+    { id: 'w14', world: 25, ...HUM, name: 'Tangled', q: 'rerun clod polly', build(b) {
       b.prop('pipe', 11.8, 0, 1, 3.6); b.prop('pipe', 17.4, 0, 1, 3.6); b.put('cable', 14.6, 3.6, { w: 6.6 }); b.put('cable', 14.6, 3.84, { w: 6.4 }); b.bot('sweeper', 13.6, 4.08); b.bot('sweeper', 15.6, 4.08); b.bot('max', 14.4, 0); b.bot('max', 19.4, 0); b.mag(20.6, 5, { coil: true, R: 4.6 }); b.any('mini', 21.8, b.stack('crate', 21.8, 0, 2));
     } },
-    { id: 'w15', world: 25, ...HUM, name: 'The Lost Nipple Rings', q: 'polly clod zip clod', build(b) {
+    { id: 'w15', world: 25, ...HUM, name: 'The Lost Magnets', q: 'polly clod zip clod', build(b) {
       b.mag(12, .42, { loose: true }); b.mag(13, .42, { loose: true }); b.bot('sweeper', 14.6, 0); b.prop('pipe', 17, 0, 2, 3.4); b.floors('crate', 17, 3.4, 1.4, 'cable', 2.4, 'mini mini', { post: { w: .5, h: .9 } }); b.bot('max', 19.4, 0); b.mag(14.6, 6, { coil: true, R: 5.4 }); b.bot('sweeper', 21.4, 0); b.bot('sweeper', 10.2, 0);
     } },
     { id: 'w16', world: 25, ...HUM, name: 'Power Strip Tease', q: 'zip clod polly rerun', build(b) {

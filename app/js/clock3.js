@@ -20,10 +20,10 @@
        The secret, both rounds: one bunny can do both jobs. Fluff at 82 with a hop at 1.4 comes nearly straight down the control tower, hits MOVE and bounces onto DROP just as the load pulls up at the end. In Round 2 first send the magnet to collect the anvil. */
     m7: {
       settle: 0, q: 'fluff fluff clod', tip: 'Handle the load with care', tough: .85, star: ['shots', 2], pom: [7000, 10000],
-      hints: ['One knob moves the magnet. The other drops its load.', 'Carry the load across the catwalk. Keep an eye on the pit. Aim for the hole.', 'Hit MOVE, then DROP when the anvil is over the pit. Don’t blow it early.'],
+      hints: ['One knob moves the magnet. The other drops its load.', 'Carry the load across the catwalk. Keep an eye on the pit.', 'Hit MOVE, then DROP when the anvil is over the pit. Don’t blow it early.'],
       lines: [['across, then down', 'fluff:24', 'fluff:0'], ['drop it here: does not work', 'fluff:0', 'fluff:24', 'clod:0']],
       two: { q: 'fluff fluff fluff fluff', tip: 'Some foreplay required', tough: .85, star: ['shots', 3], pom: [7000, 10000],
-        hints: ['The magnet has no load to drop yet. It happens to everybody.', 'Go fetch the anvil. The magnet picks it up by itself, the slut.', 'MOVE to the far end. MOVE back. DROP over the pit.'],
+        hints: ['The magnet has no load to drop yet. It happens to everybody.', 'Go and fetch the anvil. The magnet picks it up by itself.', 'MOVE to the far end. MOVE back. DROP over the pit.'],
         lines: [['there and back again', 'fluff:24', 'fluff:24', 'fluff:0'], ['like last time: does not work', 'fluff:24', 'fluff:0', 'fluff:24', 'fluff:0']] },
       build(b, two) {
         const L = 12.4, R = 20, P = two ? L : R, Q = two ? R : L;
@@ -49,7 +49,7 @@
     p5: {
       settle: 0, q: 'fluff clod shimmer fluff', tip: 'Pairs only, like nuts', tough: .5, star: ['shots', 2], pom: [7000, 11000],
       tunnels: [{ a: [10.3, 1.18, PI], b: [13.1, .68, 0], hue: 0 }, { a: [10.3, 5.5, PI], b: [20, 3.94, PI], hue: 1 }],
-      hints: ['The two socks come out at opposite ends of the alley.', 'Look where the ball finishes when you send it left.', 'Fluffer through the top sock. Once the ball has dropped, send Chode through the bottom one.'],
+      hints: ['The two socks lead to opposite ends of the alley.', 'Look where the ball finishes when you send it left.', 'Fluffer through the top sock. Once the ball has dropped, send Chode through the bottom one.'],
       lines: [['left foot, right foot', 'fluff:31', 'clod:-3:-:1:2.4'], ['glints through the slot', 'fluff:0', 'clod:0', 'shimmer:0:.61'], ['the same without splitting: does not work', 'fluff:0', 'clod:0', 'shimmer:0', 'fluff:0']],
       two: { q: 'shimmer fluff clod fluff', tip: 'Mind the glass. Somebody’s barefoot', tough: .5, star: ['shots', 3], pom: [4500, 8500],
         hints: ['Where will the ball end up?', 'The bottle is stuck in the chute. Get it out before the ball comes down.', 'Herpes through the lower sock, Fluffer through the top, then Chode through the lower one.'],
@@ -59,7 +59,7 @@
         b.panel(14.5, 18.68, .05, 5.22, { c: ['#494265', '#242343'], lines: .58, stripe: '#ffffff0c', sw: .2 });
         W(11.8, 0, .5, 5.53); b.aim(7, [-1.5, -1.58]); W(22.6, 0, .5, 5.53); b.aim(6, [-12.3, 2.74]); W(17.2, 5.22, 10.8, .32);
         W(19.24, 3.1, 6.42, .38); W(13.58, 1.42, 3.26, 1.2); b.float('wall', 14.88, 3.02, 1.15, -1.14, .24); W(16.24, .83, .42, 2.27);
-        b.placard(['PAIRS ONLY', 'NO SINGLE NUTS'], 19.22, 1.34, 3.3, 1.25);
+        b.placard(['PAIRS ONLY', 'NO ODD SOCKS'], 19.22, 1.34, 3.3, 1.25);
         b.put('pool', 16.64, 3.48, { heavy: .8, strong: 9, with: { n: 8, aim: 3 } });
         if (two) b.bot('mini', 18.28, 3.48); else b.put('teacup', 18.28, 3.48);
         if (two) { b.put('vial', 15.62, 0, { w: .54, h: 1.4, strong: 6.1 }); }
@@ -72,14 +72,14 @@
        Round 2: one passenger is riding upstairs. Buzz, and he travels all the way to the far wall and falls onto the others. Now the case hangs right over them. Drop it too early and it blocks their way. A low throw right after the buzzer and a hop just before the end of the upper belt also reach the rope in time. */
     a5: {
       settle: 0, tip: 'Passengers on the bottom, baggage on top', q: 'fluff fluff fluff', tough: .8, star: ['shots', 2], pom: [4000, 8000],
-      hints: ['The red buzzer starts both belts. A buzzer gets everything going.', 'The passengers get their baggage at the far end, right in the face. Get the case onto the top belt before they leave.', 'Cut the rope with a high throw. Then aim low at the red buzzer.'],
+      hints: ['The red buzzer starts both belts.', 'The passengers collect their luggage at the far end. Get the case onto the top belt before they leave.', 'Cut the rope with a high throw. Then aim low at the red buzzer.'],
       lines: [['load before departure', 'fluff:44', 'fluff:8'], ['send the belt back for the bag', 'fluff:8', 'fluff:44', 'fluff:8'], ['leave the bag behind: does not work', 'fluff:8', 'fluff:8:-:1:2', 'fluff:44:-:1:2']],
       two: { q: 'fluff fluff fluff', tough: .8, tip: 'Somebody ignored the sign. Somebody always rides', star: ['shots', 2], pom: [5500, 9500],
         hints: ['Check where the case will land.', 'Make the passengers come to the baggage. Everybody comes eventually.', 'Hit the buzzer. Wait until the belt stops, then cut the rope.'],
         lines: [['deliver the passengers', 'fluff:8', 'fluff:43:-:1:3'], ['a hop over the belt instead of waiting', 'fluff:8', 'fluff:32:.8'], ['load first like last time: does not work', 'fluff:44', 'fluff:8', 'fluff:8:-:1:2']] },
       build(b, two) {
         const H = 4.1, F = .55, W = 18.6, X = two ? 17.15 : 11.9, A = (...p) => b.hill('attic', p, null, { });
-        b.panel(10, W, .1, H - .3, { c: ['#4a6370', '#252444'], lines: .46, bits: [['slate', 13.5, 2.55, ['ARRIVALS', 'UP YOURS   08', 'PERIOD    LATE'], 3.5, 1.65], ['shade', 16.9, H - .35, .34]] });
+        b.panel(10, W, .1, H - .3, { c: ['#4a6370', '#252444'], lines: .46, bits: [['slate', 13.5, 2.55, ['ARRIVALS', 'SOFA BAY   08', 'PERIOD    LATE'], 3.5, 1.65], ['shade', 16.9, H - .35, .34]] });
         b.belt(14.3, F, 8.6, 3.5);
         b.belt(12.85, H, 5.7, 3.2);
         A([9.6, 0], [9.6, H], [10, H], [10, 0]); A([W, 0], [W, H + .9], [W + .45, H + .9], [W + .45, 0]);
@@ -104,11 +104,11 @@
       hints: ['Each bell releases the coin on the shelf of its own color.', 'The big coin won’t fit through the slot. What happens if the little one shows up after it?', 'Ring the top bell first, then the bottom one.'],
       lines: [['fill the slot first', 'fluff:30', 'fluff:2'], ['lose the little coin: does not work', 'fluff:2', 'fluff:30:-:1:2', 'fluff:2']],
       two: { q: 'fluff fluff fluff fluff', tough: .8, tip: 'There’s a toll collector now. He takes tips', star: ['shots', 3], pom: [4500, 8500],
-        hints: ['Somebody is waiting under the slot with his mouth open.', 'He needs a small one first, before the big one gets there. Save the other small one for later.', 'Ring the bottom bell. Once the coin falls through, ring the top bell, then the middle one.'],
+        hints: ['Somebody is waiting under the slot.', 'He needs one small coin before the big one gets there. Save the other one for later.', 'Ring the bottom bell. Once the coin falls through, ring the top bell, then the middle one.'],
         lines: [['pay the toll, then fill the slot', 'fluff:-1', 'fluff:34:-:1:1.8', 'fluff:16'], ['the other small coin first', 'fluff:16', 'fluff:34:-:1:2.5', 'fluff:-1'], ['the big one first: does not work', 'fluff:34', 'fluff:-1', 'fluff:16', 'fluff:34']] },
       build(b, two) {
         const A = (...p) => b.hill('attic', p, null, {}), L = 10.6, R = 21.1, X = 15.7, M = 4.48, u = 1.08, v = .52;
-        b.panel(L, R, 0, 8.6, { c: ['#386059', '#274036'], lines: .69, bits: [['slate', 12.65, 2.5, ['EXACT', 'CHANGE ONLY'], 3.1, 1.6], ['shade', 19.25, 8.4, .65], ['label', 19.12, 5.76, ['SPERM BANK', '& LOAN'], 2.56, 1.31], ['plate', 18.48, 1.35, 'NO REFUNDS, NO KISSING', .38, '#ffe2a8', 2.75]] });
+        b.panel(L, R, 0, 8.6, { c: ['#386059', '#274036'], lines: .69, bits: [['slate', 12.65, 2.5, ['EXACT', 'CHANGE ONLY'], 3.1, 1.6], ['shade', 19.25, 8.4, .65], ['label', 19.12, 5.76, ['SAVINGS', '& LOAN'], 2.56, 1.31], ['plate', 18.48, 1.35, 'NO REFUNDS, NO KISSING', .38, '#ffe2a8', 2.75]] });
         A([L, 0], [L, 8.7], [R, 8.7], [R, 0], [R - .3, 0], [R - .3, 8.4], [L + .3, 8.4], [L + .3, 0]);
         A([L + .3, 5.58], [X - u, M], [X - u, 2.75], [X - v, 2.75], [X - v, 2.4], [X - u - .3, 2.4], [X - u - .3, 3.9], [L + .3, 5.25]);
         A([X + v, 2.4], [X + v, 2.75], [X + u, 3.02], [X + u, 3.78], [R - .3, 2.65], [R - .3, 2.3], [X + u + .3, 3.22], [X + u + .3, 2.4]);
@@ -129,7 +129,7 @@
        Round 2: the last customer has moved to the end of the counter. The small prize fits the new chute and no bunny does. Knock it across first. Or give Fluff a short pull so she only gets the first two boxes, and use Clod for the small prize. A freak single at fluff:59:.8 hits the prize on the way back and leaves the tall box standing. */
     k8: {
       settle: 0, q: 'fluff clod fluff', tough: 1, star: ['multi', 3], pom: [10500, 14500], tip: 'A prize in every box',
-      hints: ['Who is waiting underneath each prize with his tongue out?', 'Hit a prize and it might land in the next booth. Let it drop straight down.', 'Fluffer high over the boxes for the waiter on the tins. Chode through the middle of the boxes.'],
+      hints: ['Who is waiting underneath each prize?', 'Hit a prize and it might land in the next booth. Let it drop straight down.', 'Fluffer high over the boxes for the waiter on the tins. Chode through the middle of the boxes.'],
       lines: [['waiter, then breakfast', 'fluff:67', 'clod:17'], ['two booths, waiter, last booth', 'fluff:17', 'clod:62.5', 'fluff:17'], ['at the prizes: does not work', 'fluff:29', 'clod:27', 'fluff:67']],
       two: {
         q: 'fluff clod fluff', tough: 1, star: ['shots', 2], pom: [8000, 12000], tip: 'Somebody switched positions',
@@ -152,7 +152,7 @@
           b.prop('cookie', 19.2, 0, 2.7, 2.15); b.prop('cookie', 19.2, 2.15, 2.55, 1.9); b.bot('sweeper', 19.2, 4.05);
           b.sock(13, 7.5);
         } else {
-          b.panel(18, 21.1, 0, 4.6, { c: ['#ffba77', '#d7905a'], lines: .5, bits: [['slate', 19.55, 1.85, ['NO', 'SPITTING'], 1.9, 1.15]] });
+          b.panel(18, 21.1, 0, 4.6, { c: ['#ffba77', '#d7905a'], lines: .5, bits: [['slate', 19.55, 1.85, ['NO', 'REFILLS'], 1.9, 1.15]] });
           C([17.68, 0], [17.68, 4.65], [18.15, 4.65], [19.14, 3.45], [19.14, 2.8], [18.15, 2.8], [18.15, 0]);
           b.bot('sweeper', 19.55, 0);
           C([20.9, 0], [20.9, 2.8], [19.96, 2.8], [19.96, 3.45], [20.9, 4.65], [20.9, 8.1], [17.1, 8.1], [17.1, 8.5], [21.3, 8.5], [21.3, 0]);
@@ -164,7 +164,7 @@
        Round 1: tap, then cannon. The long way round is shorter: Fluff at 80 with a hop at .8 catches the tap on the way down, takes a bounce and fires the gun herself.
        Round 2: the upper crew is in the clear at low tide only. Upper cannon, tap, lower cannon. If you started with the tap, fire the lower cannon and drain the pool again. For two throws: catch the edge of the upper platform at 12 degrees, or at 16 and hop at .62, and the same bunny comes back through the tap just before the upper gun goes off. */
     r8: {
-      q: 'fluff fluff fluff', tough: .6, star: ['shots', 2], pom: [9000, 13000], tip: 'Wait till she’s wet', water: { y: .6, then: 3.2, rate: 2.15, x0: 10.95, lip: .53 },
+      q: 'fluff fluff fluff', tough: .6, star: ['shots', 2], pom: [9000, 13000], tip: 'Wait for high water', water: { y: .6, then: 3.2, rate: 2.15, x0: 10.95, lip: .53 },
       hints: ['Where does the cannonball finish?', 'Even a wreck can float. Look at your uncle.', 'Hit the tap. When the wreck floats, hit the cannon.'],
       lines: [['tap, then cannon', 'fluff:35', 'fluff:1'], ['a false start, then fire again', 'fluff:1', 'fluff:35', 'fluff:1'], ['fire away: does not work', 'fluff:1', 'fluff:1', 'fluff:1']],
       two: {

@@ -1,7 +1,8 @@
 /* Dust-Up: how the cutaway gags look. Six styles, drawn on a stage 540 high and as wide as the screen; the pictures themselves keep to the 960 in the middle.
  *   comic, btas (film noir), native (the game's own look), vhs, gothic (woodcut), ova (anime)
  * What stands still behind a picture is painted once and kept (paint), because a phone can't draw two thousand halftone dots on every frame. Rain and speed lines are moving() and are drawn fresh.
- * All text goes through fit(), which makes it smaller until it fits: the phone's own serif and typewriter faces are wider than the ones on a computer. */
+ * All text goes through fit(), which makes it smaller until it fits: the phone's own serif and typewriter faces are wider than the ones on a computer.
+ * 9.6: the caption is no longer a box along the bottom in one of the six styles. Each gag has a lettering of its own: drawCaption below, and macabre_type.js. */
 (function () {
   'use strict';
 
@@ -167,7 +168,7 @@
     if (as !== keptAs) { kept = kept || document.createElement('canvas'); kept.width = Math.ceil(W * scale); kept.height = Math.ceil(H * scale); const q = kept.getContext('2d'); q.scale(scale, scale); still(q, style, bgKind, W, H); keptAs = as; }
     g.drawImage(kept, 0, 0, kept.width / scale, kept.height / scale); moving(g, style, t, W, H);
   }
-  const forget = () => { if (kept) kept.width = kept.height = 0; keptAs = ''; };
+  const forget = () => { if (kept) kept.width = kept.height = 0; keptAs = ''; placed = null; };
 
   const box = (g, x, y, w, h, r) => g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h);
 
@@ -507,16 +508,21 @@
     g.lineWidth = 5; g.strokeStyle = '#140c10'; g.stroke();
     g.font = '36px "Bagel Fat One", system-ui, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    fit(g, text, 188); g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#140c10'; g.strokeText(text, 0, 0);
+    fit(g, text, 200); g.lineJoin = 'round'; g.lineWidth = Math.min(7, +/([\d.]+)px/.exec(g.font)[1] * .17); g.strokeStyle = '#140c10'; g.strokeText(text, 0, 0);
     g.fillStyle = fg; g.fillText(text, 0, 0);
     g.restore();
   }
 
+  /* where a balloon ends up: [x, y, width, height] and its lines. The caption asks, so that it can keep out of the way (9.6) */
+  function balloonBox(g, x, y, text, tailY) {
+    g.save(); g.font = '800 21px Nunito, system-ui, sans-serif';
+    const lines = wrap(g, text, 300), bw = Math.max(130, ...lines.map(l => g.measureText(l).width + 36)), bh = lines.length * 25 + 24; g.restore();
+    return [clamp(x - bw / 2, 18, 942 - bw), clamp(Math.min(y - bh / 2, tailY - bh - 18), 60, 390 - bh), bw, bh, lines];
+  }
   function drawBalloon(g, x, y, text, tailX, tailY, style = 'comic') {
+    const [bx, by, bw, bh, lines] = balloonBox(g, x, y, text, tailY);
     g.save();
     g.font = '800 21px Nunito, system-ui, sans-serif';
-    const lines = wrap(g, text, 300), bw = Math.max(130, ...lines.map(l => g.measureText(l).width + 36)), bh = lines.length * 25 + 24;
-    const bx = clamp(x - bw / 2, 18, 942 - bw), by = clamp(Math.min(y - bh / 2, tailY - bh - 18), 60, 390 - bh);
 
     g.fillStyle = style === 'btas' ? '#f7eee2' : '#ffffff';
     g.strokeStyle = '#140c10'; g.lineWidth = 3;
@@ -535,8 +541,44 @@
     g.restore();
   }
 
-  /* The frame, the label in the corner and the caption. pad: what the edges of the screen keep free on the left and right (the camera hole). The skip button is a real button on the page. */
-  function drawOverlayChrome(g, style, story, panel, panelIdx, totalPanels, t, W, H, pad = [22, 22]) {
+  /* ---------- 9.6: the caption ----------
+     Every gag has a lettering of its own: a typeface, colors, an outline or a box behind the words, and a place on the picture. macabre_type.js says which, and explains every setting.
+     o.avoid: boxes on the stage that are taken (the balloons and the burst of this panel). o.pt: seconds into the panel, for the moment it takes to arrive. */
+  let placed = null;          // where the caption of the panel on the screen went: it stays there while the camera drifts and the balloons with it
+  const overlap = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  function drawCaption(g, story, panel, idx, W, H, pad, o = {}) {
+    const raw = panel.caption; if (!raw) return; const T = window.MacabreType || {}, mine = T[story.id] || {}, L = { font: '800 30px Nunito', fill: '#fff7e8', edge: '#140c10', ...T.BASE, ...mine, ...((mine.panels || {})[idx] || {}) };
+    const text = L.caps ? raw.toUpperCase() : raw, x0 = Math.max(pad[0], 22) + 6, x1 = W - Math.max(pad[1], 22) - 6, B = L.box, face = L.font + ', Nunito, system-ui, sans-serif', px0 = +/([\d.]+)px/.exec(L.font)[1], sq = L.squeeze || 1;
+    const padX = B ? (B.px === undefined ? px0 * .62 : B.px) : 0, padY = B ? (B.py === undefined ? px0 * .36 : B.py) : 0, most = Math.max(200, (B && B.band ? x1 - x0 : (x1 - x0) * (L.wide || .72)) - padX * 2);
+    g.save(); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    let px = px0, lines; do { g.font = face.replace(/[\d.]+px/, px + 'px'); lines = text.split('\n').flatMap(par => wrap(g, par, most / sq)); } while (lines.length > (L.lines || 3) && (px -= 1) > px0 * .6);
+    const mm = g.measureText('Hxgy'), up = mm.actualBoundingBoxAscent || px * .72, down = mm.actualBoundingBoxDescent || px * .2, lh = px * (L.lead || 1.2), tw = Math.max(...lines.map(l => g.measureText(l).width)) * sq, bw = tw + padX * 2, bh = lines.length * lh + padY * 2;
+    const ew = L.edge && !B ? (L.ew === undefined ? Math.max(4, px * .2) : L.ew) : 0, m = B ? (B.w || 0) / 2 + 2 : ew / 2 + 2;
+    const spot = at => { const v = at[0], h = at[1] || 'c'; return [(h === 'l' ? x0 + m : h === 'r' ? x1 - m - bw : (x0 + x1 - bw) / 2) + (L.dx || 0), (v === 't' ? (h === 'l' ? 68 : 82) + m : B && B.band ? H - 5 - bh : H - 22 - bh - m) + (L.dy || 0), bw, bh]; };          // a band lies along the very bottom, on the line that shows how far the panel has got
+    const key = story.id + ':' + idx + ':' + Math.round(W) + ':' + lines.length;
+    if (!placed || placed.key !== key) placed = { key, at: [L.at || 'b', ...(L.or || []), 'b'].find(at => { const r = spot(at), big = [r[0] - 8, r[1] - 8, r[2] + 16, r[3] + 16]; return at === 'b' || !(o.avoid || []).some(q => overlap(big, q)); }) };
+    const at = placed.at, [bx, by] = spot(at), h = at[1] || 'c', align = L.align || (h === 'l' ? 'left' : h === 'r' && !B ? 'right' : 'center'), come = o.pt === undefined ? 1 : ease(clamp(o.pt / .3, 0, 1));
+    g.globalAlpha *= come; g.translate(bx + bw / 2, by + bh / 2 + (1 - come) * 10); if (L.tilt) g.rotate(L.tilt * Math.PI / 180); g.translate(-bw / 2, -bh / 2);
+    if (B) {
+      const X = B.band ? -bx - 60 : 0, wd = B.band ? W + 120 : bw;
+      if (B.drop) { g.fillStyle = B.drop; g.beginPath(); box(g, X + 5, 6, wd, bh, B.r || 0); g.fill(); }
+      g.fillStyle = B.fill; g.beginPath(); box(g, X, 0, wd, bh, B.r || 0); g.fill(); if (B.edge) { g.strokeStyle = B.edge; g.lineWidth = B.w || 3; g.stroke(); }
+      if (B.in) { g.strokeStyle = B.in; g.lineWidth = 1.5; g.beginPath(); box(g, X + 6, 6, wd - 12, bh - 12, Math.max(0, (B.r || 0) - 4)); g.stroke(); }
+      if (B.bar) { g.fillStyle = B.bar; g.beginPath(); box(g, X, 0, 9, bh, [B.r || 0, 0, 0, B.r || 0]); g.fill(); }
+      if (B.top) { g.fillStyle = B.top; g.fillRect(X + 10, 8, wd - 20, 2.5); }
+    }
+    lines.forEach((l, i) => {
+      const w = g.measureText(l).width * sq, x = padX + (align === 'left' ? 0 : align === 'right' ? tw - w : (tw - w) / 2), y = padY + lh * i + (lh + up - down) / 2; g.save(); g.translate(x, y); g.scale(sq, 1);
+      for (const [dx, c] of L.ghost || []) { g.fillStyle = c; g.fillText(l, dx, 0); }
+      if (L.drop) { g.fillStyle = g.strokeStyle = L.drop[2]; if (ew) { g.lineWidth = ew; g.strokeText(l, L.drop[0], L.drop[1]); } g.fillText(l, L.drop[0], L.drop[1]); }
+      if (ew) { g.strokeStyle = L.edge; g.lineWidth = ew; g.strokeText(l, 0, 0); }
+      g.fillStyle = L.you && l[0] === '>' ? L.you : L.fill; g.fillText(l, 0, 0); g.restore();
+    });
+    g.restore();
+  }
+
+  /* The frame, the label in the corner and the caption. pad: what the edges of the screen keep free on the left and right (the camera hole). The button that leads back to the game is a real button on the page. */
+  function drawOverlayChrome(g, style, story, panel, panelIdx, totalPanels, t, W, H, pad = [22, 22], o = {}) {
     const meta = STYLE_META[style] || STYLE_META.comic, count = `${panelIdx + 1}/${totalPanels}`, L = pad[0], room = W - pad[1] - L - 250;
     g.save(); g.textAlign = 'left'; g.textBaseline = 'middle';
     const label = (text, font, color, bg, edge) => {
@@ -548,38 +590,31 @@
       g.fillStyle = 'rgba(0,0,0,0.22)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 2);
       g.fillStyle = 'rgba(255,255,255,0.09)'; g.fillRect(0, ((t * 140) % (H + 60)) - 30, W, 14);
       if (Math.floor(t * 2.5) % 2 === 0) { g.fillStyle = '#ff2647'; g.beginPath(); g.arc(L + 10, 36, 9, 0, TAU); g.fill(); }
-      g.font = 'bold 20px "Courier New", monospace'; g.fillStyle = '#ffffff'; g.fillText('REC  1989-10-31  03:14:' + String(Math.floor(t) % 60).padStart(2, '0'), L + 30, 37);
+      g.font = 'bold 20px "Courier New", monospace'; g.fillStyle = '#ffffff'; { const rec = 'REC  1989-10-31  03:14:' + String(Math.floor(t) % 60).padStart(2, '0'); g.save(); g.strokeStyle = '#101416'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(rec, L + 30, 37); g.fillText(rec, L + 30, 37); g.restore(); }
     } else if (style === 'gothic') {
       g.strokeStyle = '#1a110a'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, H - 10); g.lineWidth = 2.5; g.strokeRect(17, 17, W - 34, H - 34);
       for (const [cx, cy] of [[23, 23], [W - 23, 23], [23, H - 23], [W - 23, H - 23]]) { g.fillStyle = '#a80c1c'; g.beginPath(); g.arc(cx, cy, 8, 0, TAU); g.fill(); }
-      g.save(); g.translate(16, 4); label(`${story.title}, ${count}`, 'italic bold 18px Georgia, "Noto Serif", serif', '#1a110a'); g.restore();
+      g.save(); g.translate(16, 4); label(`${story.title}, ${count}`, 'italic bold 18px Georgia, "Noto Serif", serif', '#1a110a', '#f2e4c4', '#1a110a'); g.restore();
     } else if (style === 'comic') {
       g.strokeStyle = '#140c10'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12);
       label(`${story.title.toUpperCase()}  •  ${count}`, '800 17px Nunito, system-ui, sans-serif', '#140c10', '#ffe85c', '#140c10');
     } else if (style === 'btas') {
       const vg = g.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, W * 0.65); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.68)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-      label(`“${story.title}”  ${count}`, 'bold 18px Georgia, "Noto Serif", serif', '#ffd9c4');
+      label(`“${story.title}”  ${count}`, 'bold 18px Georgia, "Noto Serif", serif', '#ffd9c4', 'rgba(8,4,12,.74)');
     } else if (style === 'ova') {
       g.fillStyle = '#07030a'; g.fillRect(0, 0, W, 56);
       label(`${story.title.toUpperCase()}  //  ACT ${count}`, 'italic 800 18px Nunito, system-ui, sans-serif', '#ff5a78');
     } else label(`${story.title}  ${count}`, '800 17px Nunito, system-ui, sans-serif', '#ffe28a', 'rgba(42,18,48,0.85)');
 
-    if (panel.caption) {
-      const boxH = 100, boxY = H - boxH - 14, x0 = Math.max(L, 22), x1 = W - Math.max(pad[1], 22);
-      g.fillStyle = meta.textBg; g.strokeStyle = style === 'comic' ? '#140c10' : meta.accent; g.lineWidth = style === 'comic' ? 4 : 3;
-      g.beginPath(); box(g, x0, boxY, x1 - x0, boxH, style === 'comic' ? 2 : 10); g.fill(); g.stroke();
-      g.fillStyle = meta.textFg; g.font = meta.font; g.textAlign = 'center'; const size = +/([\d.]+)px/.exec(meta.font)[1];
-      let px = size, lines; do { g.font = meta.font.replace(/[\d.]+px/, px + 'px'); lines = wrap(g, panel.caption, x1 - x0 - 56); } while (lines.length > 3 && (px -= 1) > 14);
-      const lead = Math.min(px * 1.32, (boxH - 12) / lines.length); lines.forEach((l, i) => g.fillText(l, (x0 + x1) / 2, boxY + boxH / 2 + 1 + (i - (lines.length - 1) / 2) * lead));
-    }
+    drawCaption(g, story, panel, panelIdx, W, H, pad, o);
     g.restore();
   }
 
   window.MacabreArt = {
     STYLE_META, clamp, lerp, ease, hash, TAU,
-    drawBackdrop, forget, fit, wrap, drawBunny, drawBot,
+    drawBackdrop, drawMoving: moving, forget, fit, wrap, drawBunny, drawBot,
     drawBloodSpray, drawBloodPool, drawSeveredArm,
     drawCleaver, drawCasket, drawBuffetTable,
-    drawSfxBurst, drawBalloon, drawOverlayChrome
+    drawSfxBurst, drawBalloon, balloonBox, drawCaption, drawOverlayChrome
   };
 })();

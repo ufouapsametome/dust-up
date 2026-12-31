@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <!-- allowBackup is off on purpose: progress lives in one file on this phone, so every new install starts from nothing -->
-    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Game"
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_dust_up" android:theme="@style/Game"
         android:allowBackup="false" android:hardwareAccelerated="true" android:isGame="true">
         <activity android:name="app.dustup.game.MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"
             android:configChanges="fontScale|keyboard|keyboardHidden|layoutDirection|locale|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">

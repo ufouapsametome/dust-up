@@ -90,7 +90,7 @@
   /* 11. Every star in the house */
   const PILE = Array.from({ length: 24 }, (_, i) => { let r = 0, n = i, w = 7; while (n >= w) { n -= w; w--; r++; if (w < 1) { w = 1; break; } } return [(n - (w - 1) / 2) * .56 + (i % 3 - 1) * .05, .3 + r * .44, (i * 1.7) % 1.2 - .6]; });
   const DARK = 10.7;
-  S[11] = { room: 1, len: 17.6, night: true, lines: [[.4, 'They’d won every star in the shithole.'], [3.4, 'They ran out of shelf space.'], [6, 'So they stuck the stars on the walls. And one on each nipple.'], [9, 'Shocker fingered the light switch.'], [12, 'Fluffer stayed up late. Everything looks better with the lights off.']],
+  S[11] = { room: 1, len: 17.6, night: true, lines: [[.4, 'They’d won every star in the shithole.'], [3.4, 'They ran out of shelf space.'], [6, 'So they stuck the stars on the walls.'], [9, 'Shocker fingered the light switch.'], [12, 'Fluffer stayed up late. Everything looks better with the lights off.']],
     cam: t => { const q = smooth(seg(t, 11.4, 14.5)); return { x: 0, y: .7 * q, z: 1 + .06 * q }; },
     cues(t, cue, Q) {
       cue(.5, 'm', () => Q.Sound('medal')); [3.7, 4.4, 5].forEach((q, i) => cue(q, 'hm' + i, () => Q.Sound('say', ['clod', 'tacky', 'zip'][i], 'hm'))); for (let i = 0; i < 24; i++) { cue(6 + i * .1, 'u' + i, () => { if (i % 2) Q.Sound('rise'); }); cue(6.75 + i * .1, 't' + i, () => Q.Sound('tick')); }
@@ -112,7 +112,7 @@
     } };
 
   /* 12. Every pompom on the far side */
-  S[12] = { room: 6, len: 18.4, cam: t => ({ x: 0, y: 0, z: 1 - .2 * smooth(seg(t, 7.6, 11.4)) }), lines: [[.4, 'Even the Hairy Moon had hairy balls.'], [3.8, 'The Great Hairy Ball offered to tidy up.'], [7.2, 'He picked up a few.'], [9.8, 'Then a few more.'], [12.6, 'He’s a planet now. Chode goes down on him once an orbit.']],
+  S[12] = { room: 6, len: 18.4, cam: t => ({ x: 0, y: 0, z: 1 - .2 * smooth(seg(t, 7.6, 11.4)) }), lines: [[.4, 'Even the Hairy Moon had hairy balls.'], [3.8, 'The Great Hairy Ball offered to tidy up.'], [7.2, 'He picked up a few.'], [9.8, 'Then a few more.'], [12.6, 'He’s a planet now. Chode drops by every orbit.']],
     cues(t, cue, Q) {
       cue(3.9, 'in', () => Q.Sound('say', 'pom', 'whee')); for (let i = 0; i < 34; i++) cue(5.4 + i * .19, 'r' + i, () => Q.Sound('roll1')); [7.3, 9.9].forEach((q, i) => cue(q, 'grow' + i, () => { Q.Sound('swell'); Q.shake(.2 + i * .15); })); [8.4, 11].forEach((q, i) => cue(q, 'pop' + i, () => { Q.Sound('grand'); Q.shake(.4 + i * .25); Q.buzz(80); Q.add({ k: 'ring', x: 13.4, y: 4.2, r: 1, gr: 8, t: 0, life: .6, c: '#fff3cf' }); glitter(Q, 13.4, 4.2, 40, 9); }));
       cue(12.6, 'pull', () => Q.Sound('pull')); cue(13.2, 'fan', () => Q.Sound('fanfare')); CREW.forEach((k, i) => cue(13.6 + i * .2, 'w' + i, () => Q.Sound('say', k, 'whee'))); cue(15, 'huh', () => Q.Sound('huh'));

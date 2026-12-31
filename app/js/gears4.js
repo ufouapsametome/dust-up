@@ -223,7 +223,7 @@
   Object.assign(Sim.GOALS, {
     popped: { ok: (s, n) => (s.stat.popped || 0) >= n, say: n => `Pop ${['', 'a bubble', 'two bubbles', 'three bubbles'][n]} with one bunny` },
     mown: { ok: (s, n) => (s.stat.mown || 0) >= n, say: n => `Have ${['', 'a robot', 'two robots', 'three robots'][n]} manscaped` },
-    crashed: { ok: s => !!s.stat.crashed, say: () => 'Make two bush-whackers bump uglies' }
+    crashed: { ok: s => !!s.stat.crashed, say: () => 'Make two bush-whackers run into each other' }
   });
   return Sim;
 });

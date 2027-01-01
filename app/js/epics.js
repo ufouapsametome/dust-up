@@ -83,11 +83,11 @@
     go('card'); const c = chapter(), m = memory(), k = run.at, ball = m.b >> k & 1; stat(true); box.classList.add('bare');
     els.card.className = 'e-card title'; els.card.innerHTML = `<small>${run.E.part ? run.E.part(k, run.two) : `Chapter ${ROMAN[k]} of III`}</small><h3>${c.name}</h3><p>${c.goal}</p><p class="e-how">${c.how}</p><p class="e-want ${ball ? 'got' : ''}"><img src="${host.pic(ball ? 'pom' : 'pom0')}" alt="">${c.ball}</p>${words().star.need >> k & 1 ? `<p class="e-want star ${m.x >> k & 1 ? 'got' : ''}">${host.svg('star')}${words().star.say}</p>` : ''}<button class="e-btn" data-ep="begin">${run.back ? 'Carry on' : run.E.begin || 'Begin'}</button>`; els.card.hidden = false;
   }
-  function begin() { els.card.hidden = true; run.back = false; run.idle = 0; run.hinted = 0; els.help.hidden = true; go('play'); box.classList.remove('bare'); acc = 0; if (run.scene.begin) run.scene.begin(); }
+  function begin() { els.card.hidden = true; run.back = false; run.idle = 0; run.hinted = 0; els.help.hidden = false; els.help.classList.remove('now'); go('play'); box.classList.remove('bare'); acc = 0; if (run.scene.begin) run.scene.begin(); }
   function poke() {                                                     // a tap outside the play itself moves things along
     if (!run || host.cardUp()) return; if (run.phase === 'open' && run.t > .5) card(); else if (run.phase === 'card' && run.t > .35) begin(); else if (run.phase === 'end' && run.t > 1.2) { run.hurry = (run.hurry || 0) + 1; if (run.hurry > 1 || run.t > 4) finish(); }
   }
-  function again() { els.card.hidden = true; delete run.scenes[run.at]; scene(run.at); run.shake = 0; api.say(''); begin(); stat(true); if (root.Sound) root.Sound.duck(false); }
+  function again() { const h = Math.max(0, run.hinted - 1); els.card.hidden = true; delete run.scenes[run.at]; scene(run.at); run.shake = 0; api.say(''); begin(); run.hinted = h; stat(true); if (root.Sound) root.Sound.duck(false); }          // h: the hint somebody has had already is the one the question mark shows first
   function won() {
     const m = memory(), k = run.at, s = run.scene, ball = !!s.ball(), star = !!(s.star && s.star()); if (ball) m.b |= 1 << k; if (star) m.x |= 1 << k; const p = Math.round(s.points() / 10) * 10; m.s[k] = Math.max(m.s[k] || 0, p); m.f[k] = 0; (run.got = run.got || [])[k] = { ball, p };
     if (!run.only) m.at = k < 2 ? k + 1 : 0; host.keep(); go('won'); api.buzz([20, 50, 30]); stat(); els.help.hidden = true; if (ball) { els.ball.classList.add('got'); } box.classList.add('cheer');
@@ -95,9 +95,14 @@
   function lost() { const m = memory(), k = run.at; m.f[k] = (m.f[k] || 0) + 1; host.lost(run.key); go('lost'); run.carded = false; els.help.hidden = true; }
   function sorry() {
     const c = chapter(), m = memory(), n = m.f[run.at], s = run.scene; run.carded = true; els.card.className = 'e-card lost';
-    els.card.innerHTML = `<small>${c.name}</small><h3>${s.head || 'Well, that went badly'}</h3><p>${s.why || ''}</p><p class="e-how">${c.hints[Math.min(c.hints.length, n) - 1]}</p><div class="e-acts"><button class="e-btn soft" data-ep="levels">Levels</button><button class="e-btn" data-ep="again">${run.E.retry || 'Try again'}</button></div>${n >= 5 && host.canSkip() ? '<button class="e-link" data-ep="skip">Skip this one, quitter</button>' : ''}`; els.card.hidden = false;
+    els.card.innerHTML = `<small>${c.name}</small><h3>${s.head || 'Well, that went badly'}</h3><p>${s.why || ''}</p><p class="e-how" hidden></p><div class="e-acts"><button class="e-btn soft" data-ep="levels">Levels</button><button class="e-btn soft" data-ep="hint">Hint</button><button class="e-btn" data-ep="again">${run.E.retry || 'Try again'}</button></div>${n >= 5 && host.canSkip() ? '<button class="e-link" data-ep="skip">Skip this one, quitter</button>' : ''}`; els.card.hidden = false;
   }
-  function hint() { if (!run || run.phase !== 'play') return; const L = chapter().hints; api.say(L[Math.min(run.hinted, L.length - 1)], 9); run.hinted++; run.idle = 0; els.help.classList.remove('now'); }
+  /* A hint comes when somebody asks for it, and never by itself (10.16): with the question mark during a chapter, and with Hint on the card after a lost one. Each tap gives a plainer one, and the last gives the answer */
+  function hint() {
+    if (!run) return; const L = chapter().hints, t = L[Math.min(run.hinted, L.length - 1)];
+    if (run.phase === 'lost' && run.carded) { const p = els.card.querySelector('.e-how'), b = els.card.querySelector('[data-ep=hint]'); run.hinted++; p.textContent = t; p.hidden = false; if (run.hinted >= L.length) b.remove(); else b.textContent = run.hinted === L.length - 1 ? 'Tell me' : 'Plainer'; return; }
+    if (run.phase !== 'play') return; api.say(t, 9); run.hinted++; run.idle = 0; els.help.classList.remove('now');
+  }
   function finish() {
     const m = memory(), E = run.E, bits = n => (n & 1) + (n >> 1 & 1) + (n >> 2 & 1), W0 = words(), need = W0.star.need, pts = m.s.reduce((a, b) => a + (b || 0), 0); m.at = 0; const first = !m.won; m.won = 1; host.keep(); go('done');
     host.won({ key: run.key, two: run.two, t: clamp(bits(m.b), 1, 3), s: pts, star: (m.x & need) === need, head: W0.end, dare: W0.star.say, name: E.name, first, left: [0, 1, 2].filter(k => !(m.b >> k & 1)).map(k => ROMAN[k]) });
@@ -116,7 +121,7 @@
     else if (R.phase === 'card') { if (s.rest) steps(() => s.rest(H)); }
     else if (R.phase === 'play') {
       R.idle += dt; steps(() => { if (s.state === 'play') s.step(H); }); stat();
-      if (els.help.hidden && host.opt().tips && R.idle > (chapter().wait || 30)) { els.help.hidden = false; els.help.classList.add('now'); } else if (!els.help.hidden && R.idle > 25) els.help.classList.add('now');
+      if (host.opt().tips && R.idle > (chapter().wait || 30)) els.help.classList.add('now');          // the question mark nods when nothing has happened for a while. It is there from the start (10.16)
       if (s.state === 'win') won(); else if (s.state === 'lose') lost();
     }
     else if (R.phase === 'won') { steps(() => s.step(H)); if (R.t > (s.after || 1.6)) { if (R.only) finish(); else if (R.at < 2) { const k = R.at; scene(k + 1); if (W0.pans) W0.pans(k); R.from = k; go('pan'); box.classList.add('bare'); api.say(''); if (host.calm) R.t = 99; } else { go('end'); box.classList.add('bare'); api.say(''); if (W0.ends) W0.ends(); } } }

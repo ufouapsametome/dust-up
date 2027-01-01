@@ -128,6 +128,19 @@
   }; }
   /* the ledges and ramps of The Hairy Moon, out of the same lint as its hills (10.8). A thin one is a slab. There are ramps elsewhere, too, and those stay as they are: here is the room we are in */
   let here = -1; { const old = Art.world; Art.world = i => { here = i; return old(i); }; }
+  /* 10.15: The Skin Flick is in black and white, and a gray robot in front of a gray town was hard to find. There every robot has a thin pale edge, and his eyes and lamps keep the color they have everywhere else, as if somebody had gone over the film by hand. make() in art.js has turned him gray by then, so he is painted once more in color to find them */
+  { const robot0 = Art.robot, { SHELL } = Art, hsv = (r, g, b) => { const t = max(r, g, b), d = t - min(r, g, b); return [d ? (t === r ? (g - b) / d + 6 : t === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6 : 0, t ? d / t : 0, t / 255]; };
+    const byHand = (s, k, face, w, h) => {
+      const W = s.c.width, H = s.c.height, px = W / s.w, g = s.c.getContext('2d'), pale = canvas(W, H), q = pale.getContext('2d'); q.drawImage(s.c, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#f2e9d6'; q.fillRect(0, 0, W, H);
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+      if (K.bots[k] && SHELL[k] && SHELL[k].led) {
+        const c = canvas(W, H), p = c.getContext('2d', { willReadFrequently: true }), led = hsv(...[1, 3, 5].map(i => parseInt(SHELL[k].led.slice(i, i + 2), 16))); p.scale(px, px); p.translate(s.w / 2, s.h / 2); p.lineCap = p.lineJoin = 'round'; K.bots[k](p, face, w, h);
+        const A = p.getImageData(0, 0, W, H), D = A.data; for (let i = 0; i < D.length; i += 4) { if (!D[i + 3]) continue; const [u, v, t] = hsv(D[i], D[i + 1], D[i + 2]), e = abs(u - led[0]), far = min(e, 6 - e); D[i + 3] *= min(1, max(0, (.5 - far) * 5)) * min(1, max(0, (v - .25) * 5)) * min(1, max(0, (t - .55) * 5)); }
+        p.setTransform(1, 0, 0, 1, 0, 0); p.putImageData(A, 0, 0); g.globalCompositeOperation = 'source-atop'; g.drawImage(c, 0, 0);
+      }
+      g.globalCompositeOperation = 'destination-over'; for (let i = 0; i < 14; i++) g.drawImage(pale, Math.cos(i / 14 * PI * 2) * .04 * px, sin(i / 14 * PI * 2) * .04 * px); g.restore();
+    };
+    Art.robot = (k, face, w, h) => { const s = robot0(k, face, w, h); if (here === 14 && !s.byHand) { s.byHand = 1; byHand(s, k, face, w, h); } return s; }; }
   const lint = (g, w, h, r, pts) => Q.land(g, w, h, r, { spec: { look: 'moon', pts } }), bend = (x, y, q, a) => [0, 1, 2, 3, 4].map(i => [x + Math.cos(a - i * PI / 8) * q, y + sin(a - i * PI / 8) * q]);
   over('15-lint-rock', Q, 'crater', (g, w, h, r) => { if (h < .5) return piece(g, '15-lint-rock', 'slab', w, h + .04); const x = w / 2, y = h / 2, q = min(.22, h * .4); lint(g, w, h, r, [[-x, -y], ...bend(-x + q, y - q, q, PI), ...bend(x - q, y - q, q, PI / 2), [x, -y]]); });
   over('15-lint-rock', Q, 'ramp', (g, w, h, r, o, old) => { if (here !== 4) return old(g, w, h, r, o); const e = o && o.flip ? -1 : 1, x = e * w / 2, y = h / 2; lint(g, w, h, r, [[-x, y], [x, -y], [-x, -y]]); });

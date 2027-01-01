@@ -480,3 +480,42 @@
 .slim #card .opt>span{font-size:1.2em}
 .slim #card.wide{padding:.5em 1.1em .75em}
 .slim #card.wide h2,.slim #card.guide h2{font-size:2.1em}
+
+/* 10.16: a hint is there for whoever taps Hint (losing card and pause card). The riddle of a puzzle comes along with the first one, in red. Below the buttons: Hint, and the way out of a level somebody is stuck on */
+#card .clue{max-width:31em;margin-inline:auto;text-wrap:balance}
+#card .clue b{display:block;margin-bottom:.12em;color:#a52a1e}
+#card.pause .clue{max-width:34em;margin-top:.1em}
+@media (max-height:540px){#card.pause .clue b{display:none}}          /* the riddle has no room there on a phone */
+#card .outs{display:flex;justify-content:center;align-items:center;gap:1.1em;margin:-.1em 0 -.25em}
+#card .outs:empty{display:none}
+#card .outs .link{padding:.5em .5em}
+#card .outs .help{font-size:1.02em;min-height:2.35em;padding-inline:1em}
+/* 10.16: what stands on the losing card instead: a robot who is still standing and has something to say (he looks left, so the bubble is on that side), or a review on a slip of paper */
+#card .jeer{display:flex;justify-content:center;align-items:center;gap:1em;margin:.1em 0 .45em}
+#card .jeer p{box-sizing:content-box;position:relative;margin:0;max-width:15.8em;padding:.55em .95em .62em;border-radius:1.15em;background:#fffdf4;color:#33221a;font-size:1.16em;font-weight:800;line-height:1.16;text-wrap:balance;box-shadow:0 .1em .28em #3a1a1452}
+#card .jeer p::after{content:"";position:absolute;left:100%;top:50%;translate:-.06em -50%;border:.5em solid #0000;border-right:0;border-left:.72em solid #fffdf4}
+#card .jeer canvas{width:6.6em;height:4.84em;margin:-.3em 0;animation:gloat 2.9s .45s infinite;transform-origin:50% 88%}
+@keyframes gloat{0%,44%,100%{transform:none}4%,12%,20%,28%,36%{transform:translateY(-.3em) rotate(-5deg) scale(1.02,1.05)}8%,16%,24%,32%,40%{transform:translateY(0) rotate(4deg) scale(1.05,.95)}}
+#card .review{width:fit-content;max-width:25em;margin:.1em auto .55em;padding:.5em 1.25em .6em;background:#fffdf4;color:#33221a;rotate:-.8deg;box-shadow:0 .1em .28em #3a1a1452}
+#card .review i{display:flex;justify-content:center;gap:.14em;color:#33221a33}
+#card .review i svg{width:1.25em;height:1.25em;stroke-width:0}
+#card .review i svg:first-child{color:#e08a0c}
+#card .review p{margin:.14em auto .1em;font-size:1.16em;font-weight:800;line-height:1.16;text-wrap:balance}
+#card .review small{font-size:.92em;font-weight:700;color:#7a6152}
+@media (prefers-reduced-motion:reduce){#card .jeer canvas{animation:none}}
+/* 10.15: how hard a campaign is, on a sticker on the lid, and the yellow burst on the one to play next */
+#posters mark{position:absolute;left:-.1em;top:-1.02em;z-index:4;display:flex;align-items:center;gap:.32em;height:1.36em;padding:0 .46em .05em;border-radius:.16em;font:700 italic .96em/1 var(--aisle-fat);letter-spacing:.01em;white-space:nowrap;color:#fff3d2;background:#3f7a3c;box-shadow:inset 0 0 0 .07em #fff3d2b0,0 .1em .16em #1a120cb0;rotate:-1.5deg;text-shadow:0 .05em 0 #0006}
+#posters mark::after{content:"";width:calc(4*.48em);height:.42em;background:radial-gradient(circle at 50% 50%,currentColor 0 .17em,#0000 .19em) 0 50%/.48em 100% repeat-x;-webkit-mask:linear-gradient(90deg,#000 calc(var(--n)*.48em),#0005 0);mask:linear-gradient(90deg,#000 calc(var(--n)*.48em),#0005 0)}
+#posters .g1{--n:1}#posters .g2{--n:2;background:#b57a12}#posters .g3{--n:3;background:#c4501c}#posters .g4{--n:4;background:#8e1717}
+#posters i.up{top:-.5em;right:-.55em;padding:1.02em .7em 1.08em;font-size:1.14em;line-height:.86;text-align:center;background:#f6c22f;color:#3a1a10;text-shadow:none;z-index:5;animation:nudge 1.5s ease-in-out infinite}
+.slim #posters i.up{font-size:.96em;top:-1.15em;right:-.72em}
+.slim #posters.n9>button:nth-child(1):has(.up) b{font-size:1.24em;right:1.35em}
+/* 10.15: the third shelf of the Toy box: bigger things, and a line that says what each of them is for */
+.shop.odd{gap:.6em}
+#card .shopwrap:has(.odd){max-height:none;overflow:visible}
+#card .shop.odd button{height:15em;justify-content:flex-start;padding:.7em .5em .55em;gap:.3em}
+#card .shop.odd canvas{height:5.6em;margin:0 0 .25em}
+#card .shop.odd span{font-size:1.2em;line-height:1.05}
+#card .shop.odd small{font-size:.94em;line-height:1.18;font-weight:700;color:#5c4636;text-wrap:balance}
+.shop.odd em{margin-top:auto}
+.shop.odd .own{color:#8d2418;font:700 italic 1.16em/1 var(--aisle-fat)}

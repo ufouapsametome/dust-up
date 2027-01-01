@@ -10,7 +10,7 @@ if (job === 'dump') {
 }
 if (job === 'play') {                                                            // the same player with the same luck, on the rules of whichever version this is
   const L = require(older + '/js/levels.js'), m = new Module('player'); m._compile(fs.readFileSync(__dirname + '/player.js', 'utf8').replace(/\.\.\/app\//g, older + '/'), older + '/js/player_tmp.js'); const P = m.exports, skip = new Set(JSON.parse(only)), o = {};
-  L.defs.forEach((d, i) => { const n = d.n9 === undefined ? i : d.n9, two = n % 2, key = d.id + (two ? 'r' : ''); if (skip.has(key)) return; P.seed(9 + n); const g = P.play(two ? L.round2(d.id) : L.get(i)); o[key] = [g.over, g.score, g.sim.n]; }); process.stdout.write(JSON.stringify(o)); return;
+  L.defs.forEach((d, i) => { const n = d.n9 !== undefined ? d.n9 : d.n0 !== undefined ? d.n0 : i, two = n % 2, key = d.id + (two ? 'r' : ''); if (skip.has(key)) return; P.seed(9 + n); const g = P.play(two ? L.round2(d.id) : L.get(i)); o[key] = [g.over, g.score, g.sim.n]; }); process.stdout.write(JSON.stringify(o)); return;
 }
 const run = (app, ...a) => JSON.parse(execFileSync('node', [__filename, path.resolve(app), ...a], X).toString()), A = run(older, 'dump'), B = run(here, 'dump'), by = {}; for (const k of Object.keys({ ...A, ...B })) if (A[k] !== B[k]) { const [t, id] = k.split(' '); (by[t] = by[t] || []).push(id); }
 if (by.words) by.words = by.words.filter(id => !(by.fort || []).includes(id));

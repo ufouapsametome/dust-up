@@ -1,4 +1,4 @@
-# Dust-Up 10.14
+# Dust-Up 10.16
 
 Dust bunnies against the robot vacuums. A slingshot game for Android phones.
 
@@ -6,7 +6,7 @@ Dust bunnies against the robot vacuums. A slingshot game for Android phones.
 
 ## Download and play
 
-**[Download Dust-Up.apk](https://github.com/ufouapsametome/dust-up/raw/main/Dust-Up.apk)** (version 10.14)
+**[Download Dust-Up.apk](https://github.com/ufouapsametome/dust-up/raw/main/Dust-Up.apk)** (version 10.16)
 
 1. Tap the link on your Android phone and let the file download.
 2. Open the downloaded file. If the phone says it can't install apps from this source, tap **Settings**, turn on **Allow from this source**, and go back.
@@ -27,6 +27,8 @@ The rest of this page is for changing the game.
 10.11 went over the introductions, the little scenes that explain a new bunny, robot or machine: 19 have a new scene that works like the level behind it, 69 a plainer card, and 14 are new, for somebody who comes back after a long time. Who and where stands in `app/js/lessons11.js`.
 
 10.12 turned six ordinary levels into epics, each another game altogether in three chapters. See "The epics" below. 10.13 rebuilt five levels that were more clever than fun (`clock7.js`), and 10.14 six that repeated an idea the game already had, as the opposite of what they were (`clock8.js`).
+
+10.15 changed no level, but the order they come in: every place of the first six campaigns gets harder as it goes now. So nearly all of their levels have a new number. Whatever was written before that uses the old one; `node tools/codes.js attic 12` finds a level by either. See "How hard is it?" below.
 
 The pictures 8.1 added are in `app/js/gross.js` (what floats in the bath, the arm a robot loses and, since 8.5, the blood) and are drawn by `main.js` (`floaters`, `erupt`, `limbs`, `spurt`; the brown water of one level is `spicy`). They are pictures only: the rules in `sim.js` know nothing about them, so nothing plays differently. See "Where the blood is" below.
 
@@ -51,7 +53,7 @@ The key and its password are left out of the GitHub copy on purpose (see `.gitig
 
 Nothing in the game's code holds anybody's progress. A new install starts from `blank()` in `app/js/main.js`. From then on the game writes one small file in the app's private folder on the phone (`shared_prefs/dustup.xml`) after every change. Deleting the app deletes that file.
 
-When forts are rebuilt, old scores on them stop making sense. Every batch of clockwork forts takes care of that itself: the last line of its file, `Levels.batch(14, CLOCK)` in `clock5.js`, says which `GAME` it came with. The fourth batch of clockwork forts came in 8.0 (12), the twelve tightened forts in 8.2 (13, `tweak1.js`), and the fifth batch of clockwork, twelve pairs, in 8.7 (14, `clock5.js`). The Shag Lodge took 15 in 9.3, with `debut` beside it: nobody had ever played those levels, so nothing was rebuilt, and nobody is told so. The sixth batch of clockwork came in 9.8 as three packages, so it has three numbers: 16 (`tidetv_levels.js`), 17 (`clock6.js`) and 18 (`clock56.js`). Two batches with the same number would hide each other. If there is ever another batch of either, give it the next number (22; the epics of 10.12 have 19, `GAME` in `epics.js`, the five levels of 10.13 have 20, `clock7.js`, and the six of 10.14 have 21, `clock8.js`) and nothing else has to be done: old scores on those levels make way for the first new win, the map marks them New, a note on the map says how many levels have been rebuilt, losses on them are forgotten, and progress codes from older versions go on working. Everything won stays won. Somebody who skips a version gets the changes from every version they missed.
+When forts are rebuilt, old scores on them stop making sense. Every batch of clockwork forts takes care of that itself: the last line of its file, `Levels.batch(14, CLOCK)` in `clock5.js`, says which `GAME` it came with. The fourth batch of clockwork forts came in 8.0 (12), the twelve tightened forts in 8.2 (13, `tweak1.js`), and the fifth batch of clockwork, twelve pairs, in 8.7 (14, `clock5.js`). The Shag Lodge took 15 in 9.3, with `debut` beside it: nobody had ever played those levels, so nothing was rebuilt, and nobody is told so. The sixth batch of clockwork came in 9.8 as three packages, so it has three numbers: 16 (`tidetv_levels.js`), 17 (`clock6.js`) and 18 (`clock56.js`). Two batches with the same number would hide each other. If there is ever another batch of either, give it the next number (23; the epics of 10.12 have 19, `GAME` in `epics.js`, the five levels of 10.13 have 20, `clock7.js`, the six of 10.14 have 21, `clock8.js`, and 22 is the new order of 10.15, which rebuilt nothing: the last line of `order.js`, and `MOVED` in `main.js`) and nothing else has to be done: old scores on those levels make way for the first new win, the map marks them New, a note on the map says how many levels have been rebuilt, losses on them are forgotten, and progress codes from older versions go on working. Everything won stays won. Somebody who skips a version gets the changes from every version they missed.
 
 ## Where the forts are
 
@@ -82,7 +84,7 @@ The first six share everything. Total Rectall (8.9), Nice Package and The Shag L
 
 - **Order matters, and it is the same everywhere:** Total Rectall, Nice Package, the lodge. The page (`index.html`), the scripts (`levels.js`), and every list in `main.js`. A room is a place less two, and everything is worked out from how many came before.
 - **`LATER` in `main.js`** holds the two newest, `Parcel` (`parcel_data.js`) and `Lodge5` (`shag_extras.js`). Both hand over the same things under the same names: `c`, `room`, `prizes`, `camp`, `songs`, `menu`, `poster`, `night`, `boss`, `gifts`, `trophy`, `prize`, `look`. `by(c)` finds the one that owns a campaign. **A tenth campaign needs an object like that and a place at the end of `LATER`,** its rules and levels behind the lodge's in `index.html` and `levels.js`, a story for each place, and a word in `CAMPS`.
-- **The levels that were there before keep the number they had in the list** (`n9`), or their bricks would lie differently: `rectall_levels2.js`, `rectall3_levels.js`, `shag_more_levels.js` and the end of `parcel2_levels.js` see to it, the last two with fixed numbers. More levels one day need a number of their own like that. A complete progress code is 5,950 letters long now; pasting takes up to 8,000 (`fetch1` in `main.js`).
+- **The levels that were there before keep the number they had in the list** (`n9`), or their bricks would lie differently: `rectall_levels2.js`, `rectall3_levels.js`, `shag_more_levels.js` and the end of `parcel2_levels.js` see to it, the last two with fixed numbers. More levels one day need a number of their own like that. A complete progress code is about 6,200 letters long now, with the whole Toy box in it; pasting takes up to 8,000 (`fetch1` in `main.js`).
 - **The three sets of 9.7 load in this order,** in the page and in `levels.js`: rules `shag_rules`, `parcel2_rules`, `shag_more_rules`; levels `parcel_levels`, `parcel2_levels`, `shag_levels`, `shag_more_levels`, `rectall3_levels` (with `rectall3_rules` right before it).
 - **`#posters`, the guide and the toy box** have one set of rules for nine posters and sixteen bunnies, at the end of `css/diorama.css`. With a tenth poster it is five and five, and that is in there already. How they look since 9.9 is in `css/discount-aisle.css`, and since 10.5 in `css/last-sale.css`, which also gives the four cartons of the second row more room than the five of the first.
 - **All 18 trophies** count for the rainbow title (`crowned`).
@@ -152,6 +154,42 @@ Six levels are not slingshot levels: The Laundry Room 14, Planet Sock 14, Floate
 - `HOME` in `epics.js` says which level is which epic. The forts that used to be there are still in the level files, but nobody can reach them: taking them out would reshuffle the Round 2 of other levels. They are what most test scripts play (`EPICS_OFF` in `tools/pw.js`).
 - What is won comes out as hairy balls and a star like anywhere else. Where somebody is in an epic is kept in `save.epic`.
 
+## How hard is it? (10.15)
+
+Up to 10.14 the levels of a place went up and down: how many tries one takes had nothing to do with how far along it stood. `app/js/order.js` puts them in a row, one line of codes for each of the 24 places of the first six campaigns. It moves levels inside their own twenty and changes nothing about them.
+
+- **How it was measured.** For every round, how many games out of 100 the automated player wins, who aims well and understands nothing. And where a way to win is written beside a level, how many tries it takes somebody who has understood it but has to get a feel for it (`practice.js`). Both stand in `tools/survey/tries.json`. `tools/climb.js` turns them into the number of tries somebody needs who can think, and its first comment says how. Round 1 counts for .7 and Round 2 for .3. Nobody has measured what the owner needs.
+- **What the order goes by,** most important first: easy before hard; the one that introduces somebody before all the others he is in, and only one introduction at a time; neighbors that don't look alike; no more than three or four puzzles in a row; no two cutaways and no two big builds side by side.
+- **What had to stay:** the bosses at 10 and 20, the six epics, and the first level of a place, except in Balls Deep, Four-Letter Town and From Behind, where the old first level was one of the hard ones.
+- **What it did.** On average a level took between 1.7 and 2.6 tries wherever it stood; now that climbs from 1.6 at the start of a place to 4 at 19. Of the five hardest levels of every place, 105 out of 120 stand at 15 to 19 (before, 46).
+- **What it could not do.** In 15 of the 24 places the last boss is easier than each of the four levels before him, because bosses were not touched. `node tools/climb.js` names them.
+- **To move a level,** move its code in `order.js`, run `node tools/climb.js`, `node tools/meet.js` (somebody may be introduced too late now) and `node tools/stars.js`, and give saved games another step in `moved` in `main.js`. **After rebuilding one,** `node tools/climb.js measure k5` says whether it is still in the right place.
+- **A level keeps the number its bricks are made from.** That used to be its place in the list. `order.js` writes it beside the level (`n0`) before it moves anything, and `build` in `levels.js` uses it. Never use the index of a level for how it looks or plays.
+- **Saved games.** `moved` in `main.js` keeps open what was open before (`Levels.order0` has the old order), and sends the big button to the first level of the place that has not been won. It runs once for a save from before `GAME` 22, and for a code from an older version.
+- **What the campaigns say about themselves:** `GRADE` and `HARD` in `main.js`, a sticker on every poster, from Soft to Rock hard.
+
+## After a loss, and after a win (10.15, 10.16)
+
+- **Nobody gets a hint who hasn't asked for one (10.16).** That is what the owner wants, "the way Angry Birds does it": whoever is stuck goes and gets help. Up to 10.15 there was one on every losing card, one on the pause card, one at the top of the next try, and a tip at the start of half the levels.
+- **The button is called Hint,** on the losing card and on the pause card (`hintBtn`, `askHint` in `main.js`), and each tap gives a plainer one. `rungs()` has them in order. A puzzle has three of its own (`hints`), and the last says what to do; its `tip`, which is more of a riddle, comes along with the first. Any other level has its tip, if it has one, and then `advice()`, which looks at what is standing there. So a `tip` is not shown at the start of a level any more: write it as the first hint.
+- **`save.told` remembers how far somebody got in a puzzle,** until it is won. After the next loss the first tap shows the same hint again, and not already the next one.
+- **What was asked for stays at the top of the level until the next throw** (`#clue`, `clueUp`), and on the pause card as long as it is up there.
+- **An arrow over the thing to hit is a hint, too.** Three levels have one (`art10.js`, `art11.js`), and it comes with the first hint: `sim.clue16`. Do it that way in a new level.
+- **The epics do the same** (`hint` in `epics.js`): a question mark in the corner from the start of every chapter, and Hint on their own losing card.
+- **What stands on the losing card instead** is in `jeers.js`: at random a robot who is still standing and gloats, or a review with one star. `BY` has what each robot says, `ANY` what any of them might, `REVIEWS` and `ABOUT` (about the bunny thrown last) the rest. Nothing comes twice before everything has been up (`save.said`). **No line may give anything away about a level,** or it would be a hint nobody asked for.
+- **A new robot needs two lines in `BY`,** and a place in `POSE` if he sticks out of his picture on the card. `tools/t_hints.js` checks the first, and that no round of any level shows a hint by itself.
+- **Next goes to the next level that has not been won,** wherever a level was won or skipped for the first time (`nextOn`).
+- **The end of a campaign leads on.** The first time, `press.ending` goes to the campaigns, where the one to play next wears a yellow burst (`nextUp`: the first that is not finished; finished means the bosses at 10 and the very last level, `conquered`).
+
+## The Toy box (10.15)
+
+Hats and launchers are in `HATS` and `FORKS` in `main.js`; the expensive ones, and a third shelf called Nonsense, in `app/js/toys.js`: name, price, picture, and what the nonsense does.
+
+- **What it costs.** Everything together is 4,476 hairy balls, and there are 4,500 to be won in the levels, more with secrets and daily forts. So nobody runs out of things to want before the very end. `tools/t_toys.js` checks that it still adds up.
+- **Nonsense has a switch** (`save.odd`): googly eyes and mustaches on every robot (`dress`, called at the end of `bot` in `main.js`), a laugh track (`clap`, `laugh`), and hairy balls in gold (`gild`). One thing does nothing at all.
+- **A new robot needs a line in `FACES`,** or his eyes go on his chest. `node tools/t_toys.js faces` draws everybody.
+- **In a progress code** it is a block of its own in front, `TOYS-`, and only if something of it was bought. Something new goes at the very end of `KEYS`, whichever shelf it is on, or an older code would be read wrongly.
+
 ## When a lost game is over (10.1)
 
 Everybody has been thrown, and `Sim.referee` waits for whatever is still going on (`busy`, `X.busy` in every rules file) before it says so. Up to 10.0 a rule could be busy for good, and then the losing card never came. Now a door waits only for as long as something moves in its doorway (`gears2.js`), gas only for as long as it drifts (`parcel_more.js`), and for whatever else there may be, `astir` in `sim.js` has the last word: once nothing in the room has moved for 15 seconds, or a minute and a half after the last throw, nobody waits any more. The longest that everything stands still and something happens after all is 11.5 seconds, so mind that number when you make something that ticks. `tools/stuck.js` looks for games that never end.
@@ -171,12 +209,13 @@ Since 9.9 everything outside the levels looks like the packaging in a 1950s supe
 
 ## Where the tip and the note sit (8.4)
 
-Two things are written over a level before the first throw: the tip, a pill at the bottom, and the note beside the launcher that says who is up and what a tap does. Both are plain page elements (`#hint` and `#tag` in `app/index.html`) placed by `app/js/main.js`.
+Two things could stand over a level before the first throw: the tip, a pill at the bottom (no level starts with one since 10.16), and the note beside the launcher that says who is up and what a tap does. Both are plain page elements (`#hint` and `#tag` in `app/index.html`) placed by `app/js/main.js`.
 
 - `seat()` puts the tip into the strip of floor below the line the fort stands on, as low as it has to go, so it never lies over a robot standing on the floor. On the few forts that are too far away for the strip to hold it, it shrinks to no less than 78%. `hint()` calls it, and so does `layout()` when the screen changes.
-- `tagAt()` keeps the note above the floor line, so the two cannot meet, and lifts it over a robot, a switch or a bang crate that stands right beside the launcher (`mustSee` says what counts).
+- `tagAt()` puts the note over the head of whoever sits in the launcher, as a speech bubble (10.15; up to 10.14 it lay beside the launcher, right across the sign in 200 rounds). If a sign, a robot, a switch or a bang crate is up there, it goes beside the launcher instead (`mustSee` says what counts). It waits until the name of the level has left.
+- A hint somebody has asked for (10.16) is a third one, `#clue`, at the top between the buttons and the score: `clueUp`. The tip at the bottom is used for other things only since then: how to throw in the very first level, "Wait for it", and how to look around.
 - When "Wait for it" comes up while the tap button is still there, `seat()` stands it beside the button. `thumb()` calls it when the button comes or goes.
-- `tools/t_tips.js` checks all of it in every level. A new level with something right beside the launcher needs no care: the note steps over it by itself.
+- `tools/t_tips.js` checks all of it in every level, and since 10.15 also that the note lies over no sign. A new level with something right beside the launcher needs no care: the note steps over it by itself.
 
 ## Where the pictures are kept (8.4)
 
@@ -215,7 +254,7 @@ New in 8.3: cutaway gags, 60 of them by now. The first 49 ("Macabre Moments") we
 - What has been seen is in the saved game, as `gags`, by level code: 1 when the gag has just played there, and one more for every attempt since (9.6; older saves have a 1 for each gag seen, which counts as just played). Progress codes don't carry it, so on a new phone every gag is new again.
 - `macabre_stories.js` has the 49 stories, panel by panel. `macabre_styles.js` has the six styles, the characters, the props, the frame, and `drawCaption`, which letters the caption the way `macabre_type.js` says for that gag (9.6, below).
 - `main.js` calls them in six places (search for `Macabre`): `play`, `on`, `frame`, `tickBy`, `cutaway` and `cutBack`. A gag never starts while somebody is aiming, nor while a bunny who has been thrown could still be told to use her power (`poised`, 9.6: while she is in the air, and on the ground for as long as she keeps moving; it ends when she has used her power, has lain still for .3 seconds or is gone, which is the rules' own test for whether a tap does anything), a tap turns the page, and the button ("Back to game" since 9.6) and Back end it. Secrets found at that moment are announced afterward (`after`).
-- `sim.js` knows nothing about them. Barnaby, who stands at the end of the line in The Casting Couch 3 until his gag has played, is only drawn (`guest`).
+- `sim.js` knows nothing about them. Barnaby, who stands at the end of the line in The Casting Couch 13 (`c5`; 3 up to 10.14) until his gag has played, is only drawn (`guest`).
 - The scripts switch them off (`window.GAGS_OFF`, set in `tools/pw.js`), because they roll dice and stop the clock. `t_gags.js` is the one that tests them.
 
 **The lead-in (8.5).** A gag no longer cuts in out of nowhere. First the level holds still, the camera pushes in slowly on whoever the gag is about, and the thing that sets it off arrives in slow motion: the cleaver comes down on Barnaby right there in the level. Only then does it cut away.
@@ -327,7 +366,8 @@ They need Node and, for the ones that open the game in a browser, Playwright. Fi
 | `check.sh` | The full sweep of the whole game, 40 minutes to two hours, only when the owner has said yes to it: `ASKED=1 bash tools/check.sh <app folder of the version before> [forts you rebuilt]`. Without any forts named it expects that none changed, unless there are new batches of rebuilt forts (all of them since 9.8, not only the last), and tries every level that has its ways to win written beside it: the clockwork, the tightened ones and the three newest campaigns |
 | `pack.sh` | Puts the handoff package together, one file with the finished app in it (9.7), and checks that it is complete |
 | `github.js` | Brings a local clone of this repository in line with the project and the finished app, without the signing key: `node tools/github.js <clone> <Dust-Up.apk>`. It only copies; committing and uploading are separate. With `release` behind it, for an app over 100 MB, it leaves the app out (9.3) |
-| `codes.js` | Which level is which: `node tools/codes.js attic 12` gives its code, its name, the names it had up to 8.0 and from 8.1 to 8.4, and the file it is built in |
+| `codes.js` | Which level is which: `node tools/codes.js attic 12` gives its code, its name, the names it had up to 8.0 and from 8.1 to 8.4, the number it had up to 10.14, and the file it is built in |
+| `climb.js` | Does every place get harder as it goes? The levels in their order, with how many tries each takes, the steps that are too steep, and the last bosses who are easier than what comes before them. `measure c5` in front measures a level again (10.15) |
 | `lab.js` | The workbench for designing a fort as a puzzle: try any throw, map what every angle does, find shortcuts and secrets, measure the written ways to win, film them. The top of the file lists everything it can do |
 | `t_gags.js` | Each of the 60 cutaway gags cuts into its level the first time, in both rounds, the level ends the same as without it, and after that it rests for eight attempts and then one play in six gets it (9.6). Since 9.6 also that none cuts in while a thrown bunny still has her power to use. Since 8.5 also that each opens with its lead-in in the level and cuts away at the right panel. Since 9.1 also that the camera goes to the star, that it melts in and back out, and that every picture that is listed is there. Since 9.2 also that a scene with moving pieces moves, and that a film runs through. Since 9.4 also that no panel is left with its old drawing, and that the openings told in the level work without motion. Since 9.5 also that every gag's tune loads and plays. Since 9.8 it plays the written way where luck finds no win. Also skipping, Back, leaving the app, music and old saves |
 | `when.js` | When does a cutaway cut in, second by second, against the written ways to win: `node tools/when.js f15,f15r`. For a level with a gag that has been rebuilt: the cue may still come, but at the one moment that has to be timed (9.8) |
@@ -384,9 +424,11 @@ They need Node and, for the ones that open the game in a browser, Playwright. Fi
 | `throw.js` | Films single throws in the real game, to see whether a trick really happens |
 | `strip.js` | Films the liveliest moments of a won game |
 | `overlap.js` | Nothing important sits under the score or a button |
-| `t_tips.js` | Neither the tip at the bottom of a level nor the note beside the launcher covers a robot, a switch, a bang crate or the other one, in any level, and "Wait for it" never lies under the tap button. In `check.sh` since 8.4. Name more screen sizes behind it to try those too |
+| `t_tips.js` | The note over the launcher covers no robot, switch, bang crate or sign, in any level, and "Wait for it" never lies under the tap button. In `check.sh` since 8.4. Name more screen sizes behind it to try those too |
 | `t_music.js` | The right tune plays on every screen, a tune picks up where it stopped, every recording loads, a win plays its campaign's sting, and inside the app the theme starts by itself |
 | `loud.js` | How loud the winning and losing stings come out of the game against the music of a level |
+| `t_hints.js` | No hint without asking: every round of every level is started, lost and asked for hints. And the lines on the losing card: every robot has his own, none is too long, none comes back before its time (10.16) |
+| `t_toys.js` | The Toy box: everything in it has a picture, can be bought for what it says and not for less, is switched on and off, and comes along in a progress code. With `faces` behind it, every robot in googly eyes on one sheet (10.15) |
 | `t_aisle.js` | The Discount Aisle menus: the title and its three signs, nobody on it behind a button, nine posters, the typefaces, and the old title when a picture is missing. In `check.sh` (9.9) |
 | `t_menus.js`, `t_flow.js`, `t_touch.js`, `t_sizes.js`, `t_scenes.js` | Menus, playing, touch, screen shapes and stories |
 | `career.js` | Plays a whole campaign from an empty save: `node tools/career.js 7`, counted from 0, and `two` behind it for Round 2 |

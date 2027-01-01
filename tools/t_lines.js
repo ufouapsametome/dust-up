@@ -3,7 +3,7 @@
    8.5: the scenery can do more than add to the score. In The Attic 15, Round 2, the train drops its load into the marble run nearly every time, and about one time in twelve that leaves two robots standing (3 of 36 runs of 8.5, and 3 of 40 of 8.4, so it is not new).
    So a way that did not win in the page, in a game where the scenery joined in (the page's game has an egg in it, which the scripts' game never has), is tried again, up to three times, and the line says so. */
 const { open } = require('./pw.js'), S = require('./saves.js'), L = require('../app/js/levels.js'), Sim = require('../app/js/sim.js'), B = require('./lab.js'), P = require('./player.js'), helpers = require('./drive.js'); let bad = 0, good = 0; const say = (c, m) => { if (c) good++; else { bad++; console.log('  FAIL', m); } };
-const newest = L.built[Math.max(...Object.keys(L.built))], ids = process.argv.slice(2).length ? process.argv.slice(2) : newest;
+const newest = L.built[Math.max(...Object.keys(L.built).filter(k => L.built[k].length))], ids = process.argv.slice(2).length ? process.argv.slice(2) : newest;
 (async () => {
   const q = await open({ save: S.some(L.defs.length, { story: Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [i, 1])) }), dpr: 1, init: helpers }), p = q.page; await p.waitForTimeout(400); await p.touchscreen.tap(20, 390); await p.evaluate(() => { window.requestAnimationFrame = () => 0; });
   for (const key of ids.flatMap(id => [id, id + 'r'])) {

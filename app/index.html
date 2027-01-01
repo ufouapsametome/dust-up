@@ -108,9 +108,11 @@ h1,h2,b,strong{font-family:var(--fat);font-weight:400}
 #name.go{animation:name 3.4s ease both}#name{visibility:visible;transition:visibility 0s .2s,filter .2s}#name.off{visibility:hidden;filter:opacity(0)}
 @keyframes name{0%{opacity:0;scale:.9}11%,80%{opacity:1;scale:1}100%{opacity:0}}
 #hint{position:absolute;left:50%;bottom:.95em;translate:-50% 0;padding:.28em 1.2em .34em;border-radius:2em;background:rgba(59,20,60,.86);color:#ffe9cd;font-weight:800;font-size:1.12em;white-space:nowrap}
+#clue{position:absolute;left:13.4em;right:13.6em;top:.8em;width:fit-content;margin:0 auto;padding:.42em 1.15em .5em;border-radius:1.25em;background:rgba(59,20,60,.86);color:#ffe9cd;font-weight:800;font-size:1em;line-height:1.24;text-align:center;text-wrap:balance}
 #tag{position:absolute;display:flex;flex-direction:column;padding:.3em .85em .38em .8em;border-radius:.35em 1.1em 1.1em .35em;background:var(--cream);box-shadow:0 .16em .5em rgba(40,8,40,.35);font-weight:800;font-size:.92em;line-height:1.15;opacity:0;translate:-.6em 0;transition:opacity .25s,translate .25s}
 #tag::before{content:"";position:absolute;left:-.5em;top:50%;translate:0 -50%;border:.5em solid transparent;border-left:0;border-right-color:var(--cream)}
 #tag b{font-size:1.15em;color:#b63344}#tag.on{opacity:1;translate:0}
+#tag.over{border-radius:1.1em;translate:0 .5em;align-items:center}#tag.over.on{translate:0}#tag.over::before{left:var(--tail,50%);top:100%;translate:-50% 0;border:.55em solid transparent;border-bottom:0;border-top-color:var(--cream)}
 #thumb{position:absolute;left:33%;bottom:.55em;display:flex;align-items:center;gap:.6em;color:#fffaf0;opacity:0;transition:opacity .14s;pointer-events:none;text-shadow:0 .08em 0 #4a1c40,0 0 .4em rgba(74,28,64,.8)}
 #thumb.on{opacity:1}[data-screen=play] #thumb.on:enabled{pointer-events:auto}#thumb i{position:relative;width:3.5em;height:3.5em;border-radius:50%;display:grid;place-items:center;background:rgba(59,20,60,.62);box-shadow:0 0 0 .18em #fffaf0}
 #thumb i::after{content:"";position:absolute;inset:0;border-radius:50%;border:.2em solid #ffe28a;animation:ping .75s ease-out infinite}#thumb svg{width:2.1em;height:2.1em;stroke-width:2;animation:tapit .75s ease-in-out infinite}
@@ -122,6 +124,7 @@ h1,h2,b,strong{font-family:var(--fat);font-weight:400}
 #lesson b{display:block;font-size:1.35em;line-height:1.1;color:#b63344}#lesson span{display:block;font-weight:800;font-size:1em;line-height:1.25;margin-top:.1em}
 [data-screen=demo] #thumb{bottom:5.5em}
 #gag{padding:0 var(--r) 0 var(--l)}.gag #hud,.gag #name,.gag #thumb,.gag #toast{visibility:hidden!important}#tale,#reel,#gag{position:absolute;inset:0;pointer-events:none}#tale button,#reel button,#gag button{pointer-events:auto;position:absolute;right:var(--r);top:.9em}#reel button{top:auto;bottom:.5em;font-size:.92em}
+#gag button{top:.7em;width:5.5em;min-height:0;padding:.42em .3em .56em;font-size:.91em;line-height:1.08;white-space:normal}
 #words{position:absolute;left:50%;bottom:.5em;translate:-50% 0;width:max-content;max-width:82%;padding:.5em 1.4em .58em;border-radius:.4em;background:#fbf4e7;box-shadow:0 .3em 1em rgba(30,4,34,.45);font:400 1.42em/1.2 var(--fat);text-align:center;text-wrap:balance}#words:empty{display:none}#words.go{animation:drop .32s cubic-bezier(.3,1.35,.5,1)}
 #reel b{position:absolute;left:var(--l);top:.55em;display:flex;align-items:center;gap:.4em;font-size:1.25em;color:#fffaf0}#reel b::before{content:"";width:.62em;height:.62em;border-radius:50%;background:#ff5a4a;animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
 #stage::after{content:"";position:absolute;inset:0;background:#1d0a22;opacity:0;pointer-events:none;transition:opacity .35s;z-index:5}#stage.dim::after{opacity:1}
@@ -189,6 +192,7 @@ h1,h2,b,strong{font-family:var(--fat);font-weight:400}
     <div id="name"></div>
     <div id="tag" aria-hidden="true"></div>
     <div id="hint" hidden></div>
+    <div id="clue" hidden></div>
   </section>
 
   <button id="thumb" type="button" disabled><i data-i="tips" aria-hidden="true"></i><b></b></button>
@@ -288,6 +292,7 @@ h1,h2,b,strong{font-family:var(--fat);font-weight:400}
 <script src="js/bonus_levels4.js"></script>
 <script src="js/bonus_levels5.js"></script>
 <script src="js/bonus_levels6.js"></script>
+<script src="js/order.js"></script>
 <script src="js/lessons4.js"></script>
 <script src="js/lessons11.js"></script>
 <script src="js/daily.js"></script>
@@ -378,6 +383,8 @@ h1,h2,b,strong{font-family:var(--fat);font-weight:400}
 <script src="js/bonus.js"></script>
 <script src="js/bonus_pop.js"></script>
 <script src="js/repaint.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/jeers.js"></script>
 <script src="js/epics.js"></script>
 <script src="js/epic_labor.js"></script>
 <script src="js/epic_clock.js"></script>

@@ -135,12 +135,12 @@
   FRONT5.push((g, sim, flat) => { if (!sim.items.some(o => o.style === 'flip5')) return; flat(); for (const [x, y, a] of [[15.75, 5.6, 0], [15.75, 4.4, PI]]) { g.save(); g.translate(x, -y); g.rotate(a); const p = box(-.72, -.3, 1.44, .6, .06); fill(g, p, '#fff6e2'); ink(g, p, '#3a4258', .04); txt(g, 'THIS WAY UP', 0, .02, .24, '#c8283c', { max: 1.25 }); g.restore(); } });
 
   /* ---------------- The Hairy Moon: a dish, and the horn it feeds ---------------- */
-  KIND5.dish5 = o => { const q = o.spec || o, F = q.focus, H = o.h / 2; return make('dish10' + F, 3.4, o.h + .7, g => {
+  KIND5.dish5 = o => { const q = o.spec || o, F = q.focus, H = o.h / 2; return make('dish10' + F, 3.4, o.h + .7, g => { if (F === 3.4 && Art.repaint && Art.repaint.dish(g)) return;
     const P = []; for (let i = 0; i <= 24; i++) { const y = -H + o.h * i / 24; P.push([-y * y / 4 / F, y]); } const back = P.map(([x, y]) => [x + .34 - .12 * abs(y / H), y]).reverse(), p = new Path2D(); [...P, ...back].forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath();
     for (const y of [-2.7, -1.35, 1.35, 2.7]) { line(g, '#262c40', .2, .1 - y * y / 4 / F + .2, y, 1.15, y * .12); line(g, '#a9b6c8', .1, .1 - y * y / 4 / F + .2, y, 1.15, y * .12); } const hub = box(.72, -.62, .72, 1.24, .16); solid(g, hub, 1.24, '#ff9a5c', { up: .3, dn: .3, lw: .06 }); fill(g, oval(1.08, 0, .2), '#fff3c0'); ink(g, oval(1.08, 0, .2), '#5a2408', .05);
     fill(g, p, '#dfe6f2'); inside(g, p, () => { g.fillStyle = '#ffffff'; for (const [x, y] of P) g.fillRect(x - .02, y - .2, .11, .4); for (let i = 2; i < 24; i += 3) { const [x, y] = P[i]; line(g, 'rgba(60,76,120,.45)', .035, x - .1, y, x + .5, y); } }); ink(g, p, '#262c40', .08); for (const e of [0, P.length - 1]) { const [x, y] = P[e]; fill(g, oval(x + .1, y, .15), '#ff5f9c'); ink(g, oval(x + .1, y, .15), '#262c40', .05); }
   }, .12, 70); };
-  KIND5.horn5 = o => make('horn10', 1.9, 2.1, g => {
+  KIND5.horn5 = o => make('horn10', 1.9, 2.1, g => { if (Art.repaint && Art.repaint.horn(g)) return;
     const p = svg('M-.65,-.42L.65,-.85V-.68L-.44,-.3V.3L.65,.68V.85L-.65,.42Z'), h = svg('M-.5,-.34L.62,-.72V.72L-.5,.34Z'); fill(g, h, '#2a1c44'); fill(g, svg('M-.4,-.22L.5,-.5V.5L-.4,.22Z'), 'rgba(255,95,156,.35)'); solid(g, p, 1.7, '#e0a53a', { up: .4, dn: .3, lw: .06 }); const b = box(-.86, -.5, .34, 1, .1); solid(g, b, 1, '#ff5f9c', { up: .3, dn: .3, lw: .05 });
   }, .08, 110);
   BACK5.push((g, sim, flat, clock) => {
@@ -222,7 +222,7 @@
   });
 
   /* ---------------- The Shit Heap: a blind worm, and what stands over his holes ---------------- */
-  KIND5.loo5 = o => make('loo10', 2.1, 2.9, g => {
+  KIND5.loo5 = o => make('loo10', 2.1, 2.9, g => { if (Art.repaint && Art.repaint.loo(g)) return txt(g, 'OCCUPIED', 0, -.01, .15, '#fff6e2', { max: .74 });
     const wood = '#b8743f', d = svg('M-.75,-1.0H.75V1.15H.46V.12H-.46V1.15H-.75Z'); fill(g, d, wood); inside(g, d, () => { for (const x of [-.6, -.3, 0, .3, .6]) line(g, 'rgba(60,24,10,.45)', .04, x, -1.1, x, 1.2); g.fillStyle = 'rgba(255,224,170,.28)'; g.fillRect(-.75, -1.0, .12, 2.2); g.fillStyle = 'rgba(40,14,10,.25)'; g.fillRect(.5, -1.0, .3, 2.2); }); ink(g, d, '#38180c', .07);
     const m = svg('M.1,-.72A.24,.24 0 1 0 .1,-.28A.19,.22 0 1 1 .1,-.72Z'); fill(g, m, '#1c0c10'); const r = svg('M-.95,-.95L-.8,-1.28H.98L.9,-.95Z'); fill(g, r, '#7a8a9c'); inside(g, r, () => { for (let x = -.9; x < 1; x += .2) line(g, 'rgba(30,40,56,.5)', .035, x, -1.3, x - .05, -.9); }); ink(g, r, '#262c40', .07); const s = box(-.42, -.14, .84, .24, .04); fill(g, s, '#e0364c'); ink(g, s, '#38180c', .035); txt(g, 'OCCUPIED', 0, -.01, .15, '#fff6e2', { max: .74 });
   }, .1, 90);

@@ -9,11 +9,12 @@
   B.open = (save, d) => !!(save.bon13 && save.bon13[d.id]);
   /* how far along whatever opens it is: [so many, of so many] */
   const count = (d, G) => { const [what, w] = d.by; if (what === 'egg') return null; return w === undefined ? G.tally(G.IDS[d.c])[what] : G.sweep(w, what, 0); };
+  B.count = count;
   /* goes through all of them and opens what has been earned. Gives back whatever is new */
   const scan = G => { const save = G.save; save.bon13 = save.bon13 || {}; const got = []; for (const d of ALL) { if (save.bon13[d.id]) continue; const c = count(d, G); if (c && c[1] && c[0] >= c[1]) { save.bon13[d.id] = 1; got.push(d); } } if (got.length) G.keep(); return got; };
-  const news = (G, wait) => { const save = G.save, L = ALL.filter(d => save.bon13 && save.bon13[d.id] === 1); if (!L.length) return; setTimeout(() => { if (G.here && !G.here()) return; const M = ALL.filter(d => save.bon13[d.id] === 1); if (!M.length) return; for (const d of M) save.bon13[d.id] = 2; G.keep(); Sound.go('unlock13'); const d = M[0]; G.toast(`<img src="${G.pic('pom')}" alt=""><span><b>${M.length > 1 ? `${M.length} bonus levels just opened` : 'A bonus level just opened'}</b>${M.length > 1 ? 'Look at the end of every campaign. Brace yourself.' : `${d.name}. It’s in ${/^The /.test(place(d)) ? place(d).replace(/^The/, 'the') : place(d)}, at the very end.`}</span>`); }, wait); };
-  B.look = G => { scan(G); news(G, 1000); };
-  B.won = G => { scan(G); news(G, 2300); };
+  /* 10.2: whoever has just earned one hears about it from bonus_pop.js, which waits for a good moment. Up to 10.1 it was a line at the top */
+  B.look = G => { scan(G); B.fresh(); };
+  B.won = G => { scan(G); B.fresh(); };
   B.lost = () => {};
   /* what stands under a locked one on the map */
   B.wants = (d, G) => { const [what, w] = d.by, c = count(d, G); if (!c) return '<small class="want13">Hidden in some level. Somewhere. Good luck</small>'; return `<small class="want13"><img src="${what === 'pom' ? G.pic('pom') : 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#f2b820" stroke="#7a3a12" stroke-width="1.6" stroke-linejoin="round" d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></svg>')}" alt="">${c[0]}/${c[1]} in ${w === undefined ? 'the campaign' : Levels.WORLDS[w].name}</small>`; };
@@ -73,7 +74,7 @@
   };
   let egg = null, st = null;
   const eggOf = (level, mode) => mode === 'one' && level && !level.bonus13 ? EGGS[level.id] : null;
-  const hatch = (E, C) => { const d = byEgg[E.opens], S = C.save.bon13 = C.save.bon13 || {}; if (S[d.id]) return; S[d.id] = 2; C.keep(); Sound.go('unlock13'); C.toast(`<img src="${C.pic('pom')}" alt=""><span><b>${E.title}</b>${E.text} A bonus level is open: ${d.name}.</span>`); };
+  const hatch = (E, C) => { const d = byEgg[E.opens], S = C.save.bon13 = C.save.bon13 || {}; if (S[d.id]) return; S[d.id] = 1; C.keep(); Sound.go('unlock13'); B.fresh(); };          // the chime at once, and the pop-up as soon as nothing is in the air (10.2)
   const known = (E, C) => { const S = C.save.bon13 || {}; return !!S[byEgg[E.opens].id]; };
   /* a finger on it. Gives back true if there was something there */
   B.poke = (x, y, C) => {

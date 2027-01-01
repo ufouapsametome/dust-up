@@ -17,7 +17,7 @@
   const speck = (g, w, h, r, n, cs, q = .03) => { for (let i = 0; i < n; i++) oval(g, (r() - .5) * w, (r() - .5) * h, q * (.5 + r()), q * (.4 + r() * .7), pick(r, cs), r() * 3); };
 
   /* ======================== the bathroom ======================== */
-  const PAINTED = [['#e8503c', '#fff2dc'], ['#2f7fc0', '#ffe9a8'], ['#f2b22e', '#7a2f4a'], ['#3aa88e', '#fff2dc'], ['#8a5fd0', '#ffe08a']], SHIPS = ['SEAMAN STAINS', 'THE DRIP', 'H.M.S. FLOATER', 'LEAKY', 'POOP DECK', 'TUB HUMPER', 'WET DREAM'];
+  const PAINTED = [['#e8503c', '#fff2dc'], ['#2f7fc0', '#ffe9a8'], ['#f2b22e', '#7a2f4a'], ['#3aa88e', '#fff2dc'], ['#8a5fd0', '#ffe08a']], SHIPS = ['SEAMAN STAINS', 'THE DRIP', 'H.M.S. FLOATER', 'LEAKY', 'POOP DECK', 'TUB HUMPER', 'WET DREAM']; Art.SHIPS = SHIPS;
   paint.hull = (g, w, h, r) => {
     const [c, d] = pick(r, PAINTED), b = w * .36, t = w / 2, p = () => { g.beginPath(); g.moveTo(-t, -h / 2); g.lineTo(t, -h / 2); g.lineTo(b, h / 2); g.lineTo(-b, h / 2); g.lineTo(-t, -h / 2); g.closePath(); };
     for (const s of [-1, 1]) { g.save(); g.translate(s * (t - .07), -h / 2 - .06); wood(g, box(g, .15, .24, .05), .15, .24, r, '#d9a05e', 2); g.restore(); }

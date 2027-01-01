@@ -1,4 +1,4 @@
-# Dust-Up 10.1
+# Dust-Up 10.8
 
 Dust bunnies against the robot vacuums. A slingshot game for Android phones.
 
@@ -6,7 +6,7 @@ Dust bunnies against the robot vacuums. A slingshot game for Android phones.
 
 ## Download and play
 
-**[Download Dust-Up.apk](https://github.com/ufouapsametome/dust-up/raw/main/Dust-Up.apk)** (version 10.1)
+**[Download Dust-Up.apk](https://github.com/ufouapsametome/dust-up/raw/main/Dust-Up.apk)** (version 10.8)
 
 1. Tap the link on your Android phone and let the file download.
 2. Open the downloaded file. If the phone says it can't install apps from this source, tap **Settings**, turn on **Allow from this source**, and go back.
@@ -78,7 +78,7 @@ The first six share everything. Total Rectall (8.9), Nice Package and The Shag L
 - **`LATER` in `main.js`** holds the two newest, `Parcel` (`parcel_data.js`) and `Lodge5` (`shag_extras.js`). Both hand over the same things under the same names: `c`, `room`, `prizes`, `camp`, `songs`, `menu`, `poster`, `night`, `boss`, `gifts`, `trophy`, `prize`, `look`. `by(c)` finds the one that owns a campaign. **A tenth campaign needs an object like that and a place at the end of `LATER`,** its rules and levels behind the lodge's in `index.html` and `levels.js`, a story for each place, and a word in `CAMPS`.
 - **The levels that were there before keep the number they had in the list** (`n9`), or their bricks would lie differently: `rectall_levels2.js`, `rectall3_levels.js`, `shag_more_levels.js` and the end of `parcel2_levels.js` see to it, the last two with fixed numbers. More levels one day need a number of their own like that. A complete progress code is 5,950 letters long now; pasting takes up to 8,000 (`fetch1` in `main.js`).
 - **The three sets of 9.7 load in this order,** in the page and in `levels.js`: rules `shag_rules`, `parcel2_rules`, `shag_more_rules`; levels `parcel_levels`, `parcel2_levels`, `shag_levels`, `shag_more_levels`, `rectall3_levels` (with `rectall3_rules` right before it).
-- **`#posters`, the guide and the toy box** have one set of rules for nine posters and sixteen bunnies, at the end of `css/diorama.css`. With a tenth poster it is five and five, and that is in there already. How they look since 9.9 is in `css/discount-aisle.css`.
+- **`#posters`, the guide and the toy box** have one set of rules for nine posters and sixteen bunnies, at the end of `css/diorama.css`. With a tenth poster it is five and five, and that is in there already. How they look since 9.9 is in `css/discount-aisle.css`, and since 10.5 in `css/last-sale.css`, which also gives the four cartons of the second row more room than the five of the first.
 - **All 18 trophies** count for the rainbow title (`crowned`).
 - **Run `clash.js` and `names.js`** after putting in anything made elsewhere. When these came together, they had taken each other's prizes, shows, trophies, constellations, a building tool, an event and a sound, and none of it made a noise.
 
@@ -121,6 +121,7 @@ Four places of twenty levels, both rounds: The Bunny Slope (`sh1` to `sh20`), Th
 - `shag_rules.js` has Merkin (`merkin`), the four robots (`humper`, `skid`, and the bosses `bouncer` and `pile`) and the machines. Its numbers are in one line at the top, `Sim.LODGE`, and nowhere else.
 - `shag_levels.js` has the levels and the lessons, `shag_art.js`, `shag_cast.js` and `shag_rooms.js` the pictures, `shag_story.js` the scenes and shows, `shag_sound.js` the effects, and `shag_extras.js` everything `main.js` has to know (`Lodge5`).
 - Round 2 is the lodge in the evening. `Art.lodgeIn` says whether we are in the lodge and whether it is evening: on entering a room, at the start of a scene, and whenever a level is drawn.
+- **The lava lamps** (10.3) are drawn by `lava_lamps.js`, all of them: the light, the liquid, the wax that lifts the platform, the loose blobs, the brass. It only draws; where the platform is and what it stops is in `shag_rules.js` (`lava5`). A lamp is drawn behind the walls and behind whoever rides it (`Art.behind7`), so nothing of it is ever in front of a face. The light, the liquid, the brass and the blobs are still pictures, made once for each size; only the outline of the wax is worked out afresh for every picture. `Art.lava5.lamp(…)` draws one anywhere else, as the shows in `shag_story.js` do.
 - Its building tools are handed out to its own levels and lessons only (`HOME` in `shag_rules.js`; a lesson says `lodge5: 1`), because one of them has the name of a washing machine's knob (`knob5`).
 - Boats, lamps, the ski lift and the bottle that goes round run on a clock that starts with the first throw, so a game can be watched again.
 - **The second ten** (levels 11 to 20 of every place) is in five files called `shag_more_…`, each loaded right after the one it adds to: `shag_more_rules.js` (robots, machines, building tools; its lessons are listed in `Sim.MORE5`), `shag_more_levels.js`, `shag_more_art.js`, `shag_more_sound.js` and `shag_more_extras.js` (what is said, the lessons, the names, the word that there is more; it wraps itself around `Lodge5`). Its levels fill the gaps in the codes and stand at the end of `IDS` in `shag_extras.js`. Every list in its half of the progress code has its length written in front of it, so older codes can still be read.
@@ -133,6 +134,7 @@ Four places of twenty levels, both rounds: The Bunny Slope (`sh1` to `sh20`), Th
 - **Every name of theirs that others can see ends in 13.** `bonus_rules.js` has what is new in the rules (it hooks into `sim.js` the way `gears.js` does; what a level remembers is in `s.m13`), `bonus_levels.js` and `bonus_levels1.js` to `6.js` the levels, `bonus_art.js`, `bonus_cast.js` and `bonus_art1.js` to `6.js` the pictures, all painted in code, `bonus_sound.js` the noises, and `bonus.js` everything `main.js` has to know: when one opens, the card with its rules, what is hidden, the progress code (`BONE-`, in front of all the others).
 - Kept in the save as `bon13`: 1 has just opened, 2 the player has been told, 3 played, and `r` with the code behind it: the card has been read.
 - "Unlock every level" (the developer options) opens all of them for as long as it is on, and nothing is written down by that.
+- **The pop-up that says one has opened** (10.2) is `bonus_pop.js` and `css/bonus.css`: a padlock drops onto the screen, rattles and bursts open. It has a line of its own for each level. It comes over the winning card, in the middle of a level when something hidden has been found, or on the map, as soon as nothing else wants the player's attention (`busy` in `Bonus13.init`, in `main.js`); the game stands still while it is on. The developer options can show one that is about nothing.
 - Their pictures are lettered in the captions' typefaces, so `tools/slim/fonts.py` reads their files too. Their thirteen tunes, `b13….js`, are written down in `tools/music/bonus_music.py`, which has a small band of its own; `slim.py add` records and packs them like all the others.
 - `tools/t_bonus.js` goes through all of it, and `tools/pilots13.js` has somebody for each of them who knows how it is done but whose hand shakes.
 
@@ -140,14 +142,16 @@ Four places of twenty levels, both rounds: The Bunny Slope (`sh1` to `sh20`), Th
 
 Everybody has been thrown, and `Sim.referee` waits for whatever is still going on (`busy`, `X.busy` in every rules file) before it says so. Up to 10.0 a rule could be busy for good, and then the losing card never came. Now a door waits only for as long as something moves in its doorway (`gears2.js`), gas only for as long as it drifts (`parcel_more.js`), and for whatever else there may be, `astir` in `sim.js` has the last word: once nothing in the room has moved for 15 seconds, or a minute and a half after the last throw, nobody waits any more. The longest that everything stands still and something happens after all is 11.5 seconds, so mind that number when you make something that ticks. `tools/stuck.js` looks for games that never end.
 
-## Where the look of the menus is (9.9)
+## Where the look of the menus is (9.9, 10.5)
 
-Since 9.9 everything outside the levels looks like the packaging in a 1950s supermarket, the "Discount Aisle": the title, the campaigns, the map, every card, the lessons, the lines under the stories and the messages at the top. The levels, with their score, buttons and tips, look as they always did.
+Since 9.9 everything outside the levels looks like the packaging in a 1950s supermarket, the "Discount Aisle": the title, the campaigns, the map, every card, the lessons, the lines under the stories and the messages at the top. Since 10.5 that supermarket has been closed for seventy years ("Last Sale"): rubbed enamel, yellowed paper, old boards, and a bare wall where the crowded aisle was. The levels, with their score, buttons and tips, look as they always did.
 
-- `app/css/discount-aisle.css` is loaded last and dresses all of it. The colors are at the top (`--aisle-…`), corrections to the original theme at the end. The layout of the menus is still where it was, in `app/index.html` and `app/css/diorama.css`.
+- `app/css/discount-aisle.css` dresses all of it, and `app/css/last-sale.css`, loaded after it, has the last word: first the colors (`--aisle-…`) and the theme as it was delivered, then, under "Closer to the board the owner picked", what brings the game to that picture. A change to a menu goes at the end of that file. The layout of the menus is still where it was, in `app/index.html` and `app/css/diorama.css`.
 - `app/fonts_aisle.css` has its two typefaces, Barlow Condensed and Nunito, as base64. Their licenses are in `app/fonts_aisle.txt`.
-- The title is drawn by `main.js`: `shopfront` paints the backdrop (`img/title-aisle.avif`) and `troop` the characters. `TROOP`, `MOB`, `HERO` and `BALL` say who stands where and how big. `frontDoor` puts up one of the three signs, `img/logo-plain.avif`, `-gold` or `-rainbow`, by what has been won. If a picture is missing, the old title takes its place: the room and the fluffy letters.
-- The nine posters are `img/campaign-….webp`, 900 by 520, without a word on them: the name, the numbers and "New" are written by the page.
+- The title is drawn by `main.js`: `shopfront` paints the backdrop (`img/title-aisle.avif`) and `troop` the characters. One bunny stands on the left end of the counter and one robot on the right; the others come by in turn (`LEFT`, `RIGHT`: who and how big; `STAY`, `VISIT`, `WALK`: for how long; `turnOf`: whose turn it is). `COUNTER` is how far down the picture their feet are. `frontDoor` puts up one of the three signs, `img/logo-plain.avif`, `-gold` or `-rainbow`, by what has been won. If a picture is missing, the old title takes its place: the room and the fluffy letters.
+- The nine posters are `img/campaign-….webp`, 900 by 520, without a word on them: the name, the numbers and "New" are written by the page, and so are the lid and the side of the carton. `--box`, `--g` and `--t` in `last-sale.css` are the color of a carton, the color it fades into, and the color of its name; a tenth campaign needs a line of its own there.
+- The painted pieces are `img/last-sale-….avif` (the button, the labels, the sticker, the plank, the worn edges, the paper of the cards); `Originals/Last Sale/` in the handoff package has what they are made from.
+- Every place label on the map has a little drawing at its right end since 10.6: `img/places/<name>.avif`. `SKETCH` in `main.js` says which place has which, in the order of `Levels.WORLDS`. Names of 18 letters and more are set smaller so that they don't run into it (`long`, `longer`), and on narrower screens everything on a label is.
 - The launcher icon is `android/res/mipmap-xxxhdpi/ic_dust_up_foreground.webp`, and `…_mono.webp` for phones that color their icons. Every phone makes the size it needs from them (10.0).
 - `tools/t_aisle.js` checks the title at six shapes of screen, the three signs, the posters, and what happens when a picture is missing.
 
@@ -163,6 +167,10 @@ Two things are written over a level before the first throw: the tip, a pill at t
 ## Where the pictures are kept (8.4)
 
 Everything is painted once and kept (`store` in `app/js/art.js`). Each picture remembers the level it was last asked for in. `Art.tidy()`, called by `play()` in `main.js` whenever a level opens, lets go of those that neither that level nor the one before it used, which holds the pictures under about 35 MB however long somebody stays in one place (it used to climb to between 60 and 117 MB over the two rounds of a place; `tools/pictures.js` measures it). `Art.world()` still empties the store when the place changes. A lesson, a story or the title does not count as a level, so going to the guide and back costs nothing.
+
+## The washer and the dryer (10.4)
+
+The two machines on the wall of The Laundry Room are drawn by `laundry.js`, from three pictures in `app/img/` (`laundry-washer`, `laundry-dryer`, and `laundry-bits` with all that moves on one sheet). It only draws. `Art.laundry.paint` puts them into the wall standing still, `Art.laundry.live` draws what moves, once for every picture, and then the machines once more on top, sharper, with a hole for each window. The dryer's window (`Art.SPIN`) is where it always was, because a secret and two stories go by it. If a picture is missing, the old machines in `art.js` are back. The gray machine in Laundry Room 18 is part of that level and has nothing to do with these.
 
 ## Who throws up, and when (9.0)
 
@@ -249,9 +257,18 @@ Up to 8.4 every robot bled every time it was hit. Now a knock-out is usually jus
 - The pictures are in `gross.js`: `Art.drip`, `Art.blot`, `Art.pool`, `Art.gush`, `Art.oddity`, `Art.arm`. Each is painted in code, and each can be replaced by a painted one from a sheet: `SHEETS` at the end of `gross.js` lists image files in `app/img` and where each picture sits on them. The props of the lead-ins come from the same sheets (`prop-cleaver` and so on).
 - None of it is in `sim.js`, and none of it uses the dice the rules use. Never more than 250 specks at a time (`drop`, `limbs`), because the game draws at most 320 and scores and shouts need their share.
 
+## The repainted things (10.7)
+
+Fifty pieces are pictures now instead of drawings made by code: seven backdrops (the moon, the reef, the deep end, the city, the freezer, the canyon, the wet bar), and planks, crates, boats, ground, buttons, water, gas, carpets and the like.
+
+- `app/js/repaint.js` has all of it. It puts itself round the old painters, which stay where they are and take over if a picture is missing. The pictures are in `app/img/repaint/`, 1.2 MB.
+- It only draws. What a piece weighs, where it stands and what it does is none of its business.
+- `tools/slim/repaint.py` makes the pictures from the paintings at full size, which are in the handoff package (`Originals/Repainted things/`), and writes down where each was cut (`AT`).
+- `tools/t_repaint.js` is the test.
+
 ## How the app stays small (10.0)
 
-Up to 9.9 the app weighed 180 MB. 10.0 made it 72.0, with the bonus levels it is 78.6 (10.1), and it may weigh 94 at most. The owner set that limit; it stands in `tools/budget.json`, and `android/build.sh` ends by weighing the app (`tools/weigh.js`) and stops above it.
+Up to 9.9 the app weighed 180 MB. 10.0 made it 72.0, with what came since it is 80.9 (10.8), and it may weigh 94 at most. The owner set that limit; it stands in `tools/budget.json`, and `android/build.sh` ends by weighing the app (`tools/weigh.js`) and stops above it.
 
 - **Whatever is added goes in small.** `tools/slim/` has a tool for each kind of thing: `stills.py` for the pictures of a cutaway, `cutouts.py` for see-through ones and for whatever is shown at one size, `film.py` for a scene that moves, `voices.py` for the pin-ups, `fonts.py` for the captions' typefaces. `tools/music/` does the tunes. Each explains itself at its top; they need Python with Pillow 12 or later, OpenCV and numpy, and some of them ffmpeg.
 - **Never start from a picture or a recording that is in the game:** it has been squeezed already. The full-size originals of everything up to 9.9 are not in here; the owner has them.
@@ -290,7 +307,8 @@ They need Node and, for the ones that open the game in a browser, Playwright. Fi
 
 | Script | What it checks |
 | --- | --- |
-| `check.sh` | Everything that has to hold before a new version goes out, in one go: `bash tools/check.sh <app folder of the version before> [forts you rebuilt]`. Without any forts named it expects that none changed, unless there are new batches of rebuilt forts (all of them since 9.8, not only the last), and tries every level that has its ways to win written beside it: the clockwork, the tightened ones and the three newest campaigns |
+| `quick.sh` | **The check for an ordinary update,** about five minutes: `bash tools/quick.sh <app folder of the version before> [what you changed]`, with the names of tests (`t_lava`), the codes of levels (`c5 k7`), or both. It says how long it will take and stops if that is more than 30 minutes (10.3) |
+| `check.sh` | The full sweep of the whole game, 40 minutes to two hours, only when the owner has said yes to it: `ASKED=1 bash tools/check.sh <app folder of the version before> [forts you rebuilt]`. Without any forts named it expects that none changed, unless there are new batches of rebuilt forts (all of them since 9.8, not only the last), and tries every level that has its ways to win written beside it: the clockwork, the tightened ones and the three newest campaigns |
 | `pack.sh` | Puts the handoff package together, one file with the finished app in it (9.7), and checks that it is complete |
 | `github.js` | Brings a local clone of this repository in line with the project and the finished app, without the signing key: `node tools/github.js <clone> <Dust-Up.apk>`. It only copies; committing and uploading are separate. With `release` behind it, for an app over 100 MB, it leaves the app out (9.3) |
 | `codes.js` | Which level is which: `node tools/codes.js attic 12` gives its code, its name, the names it had up to 8.0 and from 8.1 to 8.4, and the file it is built in |
@@ -303,6 +321,9 @@ They need Node and, for the ones that open the game in a browser, Playwright. Fi
 | `t_cartoon.js` | Saturday Smut: one beat to a fall. Things tumbling down steps, bunnies who bounce, run off a ledge, and run off two. Add `--sweep` for 34 throws in every round. Set `APP` to an earlier app folder to compare (9.0) |
 | `t_mail.js` | Nice Package from an empty shelf to the last trophy: stories, lessons, all 160 rounds won the way they were meant to be, trophies, stamps, secrets, and the code for another phone. In `check.sh` (9.3) |
 | `t_lodge.js` | What there is to win and to find in The Shag Lodge, the twenty levels to a place in Total Rectall, the rainbow title, and what somebody is told who has been playing 9.2 or 9.6. In `check.sh` (9.3) |
+| `t_repaint.js` | The repainted things: that all 54 pictures load, that each is used, that everything they cover looks different from before, and that the old drawings take over without an error when the pictures are missing (10.7). Half a minute |
+| `t_lava.js` | The lava lamps, in every level that has one, both rounds: that each has its platform, that nothing of a lamp is in front of whoever rides it, that the wax never jumps and no blob leaves the glass, that the platform is painted where the rules have it, and that the shows in which they are ridden play. With the name of a picture behind it, it leaves a sheet with all of those levels; with `ALL=1` in front, it does it with every prize won. Half a minute, and part of `check.sh` (10.3) |
+| `t_laundry.js` | The washer and the dryer in The Laundry Room: that the dryer's window is where the secret and the stories expect it, that the rest of the room looks as it always did, that nothing moves outside the two windows, that the clothes never jump, that every round there opens, and that the old machines come back when a picture is missing. With the name of a picture behind it, it leaves a sheet of six moments. Ten seconds, and part of `check.sh` (10.4) |
 | `t_rectall3.js` | Levels 11 to 20 of Total Rectall: what they say, and a player who has won the first ten of every place goes through all eighty rounds of them. In `check.sh` (9.7) |
 | `after.js` | Does a level play the same in the page as in the scripts? In the page the place of everything that moves is written back after every step, and a rule that trips over that works in every script and goes wrong on the phone. Every written way and some random games, both ways: `node tools/after.js "sh7\d" 6`. In `check.sh` (9.7) |
 | `practice.js` | How many tries does somebody need who has understood what to do but has to get a feel for it? (9.7) |
@@ -311,6 +332,7 @@ They need Node and, for the ones that open the game in a browser, Playwright. Fi
 | `t_puke.js` | Stress vomit: how often, when not, everybody who can, in every place, being interrupted, and that the same throws come out the same with and without it (9.0) |
 | `t_dev.js` | The two developer options for the levels, on a new phone and on an old one, and the marks on the map (9.0). Since 10.1 also that all 48 bonus levels open with it, one by one, and are locked again without it |
 | `t_bonus.js` | The bonus levels: each can be won, comes out the same when it is played again, is not won by throwing at random, ends by itself, opens with what it should and with nothing less, and comes along in the progress code; and what is hidden can be found. A minute or two, and part of `check.sh` (10.1) |
+| `t_pop.js` | The pop-up for a bonus level that has opened: that it comes over the winning card, in a level, on the map and in the next level, one page for each, and never over anything else; that the level behind it ends as it would have; and that all 48 fit on seven shapes of screen. Five minutes, or one with `quick` behind it. In `check.sh` (10.2) |
 | `pilots13.js` | Somebody for each bonus level who knows how it is done but whose hand shakes: `node tools/pilots13.js bx7 40`. For when one of them is changed (10.1) |
 | `stuck.js` | Does every lost game come to its end? Somebody throws anywhere and taps whenever, in both rounds of every level, and it says where the game never ended and where it took long: `node tools/stuck.js "^tr" -n 40`. With `-app` behind it, in another version. In `check.sh`, six games each (10.1) |
 | `t_lines.js` | The written ways to win of the clockwork forts work in the real page too, with the same score, and can be watched again |

@@ -109,8 +109,8 @@
   const zig = (g, x0, y0, x1, y1, n, k, t) => { g.beginPath(); for (let i = 0; i <= n; i++) { const u = i / n, d = i && i < n ? (sin(i * 12.9 + t * 91) * .5 + sin(i * 4.7 + t * 57) * .5) * k : 0, l = hypot(x1 - x0, y1 - y0) || 1; g.lineTo(x0 + (x1 - x0) * u - (y1 - y0) / l * d, y0 + (y1 - y0) * u + (x1 - x0) / l * d); } g.stroke(); };
   const front0 = Art.front9; Art.front9 = (g, sim, flat, clock, stamp) => {
     front0(g, sim, flat, clock, stamp); if (!sim.lodge5) return; const c = pal(), t = sim.t, q5 = floor(clock * 18);
-    /* the lava, taking its time */
-    for (const o of sim.items) { if (o.style === 'shag5') stamp(fringe(o), o.x, o.y, o.a); else if (o.style === 'lavalamp5') { flat(); g.save(); g.beginPath(); g.rect(o.x - o.w * .4, -(o.y + o.h / 2 - .55), o.w * .8, o.h - 1.2); g.clip(); rep(4, i => { const a = clock * (.22 + i * .05) + i * 1.9 + o.x, v = -(o.y + sin(a) * (o.h / 2 - 1)), r = .13 + i % 3 * .06; fill(g, oval(o.x + sin(a * 1.7 + i) * o.w * .2, v, r, r * (1.2 + .3 * cos(a))), alpha(c.org, .55)); }); g.restore(); } }
+    /* the fringe of the shag. The lava is in lava_lamps.js */
+    for (const o of sim.items) { if (o.style === 'shag5') stamp(fringe(o), o.x, o.y, o.a); }
     /* the ribbon somebody has left behind him */
     for (const o of sim.skids5) if (o.path5) { flat(); band(g, o.path5, 0, [c.gold, c.org, c.put], .2, .22); }
     /* the rug, as far as it has got */

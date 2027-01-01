@@ -14,6 +14,7 @@ async function open(o = {}) {
   }, o.save ? (typeof o.save === 'string' ? o.save : JSON.stringify(o.save)) : '');
   if (!o.gags) await page.addInitScript(() => { window.GAGS_OFF = 1; });          // a gag cuts in for a minute at a time and rolls dice; only t_gags.js wants them
   if (!o.girls) await page.addInitScript(() => { window.GIRLS_OFF = 1; });          // no pin-up breaks either; t_girls.js is the one that tests them
+  if (!o.pops) await page.addInitScript(() => { window.BONUS_OFF = 1; });          // nor does a bonus level tell the player that it has opened: that fills the screen until somebody taps it away. t_pop.js tests it (10.2)
   if (!o.puke) await page.addInitScript(() => { window.PUKE_OFF = 1; });          // nor is anybody sick by chance; t_puke.js tests that (9.0)
   if (o.init) await page.addInitScript(o.init);
   await page.goto('file://' + APP + '/index.html');

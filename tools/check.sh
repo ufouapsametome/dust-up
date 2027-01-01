@@ -1,9 +1,11 @@
 #!/bin/bash
-# bash check.sh <app folder of the version before this one> [codes]      everything that has to hold before a new version goes out, 40 minutes to an hour on two processors.
+# THE FULL SWEEP: the whole game, 40 minutes with a few levels named, two hours with none. NOT for an ordinary update: that is quick.sh, five minutes. The owner wants to be asked before this one (December 31, 2026), so it does nothing unless ASKED=1 stands in front of it.
+# ASKED=1 bash check.sh <app folder of the version before this one> [codes]
 # One line for each check; the details are left in /tmp/check. Name the forts you rebuilt: "c11 k11". Without any, it is every batch of rebuilt forts (Levels.built) that the version before did not have yet (9.8: up to 9.7 only the newest one, and 9.8 brought three).
 # If it had them all, no fort is meant to have changed at all, and the checks that need a list of forts take every fort that has its ways to win written beside it: the clockwork, the tightened ones and the three newest campaigns: 340 levels since 9.8, both rounds of each. Not the bonus levels (10.1): they have rules of their own that the automated player knows nothing of, and t_bonus sees to them.
 # It ends with ALL GOOD, or with a list of what to look into.
 cd "$(dirname "$0")" || exit 1
+[ "$ASKED" = 1 ] || { echo "STOPPED. This is the full sweep of the whole game: 40 minutes to two hours. For an ordinary update use quick.sh, five minutes. If you think the change calls for this one, tell the owner why and how long it takes, and wait for a yes. Then put ASKED=1 in front."; exit 2; }
 OLD=$(cd "$1" 2> /dev/null && pwd) || { echo "which folder holds the version before this one?"; exit 1; }
 D=/tmp/check; rm -rf $D; mkdir -p $D; BAD=""
 built() { node -e "const B=require('$1').built||{},L=require('$1'),k=Math.max(8,...Object.keys(B));console.log('$2'==='all'?L.defs.filter(d=>d.lines&&!d.bonus13).map(d=>d.id).join(' '):'$2'==='game'?k:Object.keys(B).filter(n=>+n>+'$3').flatMap(n=>B[n]).join(' '))"; }
@@ -27,6 +29,10 @@ CH=$(grep -E "^forts " $D/compare.txt | sed 's/.*changed //' | tr ' ' '\n' | sed
 for t in t_flow t_menus t_touch t_end t_cartoon t_gags t_tips t_mail t_lodge t_rectall3; do run $t " 0 failed" node $t.js; done          # t_tips (8.4): the tip and the note beside the launcher cover nothing, in any level
 run t_aisle " 0 failed" node t_aisle.js                                            # the Discount Aisle: the title, its three signs, the nine posters, and what happens when a picture is missing (9.9)
 run t_bonus "^all [0-9]+ ok" node t_bonus.js                                       # the 48 bonus levels: each can be won, opens when it should, and comes along in the progress code
+run t_lava " 0 failed" node t_lava.js                                               # the lava lamps: every level that has one, that nothing of a lamp is in front of whoever rides it, that the wax and the platform are where they should be, and the scene in which they are ridden (10.3)
+run t_repaint " 0 failed" node t_repaint.js                                         # the repainted things: every picture is there and used, and without them the old drawings do it (10.7)
+run t_laundry " 0 failed" node t_laundry.js                                         # the washer and the dryer in The Laundry Room: the windows are where the secret and the stories expect them, nothing moves outside them, every round opens (10.4)
+run t_pop " 0 failed" node t_pop.js                                                 # the pop-up that says so when one has opened: when it comes and when not, that the level behind it stands still, and that all 48 fit on every screen (10.2)
 run t_dev " 0 failed" node t_dev.js                                                 # every level unlocked, the cutaways every time (9.0)
 run t_puke " 0 failed" node t_puke.js                                              # stress vomit (9.0)
 run t_girls " 0 failed" node t_girls.js                                            # the pin-up breaks (8.8), about six minutes of it

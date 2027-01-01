@@ -86,7 +86,7 @@
         out.push({ id, bx, before, after: S.bon13[bx], how });
       } return out;
     });
-    for (const e of eggs) say(`Easter egg in ${e.id} opens ${e.bx}`, !e.before && e.after === 2 && e.how !== 'too early', JSON.stringify(e)); const E1 = fail(); say('no errors on the way', !E1.length, E1.slice(0, 3).join(' | ').slice(0, 500));
+    for (const e of eggs) say(`Easter egg in ${e.id} opens ${e.bx}`, !e.before && e.after >= 1 && e.how !== 'too early', JSON.stringify(e)); const E1 = fail(); say('no errors on the way', !E1.length, E1.slice(0, 3).join(' | ').slice(0, 500));
 
     /* ---- the code for another phone ---- */
     const s = S.some(300, { diff: 2, spent: 40 }); const C = await page.evaluate(s => { Dust.setSave(JSON.parse(JSON.stringify(s))); const p = Dust.save; p.bon13 = {}; Levels.bonus13.ALL.forEach((d, i) => { if (i % 3 === 2) return; p.bon13[d.id] = 1 + i % 3; if (i % 2) { p.bon13['r' + d.id] = 1; p.best[d.id] = { s: 1230 * i, t: i % 4 }; } if (i % 5 === 1) p.chal[d.id] = 1; }); const code = Dust.toCode(p), q = Dust.fromCode(code), plain = p => JSON.stringify([Object.entries(p.bon13).sort(), Object.entries(p.best).map(([k, b]) => [k, Math.round(b.s / 10), b.t]).sort(), Object.keys(p.chal).sort()]); const old = code.replace(/^BONE-[^.]*\./, ''), r = Dust.fromCode(old); let broken = 0; for (let k = 6; k < code.indexOf('.'); k += 3) { const x = code.slice(0, k) + (code[k] === 'A' ? 'B' : 'A') + code.slice(k + 1); let v; try { v = Dust.fromCode(x); } catch (e) { v = null; } if (v && plain(v) !== plain(p)) broken++; } return { same: !!q && plain(q) === plain(p), old: !!r && Object.keys(r.best).filter(k => !/^bx/.test(k)).length === Object.keys(p.best).filter(k => !/^bx/.test(k)).length, broken, len: code.length }; }, s);

@@ -38,7 +38,7 @@
   const pile = tame => { const c = pal(); return tame ? [c.gold, mix(c.gold, WH, .2), mix(c.gold, c.org, .25)] : [c.org, mix(c.org, c.gold, .3), mix(c.org, c.ink, .16)]; };
   props.shag5 = (g, w, h, r, o) => { const q = o.spec || o, c = pal(), C = pile(q.tame), y = h / 2; fill(g, box(-w / 2, y - .1, w, .13, .04), mix(C[2], c.ink, .35)); ink(g, box(-w / 2, y - .1, w, .13, .04), c.ink, .05); tufts(g, w, y + .02, h * 1.05, C, (o.seed || 3) + 5); };
   /* the fringe in front, so that whoever rubs along it is in it and not on it */
-  const fringe = o => { const q = o.spec || o; return make('fringe5' + o.w.toFixed(2) + (q.tame ? 't' : '') + (o.seed || 0) + late(), o.w, o.h, g => { g.globalAlpha = .96; tufts(g, o.w, o.h / 2 + .03, o.h * .62, pile(q.tame), (o.seed || 3) + 40, .8); }, .12); };
+  const fringe = o => { const q = o.spec || o, s = Art.repaint && Art.repaint.fringe(o); if (s) return s; return make('fringe5' + o.w.toFixed(2) + (q.tame ? 't' : '') + (o.seed || 0) + late(), o.w, o.h, g => { g.globalAlpha = .96; tufts(g, o.w, o.h / 2 + .03, o.h * .62, pile(q.tame), (o.seed || 3) + 40, .8); }, .12); };
 
   /* ---------------- brass, and what is made of it ---------------- */
   paint.brass5 = (g, w) => { const R = w / 2, c = pal(); brass(g, oval(0, 0, R - .025), { sx: .16, sy: .17, lw: .055 }); pill(g, -R * .34, -R * .42, R * .26, R * .14, -.7, 'rgba(255,255,255,.92)'); pill(g, -R * .56, -R * .06, R * .06, R * .1, -.2, 'rgba(255,255,255,.7)'); line(g, alpha(c.brassD, .6), .03, -R * .1, R * .62, R * .36, R * .46); };
@@ -83,12 +83,7 @@
   paint.gondola5 = (g, w, h) => {
     const c = pal(), x = w / 2, y = h / 2, d = .15, p = svg(`M${-x},${-y}L0,${y - d}L${x},${-y}V${-y + d}L.12,${y}H-.12L${-x},${-y + d}Z`); fill(g, p, c.org); inside(g, p, () => { const C = [c.org, c.put, c.gold, c.put]; for (let i = -2, u = -x; u < x; i++, u += .2) fill(g, P2(u, y + .1, u + .1, y + .1, u + .28, -y - .1, u + .18, -y - .1), C[(i + 8) % 4]); }); ink(g, p, c.ink, .065); both(e => brass(g, box(e * (x - .06) - .09, -y - .05, .18, .27, .05), { lw: .04 })); brass(g, oval(0, y - .08, .15), { lw: .045 }); fill(g, oval(0, y - .08, .05), c.ink);
   };
-  /* a disc for somebody to stand on, and whatever it is that is holding it up */
-  paint.lavablob5 = (g, w, h, r, o) => { const c = pal(), x = w / 2, y = h / 2, d = (o.spec || o).slant || 0; const goo = svg(`M${-x * .8},${-y + .16}Q${-x * .86},${y + .3} ${-x * .3},${y + .26}Q0,${y + .62} ${x * .34},${y + .24}Q${x * .9},${y + .28} ${x * .8},${-y + .16}Z`); fill(g, goo, lin(g, 0, -y, 0, y + .6, '#ff9a4a', c.org)); ink(g, goo, c.ink, .05); pill(g, -x * .45, y + .05, .16, .06, -.3, 'rgba(255,240,200,.7)'); if (d) { brass(g, svg(`M${-x},${-y}L${x},${-y + d}V${-y + d + .2}L${-x},${-y + .2}Z`), { lw: .05 }); line(g, 'rgba(255,255,255,.7)', .03, -x + .16, -y + .055 + d * .1, x * .3, -y + .055 + d * .62); return; } brass(g, box(-x, -y, w, .2, .1), { lw: .05 }); line(g, 'rgba(255,255,255,.7)', .03, -x + .16, -y + .055, x * .3, -y + .055); };
-  props.lavalamp5 = (g, w, h, r, o) => {
-    const c = pal(), x = w / 2, y = h / 2, B = .62, C = .5; brass(g, svg(`M${-x * .52},${-y + C}L${-x * .3},${-y}H${x * .3}L${x * .52},${-y + C}Z`), { lw: .06 }); const p = svg(`M${-x * .52},${-y + C}Q${-x},${0} ${-x * .82},${y - B}H${x * .82}Q${x},${0} ${x * .52},${-y + C}Z`); fill(g, p, lin(g, 0, -y, 0, y, 'rgba(255,196,96,.42)', 'rgba(255,120,50,.5)', 'rgba(255,214,120,.75)'));
-    inside(g, p, () => { const R = rng((o.seed || 1) * 3); rep(5, i => { const a = .16 + R() * .3; fill(g, oval((R() - .5) * w * .6, -y + C + R() * (h - 1.4), a, a * (1 + R() * .5)), alpha(c.org, .42)); }); fill(g, svg(`M${-x * .72},${-y + .7}Q${-x * .98},0 ${-x * .8},${y - B}H${-x * .62}Q${-x * .78},0 ${-x * .52},${-y + .7}Z`), 'rgba(255,255,255,.28)'); }); ink(g, p, alpha(c.ink, .8), .06); brass(g, svg(`M${-x * .82},${y - B}H${x * .82}L${x * .94},${y}H${-x * .94}Z`), { lw: .06, more: () => fill(g, box(-x, y - .3, w, .1), c.org) });
-  };
+  /* the lava lamps and what goes up and down in them are in lava_lamps.js */
 
   /* ---------------- the bar ---------------- */
   paint.fizz5 = (g, w, h) => {

@@ -31,7 +31,7 @@
   const campNow = () => Bonus13.room(roomNow) ? camp(DEFS[li] || { world: 0 }) : roomNow < 4 ? 0 : roomNow < 8 ? 1 : 2 + (roomNow - 8 >> 2), space = () => roomNow >= 4 && roomNow < 8;
 
   /* ---------------- saving ---------------- */
-  const VERSION = '10.1', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2, girls: 1, girlsnd: 1 };
+  const VERSION = '10.8', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2, girls: 1, girlsnd: 1 };
   const blank = () => ({ name: '', best: {}, skip: {}, seen: {}, fails: {}, chal: {}, socks: {}, story: {}, open: {}, eggs: {}, own: {}, wear: {}, daily: {}, diff: 1, spent: 0, last: '', dark: 1, sky: 1, wet: 1, film: 1, dusk: 1, snack: 1, groove: 1, post: 1, ...Rectall.SAVE, deco: 1, gags: {}, bon13: {} });
   const BEFORE = [['c', 10], ['k', 10], ['a', 10], ['l', 10], ['s', 4]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => k + (i + 1)));      // the order the house was played in before the rooms were rearranged
   /* any version's saved game becomes this version's. GAME goes up whenever the forts change: from then on an old score makes way for the first new win, and everything won stays won. */
@@ -223,7 +223,7 @@
       $('thumb').disabled = !now || screen !== 'play'; if (now) $('thumb').querySelector('b').textContent = (ACT[b.k] || 'bust').replace(/^./, c => c.toUpperCase()) + '!'; if (!$('hint').hidden) seat(); }
   }
   /* 8.8: a message, a prize or a story that comes up by itself while a pin-up girl is on waits in here until she has gone, or nobody would ever see it. Girls.init hands them out again */
-  let untold = []; const afterHer = f => { if (!Girls.active) return false; untold.push(f); return true; };
+  let untold = []; const afterHer = f => { if (!Girls.active && !Bonus13.up) return false; untold.push(f); return true; };          // 10.2: or while the bonus pop-up is on
   let toastT = 0; function toast(html) { if (afterHer(() => toast(html))) return; const t = $('toast'); t.innerHTML = html; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('go'), 4200); }
 
   /* ---------------- touch ---------------- */
@@ -637,7 +637,7 @@
   function surf(x) { const s = sim.sea; let y = s.y + Math.sin(x * 1.1 + clock * 1.6) * .034 + Math.sin(x * 2.4 - clock * 1.15) * .02; for (const w of sim.waves) { const f = 5.4 * (sim.t - w.t), e = Math.abs(x - w.x) - f; if (f >= 0 && Math.abs(e) < 1.3) y += Math.cos(e / 1.3 * Math.PI / 2) * w.a * .4 * Math.max(0, 1 - f / 9); } return y; }
   function flood(front, lit = 0) {
     const s = sim && sim.sea; if (!s) return; flat(); const [a, b] = level && level.sludge ? PC.sludge : spicy() ? SPICY : (Art.lodgeSea && Art.lodgeSea(roomNow) || BATH[clamp(roomNow - 8, 0, 3)]); g.beginPath(); g.moveTo(s.x0, .02); for (let x = s.x0; x < s.x1; x += .22) g.lineTo(x, -surf(x)); g.lineTo(s.x1, -surf(s.x1)); g.lineTo(s.x1, .02); g.closePath();
-    if (!front) { g.fillStyle = Art.lin(g, 0, -s.y, 0, 0, Art.alpha(a, .72), Art.alpha(b, .9)); g.fill(); g.save(); g.clip(); g.globalAlpha = .16; g.fillStyle = '#ffffff'; for (let i = 0; i < 5; i++) { const x = s.x0 + ((i * 3.7 + clock * .3) % (s.x1 - s.x0 + 3)) - 1.5; g.beginPath(); g.moveTo(x, -s.y - 1); g.lineTo(x + .7, -s.y - 1); g.lineTo(x - .5, .1); g.lineTo(x - 1.6, .1); g.fill(); } g.restore(); g.globalAlpha = 1; floaters(s); return; }
+    if (!front) { g.fillStyle = Art.lin(g, 0, -s.y, 0, 0, Art.alpha(a, .72), Art.alpha(b, .9)); g.fill(); g.save(); g.clip(); if (!Art.repaint || !Art.repaint.shimmer(g, s, clock)) { g.globalAlpha = .16; g.fillStyle = '#ffffff'; for (let i = 0; i < 5; i++) { const x = s.x0 + ((i * 3.7 + clock * .3) % (s.x1 - s.x0 + 3)) - 1.5; g.beginPath(); g.moveTo(x, -s.y - 1); g.lineTo(x + .7, -s.y - 1); g.lineTo(x - .5, .1); g.lineTo(x - 1.6, .1); g.fill(); } } g.restore(); g.globalAlpha = 1; if (Art.repaint) Art.repaint.foam(g, s, clock, surf); floaters(s); return; }
     g.fillStyle = Art.lin(g, 0, -s.y, 0, 0, Art.alpha(a, .26), Art.alpha(b, .5)); g.fill(); g.lineCap = 'round'; g.beginPath(); for (let x = s.x0 + .05; x < s.x1; x += .22) g.lineTo(x, -surf(x)); g.lineTo(s.x1 - .05, -surf(s.x1)); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = .075; g.stroke(); g.strokeStyle = Art.alpha(a, .8); g.lineWidth = .05; g.translate(0, .1); g.stroke(); flat();
     for (let i = 0; i < 7; i++) { const x = s.x0 + 1 + ((i * 2.9 + Math.sin(clock * .3 + i) * .6 + (s.flow || 0) * clock * .5) % (s.x1 - s.x0 - 2) + (s.x1 - s.x0 - 2)) % (s.x1 - s.x0 - 2), y = surf(x) - .22 - i % 3 * .16; g.globalAlpha = .5; g.strokeStyle = '#ffffff'; g.lineWidth = .035; g.beginPath(); g.moveTo(x, -y); g.quadraticCurveTo(x + .3, -y - .05, x + .6 + i % 2 * .3, -y); g.stroke(); } g.globalAlpha = 1;
     if (fx.zapped && clock - fx.zapped < .5) { g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(150,240,255,${.9 * (1 - (clock - fx.zapped) * 2)})`; g.lineWidth = .12; for (let j = 0; j < 2; j++) { g.beginPath(); for (let x = s.x0; x < s.x1; x += .4) g.lineTo(x, -surf(x) + .1 + j * .3 + Math.sin(x * 9 + clock * 90 + j) * .12); g.stroke(); } g.globalCompositeOperation = 'source-over'; }
@@ -777,6 +777,7 @@
   function stayLit() { const on = (live() || screen === 'scene') && performance.now() - touched < 18e4; if (on === bright) return; bright = on; try { if (app) app.awake(on); } catch (e) { /* an older shell */ } }
   function frame(ts) {
     requestAnimationFrame(frame); stayLit(); if (later.length) later.shift()(); let dt = (ts - last) / 1000; last = ts; if (!(dt > 0) || dt > .25) dt = .016;
+    if (Bonus13.tick(dt)) return;                                                        // 10.2: a bonus level has opened, and nothing else moves until the player has been told
     if (Girls.tick(dt)) return;                                                          // a pin-up break: the game holds still until she is gone
     if (Macabre.active) { tickBy(Math.min(dt, .05)); if (Macabre.active) { try { if (lead && !lead.over) { draw(); if (lead.melt !== undefined) melting(); } else { g.setTransform(DPR, 0, 0, DPR, 0, 0); Macabre.draw(g, W, H, DPR, gagPad, Macabre.soak ? { over: soaking } : {}); } } catch (e) { cv.width = cv.width; console.error('a frame was skipped:', e.message); } } return; }
     if (!live() && screen !== 'scene') { skip ^= 1; if (skip && dt < .012) return; }
@@ -1135,10 +1136,12 @@
   function lidOf(t, len) { const q = Math.min(t, len - t); return q < .12 ? .15 : q < .24 ? .5 : (t > 1.5 && t < 1.62) || (t > 2.9 && t < 3) ? .15 : 1; }
   /* what is going round in the dryer */
   function spin(D, who, boost = 1) {
+    const peek = () => { const a = clock * 1.1, t = clock - odd.on, L = lidOf(t, 7), x = D.x + Math.cos(a) * .9, y = D.y + Math.sin(a) * .7; if (L > .4) for (const s of [-1, 1]) { flat(); g.fillStyle = '#fffbe8'; g.beginPath(); g.ellipse(x + s * .26, -y, .17, .22 * L, 0, 0, TAU); g.fill(); g.fillStyle = '#1b1a42'; g.beginPath(); g.arc(x + s * .26 + .04, -y, .09 * L, 0, TAU); g.fill(); } };        // somebody in there
+    if (room && room.front) { Art.laundry.live(g, flat, room, clock, boost, who, odd.on && peek); return; }        // laundry.js: the new machines
     g.save(); flat(); g.beginPath(); g.arc(D.x, -D.y, D.r * .985, 0, TAU); g.clip(); const w = clock * 2.6 * boost;
     [['#e8788f', .82, 0], ['#f5d27a', .7, 1.5], ['#7cc4a6', .62, 2.9], ['#f3ecff', .74, 4.2], ['#7d92e0', .6, 5.3]].forEach(([c, r, p], i) => { const a = w + p, q = 1.5 + .35 * Math.sin(a * 2 + i), x = D.x + Math.cos(a) * q, y = -D.y + Math.sin(a) * q * .92; g.fillStyle = c; g.save(); g.translate(x, y); g.rotate(a * 1.7); g.beginPath(); g.ellipse(0, 0, r, r * .58, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(30,20,80,.2)'; g.beginPath(); g.ellipse(r * .2, r * .16, r * .6, r * .22, .4, 0, TAU); g.fill(); g.restore(); });
     g.restore(); if (who) who(D.x + Math.cos(w + .8) * 1.12, D.y - Math.sin(w + .8) * 1.08, -w * 1.2);
-    else if (odd.on) { const a = clock * 1.1, t = clock - odd.on, L = lidOf(t, 7), x = D.x + Math.cos(a) * .9, y = D.y + Math.sin(a) * .7; if (L > .4) for (const s of [-1, 1]) { flat(); g.fillStyle = '#fffbe8'; g.beginPath(); g.ellipse(x + s * .26, -y, .17, .22 * L, 0, 0, TAU); g.fill(); g.fillStyle = '#1b1a42'; g.beginPath(); g.arc(x + s * .26 + .04, -y, .09 * L, 0, TAU); g.fill(); } }
+    else if (odd.on) peek();
     flat(); g.fillStyle = 'rgba(255,255,255,.13)'; g.beginPath(); g.ellipse(D.x - .95, -D.y - 1.05, .5, 1.15, .7, 0, TAU); g.fill();
   }
 
@@ -1195,26 +1198,40 @@
     flat(); g.lineCap = 'round'; for (const [c, more, k] of BANDS) { g.strokeStyle = c; g.lineWidth = w * k + more; if (k < 1) g.setLineDash([.07, .07]); g.beginPath(); g.arc(SLING.x + x, -(SLING.y + y), r * .97, a - .62 * t, a + .62 * t); g.stroke(); g.setLineDash([]); }
   }
   const shade2 = (x, y, w) => { if (y > 5 || level && level.pad) return; g.globalAlpha = clamp(1 - y / 4.5, 0, 1) * .9; stamp(Art.shadow(), x + y * .12, -.02, 0, (w + .5) / 2 * (1 + y * .08), .8); g.globalAlpha = 1; };
-  /* 9.9, the Discount Aisle: the title stands in a painted supermarket (img/title-aisle.avif) instead of The Casting Couch. The picture fills the screen and is kept at the size of the screen, so it is scaled once and not sixty times a second.
+  /* The title stands in the shop (9.9), and since 10.5 the shop has been closed for seventy years: a bare wall in the evening sun and a counter (img/title-aisle.avif), after "Last Sale", the board the owner picked. The picture fills the screen and is kept at the size of the screen, so it is scaled once and not sixty times a second.
      Until it has loaded, or if it ever fails to, the room is drawn as before. Only the title: no level and no story sees any of this. */
-  const SHOP = new Image(); let shop = null; SHOP.src = 'img/title-aisle.avif';
+  const SHOP = new Image(), COUNTER = .853; let shop = null, tread = 0; SHOP.src = 'img/title-aisle.avif';          // COUNTER: how far down the picture the feet are; tread: how far down the screen that is
   const inShop = () => !!level && level.id === 'title' && screen !== 'scene' && SHOP.complete && SHOP.naturalWidth > 0;
   function shopfront() {
-    if (!shop || shop.width !== cv.width || shop.height !== cv.height) { shop = Art.canvas(cv.width, cv.height); const q = shop.getContext('2d'), k = Math.max(shop.width / SHOP.naturalWidth, shop.height / SHOP.naturalHeight), w = SHOP.naturalWidth * k, h = SHOP.naturalHeight * k; q.imageSmoothingQuality = 'high'; q.drawImage(SHOP, (shop.width - w) / 2, (shop.height - h) * .7, w, h); }
+    if (!shop || shop.width !== cv.width || shop.height !== cv.height) {
+      shop = Art.canvas(cv.width, cv.height); const q = shop.getContext('2d'), k = Math.max(shop.width / SHOP.naturalWidth, shop.height / SHOP.naturalHeight), w = SHOP.naturalWidth * k, h = SHOP.naturalHeight * k, y0 = (shop.height - h) * .7; q.imageSmoothingQuality = 'high'; q.drawImage(SHOP, (shop.width - w) / 2, y0, w, h);
+      tread = (y0 + h * COUNTER) / DPR; const u = ems() * DPR; let n = 7; const dice = () => (n = n * 16807 % 2147483647) / 2147483647;          // nobody has swept up here: a little fluff on the counter, always the same
+      for (const [x, y, r] of [[26, 1, 25], [205, 5, 16], [shop.width / u - 196, 3, 17], [shop.width / u - 24, 1, 21]]) for (let i = 0; i < 150; i++) { const a = -Math.PI * dice(), l = r * (.35 + .65 * dice()), sx = (dice() - .5) * r * 1.1, bend = (dice() - .5) * 7; q.strokeStyle = dice() < .5 ? `rgba(236,220,205,${.25 + .45 * dice()})` : `rgba(168,146,138,${.3 + .4 * dice()})`; q.lineWidth = (.5 + .5 * dice()) * u; q.beginPath(); q.moveTo((x + sx) * u, tread * DPR + y * u); q.quadraticCurveTo((x + sx + Math.cos(a) * l * .5 + bend) * u, tread * DPR + (y + Math.sin(a) * l * .3) * u, (x + sx + Math.cos(a) * l) * u, tread * DPR + (y + Math.sin(a) * l * .55) * u); q.stroke(); }
+    }
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(shop, 0, 0); flat();
   }
-  /* Who stands in it: the same bunnies and robots as ever, alive as ever (they hop, blink, wear what they were given, their nightcaps too), but each at a spot and a size of its own, big in front and small down the aisle, so that nobody is behind a button or the sticker.
-     [who, how far from the left (robots: from the right), how far above the bottom edge the feet are, how many pixels to a unit], all for a screen 412 high; it grows with the menus */
-  const TROOP = [['achoo', 352, 82, 32], ['zip', 303, 76, 40], ['shimmer', 251, 68, 50], ['tacky', 100, 88, 54], ['clod', 50, 18, 76]], MOB = [['mini', 352, 82, 34], ['hover', 300, 80, 36], ['max', 246, 66, 40], ['mini', 180, 34, 84], ['sweeper', 78, 14, 94]], HERO = [164, 22, 63], BALL = [150, 22, 50];          // the Great Hairy Ball is so big that he stands a little farther back
-  function troop() {
-    const u = (parseFloat(stage.style.fontSize) || 16) / 16, kept = [ox, oy, S, K], low = $('more').hidden ? 14 : 0, on = (x, up, s, f) => { S = s * u; K = DPR * S; ox = x * u; oy = H - up * u; f(); };
-    const cast = [...TROOP.map(([k, x, up, s], i) => [up, () => on(x, up - (up > 60 ? low : 0), s, () => { const R = BUNNY[k].r, h = hops[i] || { y: 0 }; stamp(Art.shadow(), 0, -.02, 0, R * 1.3 * (1 - h.y * .5), .8); bunny(k, 0, R * .97 + h.y, 0, wink(i + 3) ? 'blink' : 'calm', { vy: h.y > 0 ? 3 : 0, sq: h.y > 0 ? 1.05 : 1 + Math.sin(clock * 2.6 + i) * .015, i }); })]),
-      ...MOB.map(([k, x, up, s], i) => [up, () => on(W / u - x, up - (up > 60 ? low : 0), s, () => { const b = BOT[k], fly = k === 'hover' ? .5 + Math.sin(clock * 2 + i) * .08 : 0; stamp(Art.shadow(), 0, -.02, 0, (b.w + .4) / 2, .8); bot(k, 0, b.h / 2 + fly, 0, wink(i + 7) ? 'blink' : Math.sin(clock * .9 + i * 1.7) > .72 ? 'look' : 'mad'); })]),
-      [HERO[1], () => on(...(sim.loaded === 'pom' ? BALL : HERO), () => { const k = sim.loaded, r = k ? BUNNY[k].r : .3; ox -= SLING.x * S; stamp(Art.shadow(), SLING.x, -.02, 0, .95, .8); strap(0, 0, r, -1); stamp(Art.launcher(save.wear.launcher), SLING.x, 1.98, 0); strap(0, 0, r, 1); if (k) bunny(k, SLING.x, SLING.y, 0, wink(1) ? 'blink' : 'calm', { sq: 1 + Math.sin(clock * 2.2) * .012, i: 8 }); })]];
-    cast.sort((a, b) => b[0] - a[0]).forEach(c => c[1]()); [ox, oy, S, K] = kept;
+  const ems = () => (parseFloat(stage.style.fontSize) || 16) / 16;
+  /* Who stands on the counter: one bunny on the left and one robot on the right, big, and as alive as ever (they hop, blink, wear what they were given, their nightcaps too). Fluffer and Little Prick have the place most of the time. Every so often one of them goes off for a while and somebody else comes by: the other bunnies and the launcher on the left, the other robots on the right.
+     [who, how many pixels to a unit], for a screen 412 high; it grows with the menus. SPOT: how far from the edge they stand. STAY, VISIT, WALK: how many seconds the first one stays, a guest stays, and coming or going takes */
+  const LEFT = [['fluff', 124], ['clod', 104], ['launcher', 52], ['tacky', 128], ['zip', 136], ['achoo', 124], ['shimmer', 126]], RIGHT = [['mini', 162], ['sweeper', 112], ['max', 86], ['hover', 122]], BALL = 58, SPOT = [112, 108], STAY = 15, VISIT = 9, WALK = 1.5; let came = 0;          // came: when the title was opened
+  /* who is on that side after t seconds, and how far off he is: 0 in his place, 1 behind the edge */
+  function turnOf(side, t) {
+    const cast = side ? RIGHT : LEFT, all = STAY + VISIT, t1 = t - (side ? all / 2 : 0); if (calm || t1 < 0) return [cast[0], 0, 0]; const n = Math.floor(t1 / all), u = t1 % all, first = u < STAY, v = first ? u : u - STAY, l = first ? STAY : VISIT;
+    return [first ? cast[0] : cast[1 + n % (cast.length - 1)], v < WALK && (n || !first) ? 1 - v / WALK : v > l - WALK ? (v - l + WALK) / WALK : 0, v < WALK ? -1 : 1];
   }
-  /* who, the middle of him, how wide and how tall without the ears, in pixels: for tools/t_aisle.js */
-  function troopAt() { if (!inShop() || screen !== 'title') return []; const u = (parseFloat(stage.style.fontSize) || 16) / 16, low = $('more').hidden ? 14 : 0, at = (k, x, up, s, r, h, mid) => [k, x * u, H - (up - (up > 60 ? low : 0)) * u - mid * s * u, r * s * u, h * s * u], [hx, hu, hs] = sim.loaded === 'pom' ? BALL : HERO, hr = BUNNY[sim.loaded || 'fluff'].r; return [...TROOP.map(([k, x, up, s]) => at(k, x, up, s, BUNNY[k].r * 2, BUNNY[k].r * 2, BUNNY[k].r)), ...MOB.map(([k, x, up, s]) => at(k, W / u - x, up, s, BOT[k].w, BOT[k].h, BOT[k].h / 2 + (k === 'hover' ? .5 : 0))), at('launcher', hx, hu, hs, hr * 2, hr * 2, SLING.y)]; }
+  function troop() {
+    const u = ems(), kept = [ox, oy, S, K];
+    for (const side of [0, 1]) {
+      const [[k, s0], off, way] = turnOf(side, clock - came), pom = !side && sim.loaded === 'pom', s = (pom && k === 'fluff' ? BALL : pom && k === 'launcher' ? 38 : s0) * u, ease = off * off * (3 - 2 * off), x = SPOT[side] * u - ease * 240 * u; S = s; K = DPR * S; ox = side ? W - x : x; oy = tread;
+      if (side) { const b = BOT[k], fly = k === 'hover' ? .22 + Math.sin(clock * 2) * .06 : 0; stamp(Art.shadow(), 0, -.02, 0, (b.w + .4) / 2, .55); bot(k, 0, b.h / 2 + fly, off ? Math.sin(clock * 23) * .012 : 0, wink(7) ? 'blink' : Math.sin(clock * .9) > .72 ? 'look' : 'mad'); continue; }
+      const h = off ? { y: Math.abs(Math.sin(off * Math.PI * 3)) * .4 } : hops[0] || { y: 0 };
+      if (k === 'launcher') { const kk = sim.loaded, r = kk ? BUNNY[kk].r : .3; ox -= SLING.x * S; if (off) oy -= h.y * S * .3; stamp(Art.shadow(), SLING.x, -.02, 0, .95, .8); strap(0, 0, r, -1); stamp(Art.launcher(save.wear.launcher), SLING.x, 1.98, 0); strap(0, 0, r, 1); if (kk) bunny(kk, SLING.x, SLING.y, 0, wink(1) ? 'blink' : 'calm', { sq: 1 + Math.sin(clock * 2.2) * .012, i: 8 }); continue; }
+      const kk = pom && k === 'fluff' ? 'pom' : k, R = BUNNY[kk].r; stamp(Art.shadow(), 0, -.02, 0, R * 1.3 * (1 - h.y * .5), .55); bunny(kk, 0, R * .97 + h.y, off ? way * (side ? 1 : -1) * Math.cos(off * Math.PI * 3) * .05 : 0, wink(3) ? 'blink' : 'calm', { vy: h.y > 0 ? 3 : 0, sq: h.y > 0 ? 1.05 : 1 + Math.sin(clock * 2.6) * .015, i: 0 });
+    }
+    [ox, oy, S, K] = kept;
+  }
+  /* who, the middle of him, how wide and how tall without the ears, in pixels, after t seconds (or now): for tools/t_aisle.js */
+  function troopAt(t) { if (!inShop() || screen !== 'title') return []; const u = ems(); return [0, 1].map(side => { const [[k, s0], off] = turnOf(side, t === undefined ? clock - came : t), pom = !side && sim.loaded === 'pom', r = BUNNY[sim.loaded || 'fluff'].r * 2, s = (pom && k === 'fluff' ? BALL : pom && k === 'launcher' ? 38 : s0) * u, x = SPOT[side] * u - off * off * (3 - 2 * off) * 240 * u, [w, h, mid] = side ? [BOT[k].w, BOT[k].h, BOT[k].h / 2 + (k === 'hover' ? .22 : 0)] : k === 'launcher' ? [r, r, SLING.y] : pom && k === 'fluff' ? [r, r, r / 2] : [BUNNY[k].r * 2, BUNNY[k].r * 2, BUNNY[k].r]; return [k, side ? W - x : x, tread - mid * s, w * s, h * s, off]; }); }
   function setView() {
     S = cam.s; K = DPR * S; const j = jolted();
     ox = W / 2 - cam.x * S + Math.sin(clock * 71) * j * S * .5;
@@ -1512,17 +1529,17 @@
   const FORKS = { fork: ['Fork me', 0], twig: ['Small wood', 5], wrench: ['Tiny tool', 10], canes: ['Stripper poles', 12], antenna: ['The Rabbit', 15], tuning: ['Vibrator', 20], brushes: ['Shared toothbrush', 0, 2], mics: ['Hot mics', 0, 3], rake: ['Garden hoe', 0, 4], whisk: ['Meat beater', 0, 5], ...Rectall.FORKS, ...PC.forks, poles: ['Ski poles', 0, Sim.LODGE.camp] };
 
   let sign = null;
-  /* 9.9: the name is printed on a red burst now, three times over: plain, in gold and in all the colors. The fluffy letters of before still stand in if a picture fails to load */
+  /* 9.9: the name is printed on a red burst, since 10.5 on an old enamel sign, three times over: plain, in gold and in all the colors. The fluffy letters of before still stand in if a picture fails to load */
   const SIGNS = ['plain', 'gold', 'rainbow'].map(n => { const i = new Image(); i.src = `img/logo-${n}.avif`; return i; });
   function frontDoor() {
     const gold = crowned() ? 2 : golden() ? 1 : 0; if (sign === gold) return; sign = gold; const h = $('logo'), i = SIGNS[gold];
     const print = () => { if (sign !== gold) return; h.width = i.naturalWidth; h.height = i.naturalHeight; h.getContext('2d').drawImage(i, 0, 0); };
     const knit = () => { if (sign !== gold) return; const l = Art.logo('DUST-UP', 190), q = (h.width = l.width, h.height = l.height, h.getContext('2d')); q.drawImage(l, 0, 0); if (gold === 2) Art.rainbow(q, l.width, l.height); else if (gold) Art.gild(q, l.width, l.height); };
-    if (i.complete) { if (i.naturalWidth) print(); else knit(); } else { h.width = 1400; h.height = 354; i.addEventListener('load', print, { once: true }); i.addEventListener('error', knit, { once: true }); }
+    if (i.complete) { if (i.naturalWidth) print(); else knit(); } else { h.width = 1400; h.height = 548; i.addEventListener('load', print, { once: true }); i.addEventListener('error', knit, { once: true }); }
     $('title').querySelector('p').textContent = ['Filthy bunnies against the robots that suck', 'Filthy bunnies, unwashed and undefeated', 'Filthy bunnies, in every room, in every hole'][gold];
   }
   function title() {
-    show('title'); frontDoor(); mode = 'one'; if (!level || level.id !== 'title') begin(Levels.build(Levels.title, 0), 0, { still: true }); sim.loaded = golden() ? 'pom' : level.q[0]; Sound.song(THEME); Sound.room(null); Sound.duck(false); const any = Object.keys(save.best).length > 0;
+    show('title'); frontDoor(); came = clock; mode = 'one'; if (!level || level.id !== 'title') begin(Levels.build(Levels.title, 0), 0, { still: true }); sim.loaded = golden() ? 'pom' : level.q[0]; Sound.song(THEME); Sound.room(null); Sound.duck(false); const any = Object.keys(save.best).length > 0;
     $('bPlay').querySelector('span').textContent = any ? 'Keep it up' : 'Get it on'; $('more').hidden = !any && !opt.openall; $('more').querySelector('[data-go=levels]').classList.toggle('fresh', any && !save.seen.camps); marks();
   }
   let tab = 0, part = 'one', waiting = 0;
@@ -1540,6 +1557,8 @@
   function party(q) {
     story(q.n, () => { part = q.two ? 'two' : 'one'; map(q.w); const name = Shows.FIG[roomFor({ world: q.w })][0]; setTimeout(() => { if (screen === 'map') toast(q.what === 'pom' ? `<img src="${pic('pom')}" alt=""><span><b>${q.two ? 'Now they glow, like a rash' : 'The balls are staying up'}</b>Look for them in every level here.</span>` : `${svg('star')}<span><b>${name}</b>${q.two ? 'Wide awake, in every level here.' : 'It shines over every level here now.'}</span>`); }, 500); });
   }
+  /* 10.6: what is drawn on the label of each place, in the order of Levels.WORLDS: img/places/<name>.avif. A new place needs a name here and a picture there; without one its label stays as it is */
+  const SKETCH = 'couch syrup trunk washer sockdrawer moon can belt sock chest duck ship clam helmet cereal saddle reel wheel grill eggplant stump compost list symbols pickle fridge salon passport lamp minecart blimp pipe teacup mailbox skis keys lavalamp cocktail cabinet tv shed mold gloves suitcases coats'.split(' ');
   function map(w) {
     if (window.Lodge5) Lodge5.news({ root, keep, toast, pic, here: () => screen === 'map' });
     show('map'); mode = 'one'; if (!sim) begin(Levels.build(Levels.title, 0), 0, { still: true });          // after a story there is no level left to show behind the menu
@@ -1548,7 +1567,7 @@
     const count = (icon, [n, of], what) => of ? `<em class="${n === of ? 'full' : ''}" aria-label="${n} of ${of} ${what}">${icon}${n}<small>/${of}</small></em>` : '', counts = T => count(`<img src="${pic('pom')}" alt="">`, T.pom, 'hairy balls') + count(svg('star'), T.star, 'stars') + count(`<img src="${pic(thing)}" alt="">`, T.sock, word);
     $('bCamp').querySelector('b').textContent = C.name; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === part));
     $('totals').innerHTML = counts(tally(IDS[half])) + `<i>${svg('cup')}</i>`; { const T = tally(IDS[half]); $('totals').setAttribute('aria-label', `Trophy shelf. ${T.pom[0]} of ${T.pom[1]} hairy balls, ${T.star[0]} of ${T.star[1]} stars, ${T.sock[0]} of ${T.sock[1]} ${word}`); }
-    $('worlds').innerHTML = WORLDS.map((o, i) => { if (camp({ world: i }) !== half) return ''; const l = ids(i), first = all.indexOf(l[0]), ok = i === 4 || o.bonus13 ? l.some(d => open(all.indexOf(d))) : open(first); return `<button data-w="${i}" class="w${i}" aria-pressed="${i === tab}"><b>${o.name}</b><span>${!ok ? o.bonus13 ? 'Win something first' : i === 4 ? 'Find the crusty socks' : 'Beat off level 10 above to open' : part === 'two' ? count(`<img src="${pic('pom')}" alt="">`, sweep(i, 'pom', 1), 'Round 2 hairy balls') + count(svg('star'), sweep(i, 'star', 1), 'Round 2 stars') : counts(tally(l.map(d => d.id)))}</span>${l.some(d => isNew(d, part === 'two')) ? '<i>New</i>' : ''}</button>`; }).join('');
+    $('worlds').innerHTML = WORLDS.map((o, i) => { if (camp({ world: i }) !== half) return ''; const l = ids(i), first = all.indexOf(l[0]), ok = i === 4 || o.bonus13 ? l.some(d => open(all.indexOf(d))) : open(first); return `<button data-w="${i}" class="w${i}${o.name.length > 21 ? ' longer' : o.name.length > 17 ? ' long' : ''}" aria-pressed="${i === tab}"><b>${o.name}</b><span>${!ok ? o.bonus13 ? 'Win something first' : i === 4 ? 'Find the crusty socks' : 'Beat off level 10 above to open' : part === 'two' ? count(`<img src="${pic('pom')}" alt="">`, sweep(i, 'pom', 1), 'Round 2 hairy balls') + count(svg('star'), sweep(i, 'star', 1), 'Round 2 stars') : counts(tally(l.map(d => d.id)))}</span>${SKETCH[i] ? `<img class="sketch" alt="" src="img/places/${SKETCH[i]}.avif">` : ''}${l.some(d => isNew(d, part === 'two')) ? '<i>New</i>' : ''}</button>`; }).join('');
     const L = $('levels'); L.className = 'w' + tab + (part === 'two' ? ' two' : '') + (ids(tab).length > 10 ? ' many' : ''); const chief = all.find(d => d.world === tab && d.boss);
     L.innerHTML = part === 'two' && WORLDS[tab].bonus13 ? '<p class="none">There is no Round 2 in here. Once was enough for everybody.</p>' : part === 'two' && !roomWon(tab) && !opt.openall ? `<p class="none">Beat level ${place(all.indexOf(chief))} (${chief.name}) to unlock Round 2 here. Every level you clear comes back bigger, harder and wearing protection.</p>` : part !== 'one' && !ids(tab).some(d => save.best[d.id]) && !opt.openall ? `<p class="none">Clear a bonus level to unlock its second round here.</p>` : all.map((d, i) => {
       if (d.world !== tab || d.bonus13 && part === 'two') return ''; const won = !!save.best[d.id], o = part === 'one' ? open(i) : won || !!save.best[key(d)] || !!opt.openall, gag = !!opt.gagall && !!Macabre.at[d.id], b = save.best[key(d)], now = part === 'one' && tab !== 4 && !b && i === frontier(half), need = d.world === 4 && !o && part === 'one' && !d.bonus13, want13 = d.bonus13 && !o ? Bonus13.wants(d, { save, tally, sweep, IDS, WORLDS, CAMPS, pic }) : '';
@@ -1568,14 +1587,14 @@
   const EASE = ['An extra bunny, limp robots, a longer line. For the stupid.', 'Standard robots, lineup and aiming line. Missionary.', 'Harder robots, a shorter line and no previews. Raw.'];
   function settings() {
     if (screen === 'play') paused = true; else tune(1); const poms = p => Object.values(p.best).reduce((t, b) => t + (b.t || 0), 0);
-    ask(`${top('Settings')}<div class="cols"><div><h3>Players</h3><div class="who">${[0, 1, 2].map(i => { const p = root.players[i]; return i > root.players.length ? '<span></span>' : `<button data-go="who" data-n="${i}" aria-pressed="${i === root.who}">${p ? `<b></b>${poms(p)} balls` : '<b>+</b>Fresh meat'}</button>`; }).join('')}</div><div class="opt"><span>Name</span><input id="nm" maxlength="12" aria-label="Player name" autocomplete="off"></div>
+    ask(`${top('Settings')}<div class="cols"><div><h3>Players</h3><div class="who">${[0, 1, 2].map(i => { const p = root.players[i]; return i > root.players.length ? '<span></span>' : `<button data-go="who" data-n="${i}" aria-pressed="${i === root.who}">${p ? `<b></b>${poms(p)} balls` : '<b class="plus">+</b>Fresh meat'}</button>`; }).join('')}</div><div class="opt"><span>Name</span><input id="nm" maxlength="12" aria-label="Player name" autocomplete="off"></div>
       <h3>How hard?</h3>${seg('diff', ['Soft', 'Semi', 'Hard'], save.diff)}<div class="opt"><small>${EASE[save.diff]}${screen === 'play' ? ' Changes apply on your next try.' : ''}</small></div><h3>Progress</h3><button class="link" data-go="move">Transfer progress</button> &nbsp; <button class="link" data-go="over">Start over</button>${Girls.link()}<div class="opt note"><small>Saved on this ${app ? 'phone' : 'device'} as you play. <button class="g-ver" data-seven>Dust-Up ${VERSION}.</button></small></div></div>
       <div><h3>Sound and controls</h3><div class="opt"><span>Music</span>${pips('music')}</div><div class="opt"><span>Sound</span>${pips('sfx')}</div><div class="opt"><span>Game speed</span>${seg('pace', ['Tantric', 'Normal', 'Quickie'], opt.pace)}</div><div class="opt"><span>Aiming line</span>${seg('line', ['Stubby', 'Average', 'Hung'], opt.line)}</div><div class="opt"><span>Screen shake</span>${seg('shake', ['Off', 'A little', 'Full'], opt.shake)}</div><div class="opt"><span>Vibrator</span>${seg('buzz', ['Off', 'On'], opt.buzz ? 1 : 0)}</div><div class="opt"><span>Nagging and hints</span>${seg('tips', ['Off', 'On'], opt.tips ? 1 : 0)}</div>${Girls.rows(seg)}</div></div>`, 'wide');
     card.querySelectorAll('[data-go=who] b').forEach((b, i) => { if (root.players[i]) b.textContent = nameOf(root.players[i], i); }); const nm = $('nm'); nm.value = save.name; nm.placeholder = nameOf(blank(), root.who); nm.oninput = () => { save.name = nm.value.trim(); keep(); const b = card.querySelector(`[data-go=who][data-n="${root.who}"] b`); if (b) b.textContent = nameOf(save, root.who); };
   }
   /* the developer options for the levels (9.0). They sit on the card of girls.js, above the pin-ups. refresh: the menu behind the card shows the change at once */
   const refresh = () => { if (screen === 'map') map(tab); else if (screen === 'title') title(); if (screen === 'map' || screen === 'title') tune(1); };
-  const devRows = () => `<h3>Levels</h3><div class="opt"><span>Unlock every level</span>${seg('openall', ['Off', 'On'], opt.openall ? 1 : 0)}</div><div class="opt"><span>Cutaways every time</span>${seg('gagall', ['Off', 'On'], opt.gagall ? 1 : 0)}</div><p class="g-note"><em class="cutmark">${svg('clap')}</em>marks the levels that have one, on the map</p>`;
+  const devRows = () => `<h3>Levels</h3><div class="opt"><span>Unlock every level</span>${seg('openall', ['Off', 'On'], opt.openall ? 1 : 0)}</div><div class="opt"><span>Cutaways every time</span>${seg('gagall', ['Off', 'On'], opt.gagall ? 1 : 0)}</div><p class="g-note"><em class="cutmark">${svg('clap')}</em>marks the levels that have one, on the map</p><div class="opt"><span>Bonus level pop-up</span><button class="btn soft tiny" data-go="pop">Show me one</button></div>`;
   function choose(k, v) {
     if (k === 'diff') save.diff = v; else opt[k] = v; keep(); if (k === 'openall' || k === 'gagall') { refresh(); Girls.card(); return; } if (k === 'music' || k === 'sfx') Sound.set(k, v); if (k === 'buzz') buzz(30); marks(); if (Girls.chose(k)) return; const y = card.scrollTop; settings(); card.scrollTop = y;
   }
@@ -1728,13 +1747,13 @@
     sim = s; rep = null; close(); $('hud').hidden = false; fx = { rewound: 1 }; eggd = {}; for (const e of s.log) if (e[0] === 'E') eggd[e[2]] = 1; parts = []; Puke.clear(); trail = old = trail2 = null; aim = null; ended = 0; focus = null; view = null; acc = 0; slow = 1; slowT = 0; faces.clear(); loadT = -9; stay.t = -9; hops = sim.queue.map(() => ({ t: rand(.5, 4), y: 0 })); $('bRew').hidden = true; Sound.duck(false); Sound.go('stretch', 1); Sound.go('swing'); say(SLING.x + 3, 5, 'Pulled out!', .9, '#ff9ad0'); snapCam();
   }
   function back() {                                                    // the Back gesture on Android, or Escape
-    if (Girls.back()) return true;
+    if (Girls.back() || Bonus13.back()) return true;
     if (Macabre.active) { Macabre.stop(); return true; }
     if (screen === 'scene') { endTale(); return true; } if (screen === 'demo') { learned(); return true; } if (screen === 'replay') { unwatch(); return true; }
     if (screen === 'play') { if (!shade.hidden) { const m = card.querySelector('[data-go="resume"],[data-go="paused"],[data-go="shut"],.main[data-go="settings"]'); if (m) m.click(); else press.map(); } else pause(); return true; }
     if (!shade.hidden) { const m = card.querySelector('.main[data-go="settings"]'); if (m) m.click(); else { close(); tune(); } return true; } if (screen === 'map') { camps(); return true; } if (screen === 'camps') { title(); return true; } return false;
   }
-  window.dustBack = back; window.dustHide = () => { if (!Girls.active) pause(); Sound.sleep(); }; window.dustShow = () => Sound.wake();
+  window.dustBack = back; window.dustHide = () => { if (!Girls.active && !Bonus13.up) pause(); Sound.sleep(); }; window.dustShow = () => Sound.wake();
 
   function whole() {                                                   // in a browser on a phone, fill the screen and lie sideways when allowed
     if (app || !matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; const d = document.documentElement; if (!d.requestFullscreen) return;
@@ -1745,7 +1764,7 @@
     gift: () => redo({ gift: 1 }), takeback: takeBack, levels: () => camps(), camps, title, settings, secrets, daily, dress, shut: () => { if (screen === 'play') { if (sim.over) results(sim.over === 'win'); else pauseCard(); } else { close(); tune(); if (screen === 'map') comeAndSee(); } },
     who: b => who(+b.dataset.n), move: () => moveCard(), copy, paste, fetch: fetch1, over: overCard, wipe: () => { const name = save.name; root.players[root.who] = save = { ...blank(), name }; keep(); spareCopy(JSON.stringify(root)); title(); }, rack: b => { rack = b.dataset.k; dress(); }, model: b => { model = b.dataset.k; Sound.go('say', model, 'hm'); dress(); }, wear: b => wear(b.dataset.k),
     today: playDaily,
-    dev: () => Girls.card(), bring: b => Girls.bring(b.dataset.k), undev: () => { opt.openall = opt.gagall = 0; Girls.undev(); refresh(); settings(); },
+    pop: () => { close(); if (screen !== 'play') tune(); Bonus13.sample(); }, dev: () => Girls.card(), bring: b => Girls.bring(b.dataset.k), undev: () => { opt.openall = opt.gagall = 0; Girls.undev(); refresh(); settings(); },
     shelf, prize: () => { const p = due(); if (p) prize(p); else map(); }, party: () => { const q = showDue(level.world) || anyShow(); if (q) party(q); else map(level.world); }, encore: b => { const n = +b.dataset.n, w = tab, from = screen === 'map' && shade.hidden; story(n, () => { map(w); if (!from) shelf(); }); }, deco: () => { save.deco = save.deco ? 0 : 1; keep(); shelf(); Sound.go(save.deco ? 'glow' : 'tick'); }, rewatch: b => { const p = PRIZES[+b.dataset.n], w = tab; story(p.tale, () => { map(w); shelf(); }); }, trypom: b => { const i = +b.dataset.n; close(); play(DEFS.findIndex(d => by(i >> 1) ? d.id === by(i >> 1).boss : d.id === ['c10', 'p10', 'd10', 'q10', 'o10', 'i10', 'tr10'][i >> 1])); setTimeout(callPom, 1500); },
     look: b => { const k = b.dataset.k, v = b.dataset.v; save[k] = v === undefined ? save[k] ? 0 : 1 : +v; keep(); if (v === undefined) shelf(); else { close(); comeAndSee(); } if (save[k]) Sound.go('glow'); else Sound.go('tick'); },
     learned, watch, unwatch, guide, paused: pauseCard, show: b => showOff(b.dataset.k), skipGag: () => Macabre.stop(), ending: () => { const c = camp(level); story(CAMPS[c].end, () => map(lastPlace(c))); }, skipTale: endTale
@@ -1765,6 +1784,12 @@
   /* the pin-up breaks (girls.js). busy: in the middle of something she must not barge in on, so she waits for the end of it (the hairy balls popping up on the winning card, too). resume: a moment of stillness before the level moves on, as after a gag, and whatever wanted to be said meanwhile */
   Girls.init({ stage, opt: () => opt, keep, sound: Sound, buzz, calm, ask, top, seg, more: devRows, freeze: clearTouch, resume: () => { girlT = performance.now(); if (screen === 'play') thaw = .8; for (const f of untold.splice(0)) f(); }, busy: () => !!(clash() || aim || fingers.size || Macabre.active || wake || earlyPower || screen === 'play' && ended && shade.hidden || !shade.hidden && card.querySelector('.tufts.big .lit:not(.pop)') || $('toast').classList.contains('go') || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) });
 
+  /* 10.2: the pop-up for a bonus level that has opened (bonus_pop.js). busy: not the moment. wait: how long it has to have been a good moment (on the map the big shows go first, comeAndSee; on the winning card the star has to have landed). mid: in the middle of a level, which goes on afterwards */
+  Bonus13.init({ stage, keep, calm, buzz, pic, camps: CAMPS, save: () => save, world: () => ({ save, tally, sweep, IDS }), freeze: () => { clearTouch(); const t = $('toast'); if (t.classList.contains('go')) { const h = t.innerHTML; t.classList.remove('go'); untold.push(() => toast(h)); } }, mid: () => screen === 'play' && shade.hidden, wait: () => screen === 'map' ? 1.1 : shade.hidden ? .45 : .9,
+    crowd: () => { const L = Object.keys(NAME).filter(k => k !== 'fluff' && met(k)); return ['fluff', ...[0, 1].map(() => L.length ? L.splice(Math.random() * L.length | 0, 1)[0] : 'fluff')]; },
+    busy: () => !!(Girls.active || screen !== 'play' && screen !== 'map' || aim || fingers.size || Macabre.active || wake || earlyPower || (screen === 'map' ? !shade.hidden : shade.hidden ? !sim || paused || intro > 0 || sim.over || poised() : !/\b(win|lose)\b/.test(card.className) || card.querySelector('.tufts.big .lit:not(.pop)')) || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)),
+    play: i => { clearTouch(); part = 'one'; play(i, { mode: 'one' }); }, resume: gone => { if (!gone) { if (screen === 'play' && shade.hidden) { thaw = .8; Sound.duck(false); } else if (screen !== 'play') Sound.duck(false); } for (const f of untold.splice(0)) f(); } });
+
   /* 9.0: stress vomit (puke.js). waiting: somebody is on the launcher, nothing is in the air, and the player is thinking. stare: whoever is near takes a good look */
   Puke.init({ get sim() { return sim; }, get level() { return level; }, get clock() { return clock; }, get flatFloor() { return flatFloor(); }, g, stamp: (...a) => stamp(...a), flat, add, say, buzz,
     waiting: () => screen === 'play' && !paused && !!sim && !sim.over && sim.winT < 0 && !!sim.loaded && sim.loaded !== 'pom' && !sim.bunnies.length && !aim && !fast && intro <= 0 && idle < 38 && clock - loadT > .6 && !Macabre.active, over: () => screen !== 'play' || !sim || !!sim.over,
@@ -1783,7 +1808,8 @@
   Promise.all([set.catch(() => {}), cloth, paper]).then(() => {
     Sound.set('music', opt.music); Sound.set('sfx', opt.sfx); marks();
     layout(); const h = $('logo');
-    let pats = 0; h.addEventListener('click', () => { if (screen !== 'title') return; Sound.start(); Sound.go('hit', 'fluff', 12); for (let i = 0; i < 10; i++) add({ k: 'puff', x: base.x + rand(-6, 6), y: rand(7, 9), vx: rand(-2, 2), vy: rand(-1, 2), r: rand(.2, .4), gr: .5, t: 0, life: rand(.6, 1.3), c: ['#f4eef8', '#b9adc6', '#ffffff'][i % 3], drag: 2 }); if (++pats === 5) { pats = 0; Sound.go('say', 'fluff', 'yay'); for (let i = 0; i < 46; i++) add({ k: 'puff', x: base.x + rand(-8, 8), y: rand(6.5, 9.5), vx: rand(-6, 6), vy: rand(-2, 6), r: rand(.2, .6), gr: .8, t: 0, life: rand(.8, 1.8), c: ['#f4eef8', '#ffb443', '#ffffff'][i % 3], drag: 2 }); secret('logo'); } });
+    let pats = 0; const rim = (x, y) => { if (!inShop()) return { x, y }; const u = ems() * 16, a = rand(0, TAU); return { x: cam.x + ((document.body.classList.contains('slim') ? .44 : .494) * W - W / 2 + Math.cos(a) * 17.6 * u) / cam.s, y: cam.y + (base.g - .306 * H - Math.sin(a) * 6.8 * u) / cam.s }; };          // 10.5: the sign is a solid board now, so the dust flies out from behind its edge
+    h.addEventListener('click', () => { if (screen !== 'title') return; Sound.start(); Sound.go('hit', 'fluff', 12); for (let i = 0; i < 10; i++) add({ k: 'puff', ...rim(base.x + rand(-6, 6), rand(7, 9)), vx: rand(-2, 2), vy: rand(-1, 2), r: rand(.2, .4), gr: .5, t: 0, life: rand(.6, 1.3), c: ['#f4eef8', '#b9adc6', '#ffffff'][i % 3], drag: 2 }); if (++pats === 5) { pats = 0; Sound.go('say', 'fluff', 'yay'); for (let i = 0; i < 46; i++) add({ k: 'puff', ...rim(base.x + rand(-8, 8), rand(6.5, 9.5)), vx: rand(-6, 6), vy: rand(-2, 6), r: rand(.2, .6), gr: .8, t: 0, life: rand(.8, 1.8), c: ['#f4eef8', '#ffb443', '#ffffff'][i % 3], drag: 2 }); secret('logo'); } });
     title(); document.body.classList.add('ready');
     /* 8.4: inside the Android app a page may make sound without waiting for a touch (the app says so itself, with loud()), so the theme song is there with the title and not only after the first tap.
        A browser does not allow that, and there the first touch still starts it, as it always has. */

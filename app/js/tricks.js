@@ -392,7 +392,7 @@
   Object.assign(GOALS, {
     skip: { ok: (s, n) => (s.stat.skips || 0) >= n, say: n => n === 1 ? 'Skip a bunny off the water and win' : `Skip one bunny ${['', '', 'twice', 'three times', 'four times'][n]} and win` },
     dunk: { ok: (s, n) => (s.stat.dunked || 0) >= n, say: n => `Get ${['', 'a robot', 'two robots', 'three robots', 'four robots'][n]} wet and win` },
-    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the tap', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer', cloud: 'Win without making it rain', poles: 'Win without flipping the magnets', cannon: 'Win without firing the cannon', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
+    hands: { ok: s => !s.stat.pressed, say: (n, lv) => { const T = { faucet: 'Win without touching the faucet', pause: 'Win without pressing Pause', buzzer: 'Win without touching the buzzer', cloud: 'Win without making it rain', poles: 'Win without flipping the magnets', cannon: 'Win without firing the cannon', ignite: 'Win without pressing the button' }, o = lv && lv.items.find(q => T[q.style]); return o ? T[o.style] : 'Win without pressing the button'; } },
     caught: { ok: s => !!s.stat.caught, say: () => 'Nail a robot while time is stopped' },
     fallow: { ok: s => !s.stat.grown, say: () => 'Win without growing a thing' },
     harvest: { ok: (s, n) => (s.stat.grown || 0) >= n, say: n => `Sprout ${['', 'a seed', 'two seeds', 'three seeds', 'four seeds'][n]} and win` },

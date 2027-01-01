@@ -20,7 +20,7 @@
     /* 1 to 4: comic books */
     mac_01: { font: '37px Creepster', fill: '#ffe45c', edge: INK, ew: 8, lead: 1.12, wide: .78 },                                              // horror comic: dripping yellow
     mac_02: { font: '26px "Black Ops One"', caps: true, fill: '#f1e6c4', box: { fill: 'rgba(24,17,10,.86)', edge: '#b9973f', w: 2.5, r: 3 }, at: 'bl', wide: .62, lead: 1.25 },      // war comic: a stenciled plate
-    mac_03: { font: '31px Bangers', fill: '#111111', box: { fill: '#ffe14a', edge: '#111111', w: 4.5, drop: 'rgba(0,0,0,.55)' }, at: 'bl', wide: .6, tilt: -1.2, lead: 1.15, panels: { 5: { at: 'tl' }, 6: { at: 'tr' } } },      // pop art: the yellow box
+    mac_03: { font: '31px Bangers', fill: '#111111', box: { fill: '#ffe14a', edge: '#111111', w: 4.5, drop: 'rgba(0,0,0,.55)' }, at: 'bl', wide: .6, tilt: -1.2, lead: 1.15, panels: { 5: { at: 'tl', wide: .4 }, 6: { at: 'tr' } } },      // pop art: the yellow box
     mac_04: { font: '28px "Permanent Marker"', fill: '#ffffff', box: { fill: '#111111', edge: '#ffffff', w: 3, r: 6, drop: 'rgba(0,0,0,.45)' }, tilt: -1.6, wide: .66, panels: { 4: { at: 'b', dy: -146 } } },      // hot-rod monsters: a sticker, in marker
 
     /* 5 to 8: noir */
@@ -32,19 +32,19 @@
     /* 9 to 12: the game's own, each in its way */
     mac_09: { font: '35px "Gochi Hand"', fill: '#22307a', box: { fill: '#fffdf0', edge: '#c8c0a4', w: 1.5, r: 2, drop: 'rgba(60,40,10,.22)' }, tilt: -1.3, wide: .66, panels: { 7: { at: 'tl', wide: .5 } } },      // a child wrote it, in ballpoint, on a strip of paper
     mac_10: { font: '600 27px Fredoka', fill: '#ffffff', box: { fill: '#ff3d86', edge: '#ffffff', w: 3, r: 24 }, at: 'bl', wide: .6 },         // a livestream: the pink pill
-    mac_11: { font: 'italic 25px "Libre Baskerville"', fill: '#2a1b12', box: { fill: '#f6eddc', edge: '#2a1b12', w: 2 }, wide: .66, lead: 1.3 },      // a magazine cartoon's caption
+    mac_11: { font: 'italic 25px "Libre Baskerville"', fill: '#2a1b12', box: { fill: '#f6eddc', edge: '#2a1b12', w: 2 }, wide: .66, lead: 1.3, panels: { 3: { at: 'tl', wide: .32, lines: 4 } } },      // a magazine cartoon's caption
     mac_12: { font: '700 24px Montserrat', fill: '#17324d', box: { fill: '#ffffff', r: 5, bar: '#2f80ed', drop: 'rgba(20,50,80,.25)', px: 22 }, at: 'bl', wide: .58, lead: 1.3 },      // a slide from HR
 
     /* 13 to 16: video */
     mac_13: { font: '27px "Share Tech Mono"', caps: true, fill: '#ffffff', box: { fill: 'rgba(0,0,0,.58)', px: 14, py: 7 }, at: 'bl', wide: .7, lead: 1.25 },          // bodycam
-    mac_14: { font: '31px Anton', caps: true, fill: '#ffffff', box: { fill: '#e3172a', edge: '#ffe14a', w: 4, r: 4, drop: 'rgba(0,0,0,.4)' }, at: 'br', tilt: -1.6, wide: .64, lead: 1.22 },      // as seen on TV
+    mac_14: { font: '31px Anton', caps: true, fill: '#ffffff', box: { fill: '#e3172a', edge: '#ffe14a', w: 4, r: 4, drop: 'rgba(0,0,0,.4)' }, at: 'br', tilt: -1.6, wide: .64, lead: 1.22, panels: { 6: { at: 'bl' } } },      // as seen on TV
     mac_15: { font: '31px "Luckiest Guy"', fill: '#ffe838', edge: '#111111', ew: 8, drop: [3, 4, '#ff3d9a'], wide: .76, lead: 1.18 },          // spring break
     mac_16: { font: '36px VT323', caps: true, fill: '#f4f4f4', box: { fill: 'rgba(0,0,0,.64)', px: 16, py: 5 }, ghost: [[-2.5, '#ff0050'], [2.5, '#00e5ff']], wide: .74, lead: 1.02 },      // a tape played too often
 
     /* 17 to 20: old prints */
-    mac_17: { font: 'italic 30px "IM Fell English"', fill: '#fdf3e3', box: { fill: '#b3121d', px: 24 }, wide: .7 },                            // the one red thing in a black and white world
+    mac_17: { font: 'italic 30px "IM Fell English"', fill: '#fdf3e3', box: { fill: '#b3121d', px: 24 }, wide: .7, panels: { 0: { at: 't' } } },                            // the one red thing in a black and white world
     mac_18: { font: '29px "IM Fell English"', fill: '#2b1a0c', box: { fill: '#ead7a8', edge: '#5a3a18', w: 2, r: 3, in: 'rgba(90,58,24,.4)' }, wide: .7 },      // London, 1666, in type cut in 1672
-    mac_19: { font: '30px "Abril Fatface"', fill: '#fff0cf', edge: '#1c2a33', ew: 5.5, wide: .76 },                                              // an opera poster
+    mac_19: { font: '30px "Abril Fatface"', fill: '#fff0cf', edge: '#1c2a33', ew: 8, wide: .76 },                                              // an opera poster
     mac_20: { font: '28px "IM Fell English SC"', fill: '#1e1a16', box: { fill: '#f7f0e1', edge: '#1e1a16', w: 1.5 }, wide: .7 },               // the line under an engraving
 
     /* 21 to 24: anime */
@@ -58,27 +58,27 @@
     mac_26: { font: '27px Limelight', fill: '#f4f4f4', box: { fill: '#0a0a0a', in: '#f4f4f4', px: 30, py: 16 }, wide: .66, lead: 1.25 },       // a silent film's title card
     mac_27: { font: 'italic 700 36px "Cormorant Garamond"', fill: '#fff3df', edge: '#3a1424', ew: 6, wide: .76 },                              // a ballet program
     mac_28: { font: '30px "Lilita One"', fill: '#173a6b', edge: '#ffffff', ew: 9, wide: .74 },                                                 // a strip-mall sign
-    mac_29: { font: '26px "Special Elite"', fill: '#161616', box: { fill: '#eceae3', drop: 'rgba(0,0,0,.5)', px: 18 }, at: 'bl', align: 'left', tilt: -1, wide: .6, lead: 1.28, panels: { 0: { at: 'tl' }, 7: { at: 'br' } } },      // the same detective, typed on a strip of paper
+    mac_29: { font: '26px "Special Elite"', fill: '#161616', box: { fill: '#eceae3', drop: 'rgba(0,0,0,.5)', px: 18 }, at: 'bl', align: 'left', tilt: -1, wide: .6, lead: 1.28, panels: { 5: { at: 'br' }, 0: { at: 'tl' }, 7: { at: 'br' } } },      // the same detective, typed on a strip of paper
     mac_30: { font: '700 28px Corben', fill: '#f6c445', edge: '#3a1d0e', ew: 8, wide: .74 },                                                   // a cooking show from 1974
     mac_31: { font: '27px "Titan One"', caps: true, fill: '#111111', box: { fill: '#ffe606', edge: '#111111', w: 5, r: 12 }, wide: .7, lead: 1.25, panels: { 5: { at: 't' } } },      // a sign at the fair
     mac_32: { font: '700 29px "Chakra Petch"', fill: '#ffffff', edge: '#0a0614', ew: 6, ghost: [[-2.5, '#ff2bd6'], [2.5, '#19e3ff']], wide: .76 },      // neon
-    mac_33: { font: '700 30px Almendra', fill: '#f7ecd2', box: { fill: '#0d0b0c', in: 'rgba(247,236,210,.7)', px: 26 }, wide: .72 },           // a black plaque, like the cut-outs
+    mac_33: { font: '700 30px Almendra', fill: '#f7ecd2', box: { fill: '#0d0b0c', in: 'rgba(247,236,210,.7)', px: 26 }, wide: .72, panels: { 6: { at: 'tl', dy: 96, wide: .42 } } },           // a black plaque, like the cut-outs
     mac_34: { font: 'italic 28px "Libre Baskerville"', fill: '#f5e9a6', edge: '#0b1012', ew: 6, wide: .72, lead: 1.3 },                         // late, quiet, lit yellow
     mac_35: { font: '700 30px Kalam', fill: '#1e2f8f', box: { fill: '#fbf7ee', edge: '#1e2f8f', w: 2.5, r: 3, drop: 'rgba(10,10,60,.3)', py: 8 }, tilt: -.8, wide: .7 },      // blue on white cloth, like the banners in the painting
     mac_36: { font: '600 28px Fredoka', fill: '#c4122f', box: { fill: '#ffec3d', edge: '#c4122f', w: 3, r: 7, drop: 'rgba(0,0,0,.3)' }, at: 'br', tilt: 1.4, wide: .58, panels: { 0: { at: 'bl' } } },      // a price tag
-    mac_37: { font: '30px Chewy', fill: '#e0147a', box: { fill: '#fff8ef', edge: '#ff2f92', w: 3.5, r: 16, in: 'rgba(255,47,146,.55)' }, wide: .7 },      // a felt patch, stitched on
-    mac_38: { font: '26px Rye', fill: '#7a1414', box: { fill: '#f6e4b4', edge: '#7a1414', w: 3, r: 5, in: 'rgba(122,20,20,.5)' }, wide: .7, lead: 1.28 },      // a ticket to the show
-    mac_39: { font: 'italic 700 32px "Cormorant Garamond"', fill: '#ffffff', box: { fill: '#0b0b0b', in: 'rgba(255,255,255,.75)', px: 26 }, wide: .7 },      // white on black, like the drawings
+    mac_37: { font: '30px Chewy', fill: '#e0147a', box: { fill: '#fff8ef', edge: '#ff2f92', w: 3.5, r: 16, in: 'rgba(255,47,146,.55)' }, wide: .7, panels: { 6: { at: 'tl' } } },      // a felt patch, stitched on
+    mac_38: { font: '26px Rye', fill: '#7a1414', box: { fill: '#f6e4b4', edge: '#7a1414', w: 3, r: 5, in: 'rgba(122,20,20,.5)' }, wide: .7, lead: 1.28, panels: { 6: { at: 'br', wide: .42 } } },      // a ticket to the show
+    mac_39: { font: 'italic 700 32px "Cormorant Garamond"', fill: '#ffffff', box: { fill: '#0b0b0b', in: 'rgba(255,255,255,.75)', px: 26 }, wide: .7, panels: { 3: { at: 'br', wide: .5 } } },      // white on black, like the drawings
     mac_40: { font: '33px Anton', caps: true, fill: '#f5142d', edge: '#ffffff', ew: 6, drop: [0, 4, '#000000'], wide: .74, lead: 1.2 },        // red capitals, as on the poster of a certain film
-    mac_41: { font: '29px Shrikhand', fill: '#fff200', box: { fill: '#4b0a78', edge: '#fff200', w: 3, r: 22 }, wide: .7 },                         // 1969
+    mac_41: { font: '29px Shrikhand', fill: '#fff200', box: { fill: '#4b0a78', edge: '#fff200', w: 3, r: 22 }, wide: .7, panels: { 5: { at: 'br' } } },                         // 1969
     mac_42: { font: '700 44px "Amatic SC"', fill: '#1a1a1a', box: { fill: 'rgba(247,236,219,.93)', r: 5, px: 16, py: 2 }, wide: .7, lead: 1.05, panels: { 4: { at: 'tl' } } },      // as thin as the wire, on a slip of the same paper so that no wire runs through the words
-    mac_43: { font: '29px "Lilita One"', fill: '#ffffff', box: { fill: '#d62839', edge: '#ffffff', w: 3, r: 22 }, wide: .7 },                  // the dentist's red
+    mac_43: { font: '29px "Lilita One"', fill: '#ffffff', box: { fill: '#d62839', edge: '#ffffff', w: 3, r: 22 }, wide: .7, panels: { 0: { at: 'bl', wide: .6 } } },                  // the dentist's red
     mac_44: { font: '30px Righteous', fill: '#fff23a', edge: '#2a0838', ew: 7, drop: [0, 3.5, '#ff2f92'], wide: .76 },                               // a 1989 workout tape
     mac_45: { font: '33px "Patrick Hand"', fill: '#2b3ea8', box: { fill: '#f8f0d9', edge: '#2b3ea8', w: 3.5, r: 3, drop: 'rgba(0,0,0,.25)' }, at: 'br', tilt: 1.2, wide: .6 },      // a sign somebody's mother made for the play
     mac_46: { font: '34px Bangers', fill: '#ffe838', edge: '#140c10', ew: 8, drop: [0, 4, '#b3121d'], wide: .76 },                             // a monster movie
     mac_47: { font: '28px Pacifico', fill: '#ffffff', box: { fill: '#0b8fa0', edge: '#ffffff', w: 3, r: 22 }, wide: .68, lead: 1.3 },          // a postcard from Boca Raton
-    mac_48: { font: '27px "Titan One"', caps: true, fill: '#ffffff', box: { fill: '#ff1717', edge: '#ffffff', w: 4 }, wide: .7, lead: 1.25 },  // the wet floor sign
-    mac_49: { font: '700 25px Montserrat', fill: '#ffffff', box: { fill: '#0e0e0e', r: 3, top: '#ffffff', px: 20, py: 12 }, wide: .66, lead: 1.3 },      // a sign on the subway platform
+    mac_48: { font: '27px "Titan One"', caps: true, fill: '#ffffff', box: { fill: '#ff1717', edge: '#ffffff', w: 4 }, wide: .7, lead: 1.25, panels: { 5: { at: 't', dy: 84 } } },  // the wet floor sign
+    mac_49: { font: '700 25px Montserrat', fill: '#ffffff', box: { fill: '#0e0e0e', r: 3, top: '#ffffff', px: 20, py: 12 }, wide: .66, lead: 1.3, panels: { 6: { at: 'bl', wide: .3, lines: 5 } } },      // a sign on the subway platform
 
     /* 50 to 60: the telenovelas */
     mac_50: { font: '700 35px Caveat', fill: '#3b2210', box: { fill: '#eadcb6', band: true, edge: '#7a5a2a', w: 2, py: 8 }, wide: .86, lead: 1.1 },      // an ex-voto: the story is written along the bottom of the tin

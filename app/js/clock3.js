@@ -129,11 +129,11 @@
        Round 2: the last customer has moved to the end of the counter. The small prize fits the new chute and no bunny does. Knock it across first. Or give Fluff a short pull so she only gets the first two boxes, and use Clod for the small prize. A freak single at fluff:59:.8 hits the prize on the way back and leaves the tall box standing. */
     k8: {
       settle: 0, q: 'fluff clod fluff', tough: 1, star: ['multi', 3], pom: [10500, 14500], tip: 'A prize in every box',
-      hints: ['Who is waiting underneath each prize?', 'Hit a prize and it might land in the next booth. Let it drop straight down.', 'Fluffer high over the boxes for the waiter on the tins. Chode through the middle of the boxes.'],
+      hints: ['Who’s waiting underneath each prize?', 'Hit a prize and it might land in the next booth. Let it drop straight down.', 'Fluffer high over the boxes for the waiter on the tins. Chode through the middle of the boxes.'],
       lines: [['waiter, then breakfast', 'fluff:67', 'clod:17'], ['two booths, waiter, last booth', 'fluff:17', 'clod:62.5', 'fluff:17'], ['at the prizes: does not work', 'fluff:29', 'clod:27', 'fluff:67']],
       two: {
         q: 'fluff clod fluff', tough: 1, star: ['shots', 2], pom: [8000, 12000], tip: 'Somebody switched positions',
-        hints: ['There is only a mug under the tall box.', 'The small prize is the only thing that fits down the far chute. Size matters.', 'Fluffer at the prize on the tall box. Then Chode through the two short boxes.'],
+        hints: ['There’s only a mug under the tall box.', 'The small prize is the only thing that fits down the far chute. Size matters.', 'Fluffer at the prize on the tall box. Then Chode through the two short boxes.'],
         lines: [['move one prize, then serve', 'fluff:36', 'clod:17'], ['short pull for two, then the small prize', 'fluff:31:-:.7', 'clod:37'], ['straight through all the boxes: does not work', 'fluff:17', 'clod:17', 'fluff:36']]
       },
       build(b, two) {
@@ -165,11 +165,11 @@
        Round 2: the upper crew is in the clear at low tide only. Upper cannon, tap, lower cannon. If you started with the tap, fire the lower cannon and drain the pool again. For two throws: catch the edge of the upper platform at 12 degrees, or at 16 and hop at .62, and the same bunny comes back through the tap just before the upper gun goes off. */
     r8: {
       q: 'fluff fluff fluff', tough: .6, star: ['shots', 2], pom: [9000, 13000], tip: 'Wait for high water', water: { y: .6, then: 3.2, rate: 2.15, x0: 10.95, lip: .53 },
-      hints: ['Where does the cannonball finish?', 'Even a wreck can float. Look at your uncle.', 'Hit the tap. When the wreck floats, hit the cannon.'],
+      hints: ['Where does the cannonball finish?', 'Even a wreck can float.', 'Hit the faucet. When the wreck floats, hit the cannon.'],
       lines: [['tap, then cannon', 'fluff:35', 'fluff:1'], ['a false start, then fire again', 'fluff:1', 'fluff:35', 'fluff:1'], ['fire away: does not work', 'fluff:1', 'fluff:1', 'fluff:1']],
       two: {
         q: 'fluff fluff fluff fluff', tough: .6, star: ['shots', 3], pom: [18000, 22000], tip: 'Two guns, both loaded', water: { y: .6, then: 3.2, rate: 2.15, x0: 10.95, lip: .53 },
-        hints: ['One crew is always safe behind the wreck.', 'The upper gun has a clear shot only at low tide.', 'Upper cannon, then the tap, then the lower cannon.'],
+        hints: ['One crew is always safe behind the wreck.', 'The upper gun has a clear shot only at low tide.', 'Upper cannon, then the faucet, then the lower cannon.'],
         lines: [['top, tap, bottom', 'fluff:15', 'fluff:35', 'fluff:1'], ['two tides', 'fluff:35', 'fluff:1', 'fluff:35', 'fluff:15'], ['tap, bottom, top: does not work', 'fluff:35', 'fluff:1', 'fluff:15', 'fluff:15']]
       },
       build(b, two) {

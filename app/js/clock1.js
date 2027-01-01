@@ -102,12 +102,12 @@
        A pea that is waiting at the lid by then rolls in and does the rest. */
     t15: {
       settle: 0, tip: 'The lid is heavier than Fluffer. Don’t tell her', q: 'fluff clod zip clod', tough: 1, star: ['multi', 5], pom: [12500, 16500],
-      hints: ['When the tub goes down, the lid pops up. Like a boner in sweatpants.', 'It does not stay up for long. Have something waiting there.', 'Roll the pea down to the lid, then pound the tub with Chode.'],
+      hints: ['When the tub goes down, the lid pops up. Like a boner in sweatpants.', 'It doesn’t stay up for long. Have something waiting there.', 'Roll the pea down to the lid, then pound the tub with Chode.'],
       lines: [['the pea, then the tub', 'fluff:22', 'clod:47:x9'], ['the tub first, and once more', 'fluff:60', 'clod:47:x9', 'zip:21', 'clod:47:x9']],
       /* Round 2 has two tins and no tub: each lid is the weight for the other. Slam the open one shut, and the shut one opens */
       two: {
         q: 'fluff clod zip clod', tough: 1, star: ['shots', 2], pom: [11500, 15500], tip: 'Two lids, one chain',
-        hints: ['Both lids hang on the same chain. They cannot both be shut.', 'Land on the pull tab of the one that’s open.', 'Fluffer for the pea on the left. Chode for the tab.'],
+        hints: ['Both lids hang on the same chain. They can’t both be shut.', 'Land on the pull tab of the one that’s open.', 'Fluffer for the pea on the left. Chode for the tab.'],
         lines: [['one pea in, then shut that lid', 'fluff:18', 'clod:55:x12.2'], ['the lid first, the pea afterward', 'fluff:60', 'clod:55:x12.2', 'zip:17.5']]
       },
       build(b, two) {
@@ -160,11 +160,11 @@
        Round 2: a cork in the battery's place. Corks float, so the water has to come up first. Drop the battery on the cork, and there they both stay. */
     r2: {
       settle: 0, tip: 'Batteries not included, like her favorite toy', q: 'fluff zip fluff zip', tough: 1, star: ['multi', 5], pom: [15000, 19000], water: { y: .9 },
-      hints: ['The orange cord goes everywhere except across the gap.', 'What would fit in there?', 'Cut the rope. Then tap Shocker next to the aerial.'],
+      hints: ['The orange cord goes everywhere except across the gap.', 'What would fit in there?', 'Cut the rope. Then tap Shocker next to the antenna.'],
       lines: [['the battery, then the spark', 'fluff:46', 'zip:14:.6'], ['a spark first: only the diver', 'fluff:60', 'zip:12:.5', 'fluff:46', 'zip:14:.6']],
       two: {
         q: 'fluff fluff zip zip', tough: 1, star: ['shots', 3], pom: [14100, 18000], tip: 'Corks float. Batteries don’t. Turds do both', water: { y: .9, then: 2.55, flow: -.6 },
-        hints: ['There is a cork where the battery should be.', 'The tap brings the water up. The cork takes a moment to drift off.', 'The tap. Wait for the cork. The rope. Then Shocker, by the aerial.'],
+        hints: ['There’s a cork where the battery should be.', 'The faucet brings the water up. The cork takes a moment to drift off.', 'The faucet. Wait for the cork. The rope. Then Shocker, by the antenna.'],
         lines: [['the tap, wait, the rope, the spark', 'fluff:18.5', 'fluff:42.5:-:1:3', 'zip:21:.6'], ['the battery first: does not work', 'fluff:42.5', 'fluff:18.5', 'zip:22:.6:1:3', 'zip:22:.6']]
       },
       build(b, two) {

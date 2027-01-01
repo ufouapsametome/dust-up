@@ -13,7 +13,7 @@ for a in $(echo "$@" | tr ',' ' '); do case $a in
   bx*) NAMED="$NAMED $a"; echo "$TESTS " | grep -q " t_bonus " || TESTS="$TESTS t_bonus";;          # the bonus levels have rules of their own that the automated player knows nothing of
   *) a=${a%r}; node -e "process.exit(require('../app/js/levels.js').index('$a') >= 0 ? 0 : 1)" 2> /dev/null || { echo "$a is neither a test nor the code of a level (node codes.js finds a code)"; exit 1; }; IDS="$IDS $a"; NAMED="$NAMED $a";; esac; done
 # seconds, as measured for 10.3 on two processors
-secs() { case $1 in t_gags) echo 880;; t_girls) echo 390;; t_pop) echo 280;; t_bonus) echo 90;; *) echo 60;; esac; }
+secs() { case $1 in t_gags) echo 880;; t_girls) echo 390;; t_pop) echo 280;; t_bonus) echo 90;; t_scenes) echo 520;; *) echo 60;; esac; }
 N=$(echo $IDS | wc -w); T=$((250 + N * 15)); for t in $TESTS; do T=$((T + $(secs $t))); done; M=$(((T + 59) / 60))
 echo "about $M minutes: the basics$([ $N -gt 0 ] && echo ", $N levels")${TESTS:+,$TESTS}"
 if [ $M -gt 30 ] && [ "$ASKED" != 1 ]; then echo "STOPPED. That is more than the 30 minutes the owner allows without being asked. Name less, or tell them how long it takes and what for, and wait for a yes. Then put ASKED=1 in front."; exit 2; fi
@@ -25,7 +25,7 @@ EXTRA=$(comm -23 <(echo $CH | tr ' ' '\n' | grep . | sort -u) <(echo $WANT | tr 
 if [ $N -gt 0 ]; then ALT=$(echo $IDS | tr ' ' '|'); RE="^($ALT)r?\$"
   run idle "; 0 with somebody knocked out" node idle.js "$RE"; run proof " 0 lacking something" node proof.js $D/proof.json 0 1 "$RE" 2; run hard "never won on Hard: none" node hard.js 0 1 1.3 "$RE"
   run lines "." node lab.js lines "($ALT)r?" -n 40; run after " 0 come out differently" node after.js "($ALT)" 3; run every " 0 with something to look at" node every.js "$RE"; run t_lines " 0 failed" node t_lines.js $IDS; fi
-for t in t_flow t_menus t_touch $TESTS; do case $t in t_bonus) run $t "^all [0-9]+ ok" node $t.js;; t_code) run $t " 0 failed" node $t.js "$OLD";; t_sizes) run $t "^0 problems" node $t.js;; *) run $t "(^|[^0-9])0 failed" node $t.js;; esac; done
+for t in t_flow t_menus t_touch $TESTS; do case $t in t_bonus) run $t "^all [0-9]+ ok" node $t.js;; t_code) run $t " 0 failed" node $t.js "$OLD";; t_sizes) run $t "^0 problems" node $t.js;; t_scenes) run $t "^bad 0 errors \[\] long *$" node $t.js;; *) run $t "(^|[^0-9])0 failed" node $t.js;; esac; done
 run t_update "ok   everything is still there" env GAME=$(node -e "console.log(Math.max(8,...Object.keys(require('$OLD/js/levels.js').built||{})))") node t_update.js "$OLD" ../app
 [ $N -gt 0 ] && { echo; echo "The written ways to win. Read this yourself: 75% or better, and 0 where it says it does not work"; cat $D/lines.txt; }
 echo; [ -z "$BAD" ] && echo "ALL GOOD (after $(((SECONDS + 59) / 60)) minutes). Now look at what you changed in the game itself, and leave it at that." || echo "LOOK INTO:$BAD (details in $D)"

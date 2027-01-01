@@ -1,0 +1,40 @@
+/* Dust-Up: the epics (js/epics.js). Every epic brings its own colors and typeface; the boxes are the same. --e-ink on --e-paper, --e-hot for whatever is meant to be pressed. */
+#epic{position:absolute;inset:0;z-index:3;overflow:hidden;background:#000;color:var(--e-ink);font-family:var(--e-body);--e-ink:#1c1512;--e-paper:#f2e6cc;--e-hot:#a8321f;--e-on:#fff6e2;--e-font:"Bagel Fat One",serif;--e-body:"Nunito",sans-serif;--e-rim:var(--e-ink);--e-round:.3em}
+#epic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#epic .e-row{position:absolute;left:var(--l);top:.8em;display:flex;gap:.55em}
+#epic .ico{width:2.75em;height:2.75em;background:var(--e-paper);color:var(--e-ink);border:.13em solid var(--e-rim);border-radius:var(--e-ico,50%);box-shadow:none;opacity:.94}
+#epic .ico svg{width:1.5em;height:1.5em}
+#epic .e-help{font:400 1.5em/1 var(--e-font);width:1.833em;height:1.833em;border-width:.087em}#epic .e-help.now{background:var(--e-hot);color:var(--e-on);animation:eNudge 1.7s ease-in-out infinite}
+@keyframes eNudge{50%{scale:1.12}}
+#epic .e-stat{position:absolute;right:var(--r);top:.8em;display:flex;align-items:center;gap:.7em;pointer-events:none;padding:.3em .75em .34em .7em;background:var(--e-paper);border:.13em solid var(--e-rim);border-radius:var(--e-round);font-weight:700;font-size:.98em;line-height:1.1;opacity:.96}
+#epic .e-dots{display:flex;gap:.28em}#epic .e-dots i{width:.72em;height:.72em;border:.13em solid var(--e-ink);border-radius:var(--e-dot,50%)}#epic .e-dots .done{background:var(--e-ink)}#epic .e-dots .now{background:var(--e-hot)}
+#epic .e-ball{display:flex;align-items:center;gap:.4em;max-width:25em}#epic .e-ball img{width:1.5em;height:1.5em;margin:-.2em 0}#epic .e-ball b{min-width:1.1em;text-align:right;color:var(--e-hot);font-size:1.16em;font-family:var(--e-num,var(--e-body))}#epic .e-ball b:empty{display:none}
+#epic .e-ball.gone{opacity:.62}#epic .e-ball.gone img{filter:grayscale(1)}#epic .e-ball.gone span{text-decoration:line-through}#epic .e-ball.got img{animation:eGot .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes eGot{35%{scale:1.9;rotate:-14deg}}
+#epic.bare .e-stat,#epic.bare .ico:not([data-ep=pause]){opacity:0;pointer-events:none}#epic .e-stat,#epic .ico{transition:opacity .25s}
+#epic .e-say{position:absolute;left:50%;bottom:.7em;translate:-50% .6em;margin:0;max-width:min(44em,88%);padding:.38em 1em .46em;background:var(--e-paper);color:var(--e-ink);border:.13em solid var(--e-rim);border-radius:var(--e-round);font-weight:700;font-size:1.04em;line-height:1.22;text-align:center;text-wrap:balance;opacity:0;transition:opacity .2s,translate .2s;pointer-events:none}
+#epic .e-say.on{opacity:1;translate:-50% 0}
+#epic .e-card{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:min(35em,90%);max-height:96%;overflow:auto;padding:1em 1.9em 1.15em;display:flex;flex-direction:column;align-items:center;gap:.42em;text-align:center;background:var(--e-paper);border:.16em solid var(--e-rim);border-radius:var(--e-round);box-shadow:var(--e-drop,0 .5em 1.4em #0006);animation:eCard .36s cubic-bezier(.3,1.3,.5,1)}
+#epic .e-card[hidden]{display:none}
+@keyframes eCard{from{opacity:0;scale:.92}}
+#epic .e-card small{font-size:.9em;font-weight:700;letter-spacing:.04em;opacity:.75}
+#epic .e-card h3{margin:0;font:400 2em/1.06 var(--e-font);color:var(--e-title,var(--e-ink));text-wrap:balance}
+#epic .e-card p{margin:0;font-size:1.08em;line-height:1.28;font-weight:600;text-wrap:pretty}
+#epic .e-card .e-how{font-weight:700;color:var(--e-hot)}
+#epic .e-card .e-want{display:flex;align-items:center;gap:.45em;font-size:1em;font-weight:700}#epic .e-want img,#epic .e-want svg{width:1.5em;height:1.5em;flex:none}#epic .e-want svg{color:#d9930f}#epic .e-want.got{opacity:.66}
+#epic .e-btn{min-height:2.5em;min-width:7.5em;padding:.15em 1.4em .22em;margin-top:.25em;border:.14em solid var(--e-rim);border-radius:var(--e-round);background:var(--e-hot);color:var(--e-on);font:400 1.22em/1 var(--e-font)}
+#epic .e-btn.soft{background:transparent;color:var(--e-ink)}#epic .e-acts{display:flex;gap:.7em}
+#epic .e-link{font-weight:700;text-decoration:underline;color:inherit;opacity:.8;margin-top:.2em;min-height:2em}
+.e-pick{display:flex;gap:.5em}.e-pick .btn{min-height:2.3em!important;padding-inline:.8em!important}.e-pick img{width:1.3em;height:1.3em}.e-pick .on{outline:.14em solid #d9930f;outline-offset:.1em}.e-pick [disabled]{opacity:.4}
+/* on the map, once it has been seen: three small bars, for the three chapters */
+#levels .epic i::after{content:"";position:absolute;left:50%;bottom:-.36em;translate:-50% 0;width:2.1em;height:.5em;background:linear-gradient(90deg,#d8622f 0 30%,transparent 30% 35%,#e9c46a 35% 65%,transparent 65% 70%,#2f8f88 70%);border-radius:.14em;box-shadow:0 0 0 .12em #2b1a12;z-index:1;border:0;inset:auto auto -.36em 50%}
+@media (prefers-reduced-motion:reduce){#epic .e-card,#epic .e-help.now{animation:none}}
+/* one line for each epic: its paper, its ink, its type */
+#epic.ep-labor{--e-ink:#1d1410;--e-paper:#e9a06a;--e-hot:#7a1f1c;--e-on:#f6e3c2;--e-font:"Caesar Dressing",fantasy;--e-round:0;--e-body:"IM Fell English",serif}
+#epic.ep-clock{--e-ink:#2a170c;--e-paper:#f1e3c4;--e-hot:#8d2b20;--e-on:#fbeecf;--e-font:"Pirata One",serif;--e-round:.5em;--e-rim:#5a3518;--e-body:"IM Fell English",serif}
+#epic.ep-rake{--e-ink:#1a1416;--e-paper:#f6eee0;--e-hot:#8c2f4a;--e-on:#fdf3ea;--e-font:"IM Fell English SC",serif;--e-round:.1em;--e-body:"IM Fell English",serif}
+#epic.ep-tit{--e-ink:#17323a;--e-paper:#f7ecd2;--e-hot:#d8482b;--e-on:#fff3d9;--e-font:"Josefin Sans",sans-serif;--e-round:1.2em;--e-body:"Josefin Sans",sans-serif}
+#epic.ep-wind{--e-ink:#1b1a1c;--e-paper:#efe3c6;--e-hot:#b02a20;--e-on:#fbf1d9;--e-font:"Yuji Boku",serif;--e-round:.1em;--e-body:"Yuji Boku",serif}
+#epic.ep-desk{--e-ink:#000;--e-paper:#fff;--e-hot:#000;--e-on:#fff;--e-font:"VT323",monospace;--e-body:"VT323",monospace;--e-round:0;--e-ico:0;--e-dot:0;--e-drop:.25em .25em 0 #000}
+#epic:is(.ep-labor,.ep-clock,.ep-rake) :is(.e-card p,.e-stat,.e-say){font-weight:400}#epic:is(.ep-labor,.ep-clock,.ep-rake) .e-card p{font-size:1.2em}#epic:is(.ep-labor,.ep-clock,.ep-rake) :is(.e-stat,.e-say){font-size:1.1em}
+#epic.ep-wind :is(.e-card p,.e-stat,.e-say,.e-card small){font-weight:400}#epic.ep-desk :is(.e-card p,.e-stat,.e-say,small){font-weight:400}#epic.ep-desk .e-card p{font-size:1.42em;line-height:1.08}#epic.ep-desk .e-say{font-size:1.34em;line-height:1}#epic.ep-desk .e-stat{font-size:1.2em;line-height:1;padding-block:.14em .2em}#epic.ep-desk .e-ball b{font-weight:400;font-size:1.3em}#epic.ep-desk .e-card small{font-size:1.15em}#epic.ep-desk h3{font-size:2.5em}#epic.ep-desk .e-btn{font-size:1.55em;min-height:1.9em}#epic.ep-tit h3,#epic.ep-tit .e-btn{font-weight:700}#epic.ep-tit :is(.e-btn,h3,.e-stat,.e-say,small,p){padding-top:.16em}#epic.ep-tit .e-stat{padding-top:.5em}

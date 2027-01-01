@@ -9,7 +9,10 @@
  *   end: nothing in the level sets it off, so it always plays when the level is over, before the card. For a level where every moment counts until then (9.8: Shrinkage 15, where the player has to watch which way a hair dryer points; something breaks there while he waits for the one throw that has to be timed).
  *   launch cut in at the very moment somebody has to tap for the bunny's power. For the same reason main.js now makes every gag wait while a thrown bunny could still be told to use hers (poised).
  *
- *   A third word names the robot it has to be: gag 4 waits for the one who is not a robot, because he is the one the ambulance comes for (9.4).
+ *   A third word names who it has to be (9.4, for a robot; 10.9 for a bunny, too): gag 4 waits until the robot who says he isn't one is knocked out, and gag 15 until it is Squirt who hops up. So whoever the gag is about is on the screen when it starts.
+ *   spent (10.9): the next one hops up, and the one just thrown, who has to be the one named, is lying there. That is how Blowie gets his autopsy.
+ *
+ *   10.9: EVERY GAG LIVES IN A LEVEL THAT HAS ITS STAR, IN BOTH ROUNDS (the owner, December 31, 2026: they "just randomly drop from the sky and then the cutaway starts"). Two are left where the star drops in, which the owner allows, because the levels could have been named for them: Cougar in OnlyFans Club (gag 10) and Wedgie in The Secret Sex Dungeon (gag 39). tools/stars.js checks it. No more of those.
  *
  * main.js calls begin when a level starts, hear for everything that happens in it, last when it is over, and tick, draw and tap while a gag is on (active).
  * The rules in sim.js know nothing about any of this, so no level plays differently because of it.
@@ -30,27 +33,27 @@
 (function () {
   'use strict';
   const HOME = {
-    mac_01: ['c5', 'load'], mac_02: ['m18', 'out'], mac_03: ['t16', 'load'], mac_04: ['b19', 'out', 'scrap'], mac_05: ['d5', 'out'], mac_06: ['r17', 'out'], mac_07: ['q7', 'break'],
-    mac_08: ['n10', 'boss'], mac_09: ['h9', 'out'], mac_10: ['l8', 'load'], mac_11: ['a7', 'break'], mac_12: ['v17', 'out'], mac_13: ['y17', 'out'], mac_14: ['g16', 'break'],
-    mac_15: ['r7', 'load'], mac_16: ['q19', 'load'], mac_17: ['k17', 'out'], mac_18: ['a10', 'load'], mac_19: ['u15', 'break'], mac_20: ['y5', 'load'], mac_21: ['b6', 'out'],
-    mac_22: ['m10', 'boss'], mac_23: ['v9', 'load'], mac_24: ['l18', 'load'], mac_25: ['o4', 'break'], mac_26: ['c17', 'out'], mac_27: ['o10', 'out'], mac_28: ['i7', 'load'],
-    mac_29: ['f3', 'out'], mac_30: ['k7', 'out'], mac_31: ['u8', 'load'], mac_32: ['w10', 'boss'], mac_33: ['e8', 'load'], mac_34: ['z13', 'out'], mac_35: ['l4', 'out'],
-    mac_36: ['i13', 'load'], mac_37: ['n8', 'break'], mac_38: ['g3', 'out'], mac_39: ['w19', 'load'], mac_40: ['p9', 'load'], mac_41: ['h18', 'break'], mac_42: ['d20', 'boss'],
-    mac_43: ['e2', 'load'], mac_44: ['p15', 'load'], mac_45: ['z5', 'out'], mac_46: ['x20', 'boss'], mac_47: ['f15', 'end'], mac_48: ['t6', 'load'], mac_49: ['x14', 'out'],
+    mac_01: ['c5', 'load'], mac_02: ['m18', 'out', 'sweeper'], mac_03: ['k10', 'spent', 'achoo'], mac_04: ['b19', 'out', 'scrap'], mac_05: ['d5', 'out'], mac_06: ['w17', 'out', 'fan'], mac_07: ['q7', 'break'],
+    mac_08: ['n10', 'boss'], mac_09: ['h9', 'out'], mac_10: ['l8', 'load'], mac_11: ['a7', 'break'], mac_12: ['v17', 'load', 'shimmer'], mac_13: ['y17', 'out'], mac_14: ['g10', 'boss'],
+    mac_15: ['r9', 'load', 'squelch'], mac_16: ['q19', 'load'], mac_17: ['v13', 'out', 'scoop'], mac_18: ['a10', 'load'], mac_19: ['l10', 'boss'], mac_20: ['a19', 'load', 'shimmer'], mac_21: ['b6', 'out'],
+    mac_22: ['m10', 'boss'], mac_23: ['b10', 'load', 'zip'], mac_24: ['e10', 'load', 'squelch'], mac_25: ['o4', 'break'], mac_26: ['c17', 'out'], mac_27: ['o10', 'out'], mac_28: ['n5', 'load'],
+    mac_29: ['f3', 'out'], mac_30: ['k14', 'load', 'clod'], mac_31: ['u8', 'load', 'fluff'], mac_32: ['v10', 'boss'], mac_33: ['e8', 'load'], mac_34: ['t9', 'out', 'hover'], mac_35: ['l4', 'out'],
+    mac_36: ['i11', 'load', 'polly'], mac_37: ['n15', 'load', 'fluff'], mac_38: ['g3', 'out'], mac_39: ['w19', 'load'], mac_40: ['p9', 'load'], mac_41: ['h20', 'boss'], mac_42: ['d20', 'boss'],
+    mac_43: ['e20', 'load', 'turnip'], mac_44: ['f18', 'load', 'polly'], mac_45: ['z4', 'out', 'sudsy'], mac_46: ['x20', 'boss'], mac_47: ['g20', 'boss'], mac_48: ['t6', 'load'], mac_49: ['t20', 'boss'],
     mac_50: ['tr25', 'out'], mac_51: ['tr29', 'out'], mac_52: ['tr34', 'load'], mac_53: ['tr40', 'boss'], mac_54: ['dnc7', 'load'], mac_55: ['dss10', 'boss'],
     mac_56: ['dlp9', 'out'], mac_57: ['ddm6', 'out'], mac_58: ['sh10', 'boss'], mac_59: ['sh28', 'load'], mac_60: ['sh66', 'load']          // the telenovelas (macabre_novelas.js)
   };
   const LEAD = {
     mac_01: { who: 'guest', prop: 'cleaver', how: 'drop', fx: 'split', say: 2, balloon: ['Gee, I can’t wait to help! My kids are watching!'], bang: 'SCHLUCK!', sfx: 'cleaver' },
-    mac_02: { who: 'bot', prop: 'helmet', how: 'lower', fx: 'erupt', say: 1 }, mac_03: { who: 'bunny', k: 'achoo', fall: 'splat', prop: 'toetag', how: 'lower' }, mac_04: { who: 'bot', k: ['scrap'], prop: 'ambulance', how: 'slide', say: 1, needs: 1, sfx: 'siren' },
+    mac_02: { who: 'bot', k: ['sweeper'], prop: 'helmet', how: 'lower', fx: 'erupt', say: 1 }, mac_03: { who: 'bunny', k: 'achoo', fall: 'splat', prop: 'toetag', how: 'lower' }, mac_04: { who: 'bot', k: ['scrap'], prop: 'ambulance', how: 'slide', say: 1, needs: 1, sfx: 'siren' },
     mac_05: { who: 'bunny', k: 'fluff', prop: 'fedora', how: 'lower' }, mac_06: { who: 'bot', k: 'fan', fall: 'bleed', face: 'ouch', prop: 'bell', how: 'lower', look: 'glass' }, mac_07: { who: 'live', k: ['mini'], prop: 'neon', how: 'lower', look: 'ega' }, mac_08: { who: 'boss', prop: 'gavel', how: 'drop', sfx: 'gavel', bang: 'GUILTY!' },
     mac_09: { who: 'live', k: ['sweeper'], prop: 'schoolbus', how: 'slide', say: 1, needs: 1 }, mac_10: { who: 'bunny', k: 'polly', prop: 'ringlight', how: 'pop', look: 'vhs' }, mac_11: { who: 'live', k: ['sweeper'], prop: 'chair', how: 'pop' }, mac_12: { who: 'bunny', k: 'shimmer', prop: 'whiteboard', how: 'lower' },
     mac_13: { who: 'bunny', k: 'clod', prop: 'copcar', how: 'slide', say: 1, needs: 1, sfx: 'siren', look: 'siren' }, mac_14: { who: 'live', k: 'promo', face: 'smug', prop: 'slapchop', how: 'drop', sfx: 'crash', look: 'acid' }, mac_15: { who: 'bunny', k: 'squelch', prop: 'sharkfin', how: 'slide' }, mac_16: { who: 'live', k: ['max', 'sweeper'], prop: 'vhs', how: 'drop', sfx: 'crash', look: 'ink' },
-    mac_17: { who: 'bot', prop: 'wig', how: 'lower' }, mac_18: { who: 'bunny', k: 'fluff', prop: 'syringe', how: 'slide' }, mac_19: { who: 'live', k: 'wetvac', prop: 'chandelier', how: 'lower' }, mac_20: { who: 'bunny', k: 'shimmer', prop: 'crystalball', how: 'pop' },
+    mac_17: { who: 'bot', k: ['scoop'], prop: 'wig', how: 'lower' }, mac_18: { who: 'bunny', k: 'fluff', prop: 'syringe', how: 'slide' }, mac_19: { who: 'live', k: 'wetvac', prop: 'chandelier', how: 'lower' }, mac_20: { who: 'bunny', k: 'shimmer', prop: 'crystalball', how: 'pop' },
     mac_21: { who: 'bunny', k: 'fluff', prop: 'fist', how: 'fly', sfx: 'slash' }, mac_22: { who: 'boss', prop: 'warning', how: 'pop', sfx: 'siren', look: 'alarm' }, mac_23: { who: 'bunny', k: 'zip', prop: 'katana', how: 'drop', sfx: 'slash', look: 'dusk' }, mac_24: { who: 'bunny', k: 'squelch', prop: 'tentacle', how: 'pop', look: 'ink' },
-    mac_25: { who: 'bunny', k: 'fluff', prop: 'mortar', how: 'pop', look: 'ova' }, mac_26: { who: 'live', k: ['sweeper'], prop: 'klieg', how: 'lower', look: 'reel' }, mac_27: { who: 'bot', k: ['mini'], prop: 'tutu', how: 'lower' }, mac_28: { who: 'live', k: 'sudsy', face: 'eek', prop: 'coupon', how: 'lower' },
-    mac_29: { who: 'bunny', k: 'fluff', prop: 'tape', how: 'slide' }, mac_30: { who: 'bunny', k: 'clod', prop: 'cloche', how: 'drop', sfx: 'gavel', look: 'dusk' }, mac_31: { who: 'bunny', k: 'fluff', prop: 'coaster', how: 'slide' }, mac_32: { who: 'bunny', k: 'turnip', prop: 'shades', how: 'lower', look: 'siren' },
-    mac_33: { who: 'live', k: ['sweeper'], prop: 'tophat', how: 'lower' }, mac_34: { who: 'bot', prop: 'speaker', how: 'pop', fx: 'erupt', look: 'night' }, mac_35: { who: 'bunny', k: 'clod', prop: 'bagel', how: 'drop', look: 'chagall' }, mac_36: { who: 'bunny', k: 'polly', prop: 'pole', how: 'pop' },
+    mac_25: { who: 'bunny', k: 'fluff', prop: 'mortar', how: 'pop', look: 'ova' }, mac_26: { who: 'live', k: ['mini'], prop: 'klieg', how: 'lower', look: 'reel' }, mac_27: { who: 'bot', k: ['mini'], prop: 'tutu', how: 'lower' }, mac_28: { who: 'live', k: 'sudsy', face: 'eek', prop: 'coupon', how: 'lower' },
+    mac_29: { who: 'bunny', k: 'fluff', prop: 'tape', how: 'slide' }, mac_30: { who: 'bunny', k: 'clod', prop: 'cloche', how: 'drop', sfx: 'gavel', look: 'dusk' }, mac_31: { who: 'bunny', k: 'fluff', prop: 'coaster', how: 'slide' }, mac_32: { who: 'boss', prop: 'shades', how: 'lower', look: 'siren' },
+    mac_33: { who: 'live', k: ['sweeper'], prop: 'tophat', how: 'lower' }, mac_34: { who: 'bot', k: ['hover'], prop: 'speaker', how: 'pop', fx: 'erupt', look: 'night' }, mac_35: { who: 'bunny', k: 'clod', prop: 'bagel', how: 'drop', look: 'chagall' }, mac_36: { who: 'bunny', k: 'polly', prop: 'pole', how: 'pop' },
     mac_37: { who: 'bunny', k: 'fluff', prop: 'partybus', how: 'slide' }, mac_38: { who: 'live', k: ['sweeper'], prop: 'studiocam', how: 'slide', look: 'comic' }, mac_39: { who: 'live', k: 'wedge', prop: 'ironmaiden', how: 'pop' }, mac_40: { who: 'bunny', k: 'zip', prop: 'bike', how: 'slide', look: 'alarm' },
     mac_41: { who: 'live', k: 'wetvac', face: 'ouch', prop: 'portapotty', how: 'drop', sfx: 'crash', look: 'acid' }, mac_42: { who: 'boss', prop: 'fedora', how: 'lower' }, mac_43: { who: 'bunny', k: 'turnip', prop: 'dentistlamp', how: 'lower' }, mac_44: { who: 'bunny', k: 'polly', prop: 'boombox', how: 'slide' },
     mac_45: { who: 'bot', k: 'sudsy', face: 'smug', prop: 'tureen', how: 'slide' }, mac_46: { who: 'boss', prop: 'jet', how: 'fly', look: 'dusk' }, mac_47: { who: 'live', k: 'promo', face: 'smug', prop: 'toaster', how: 'lower' }, mac_48: { who: 'live', k: ['sweeper'], prop: 'neon', how: 'lower', look: 'reel' }, mac_49: { who: 'bot', k: 'wetvac', face: 'smug', prop: 'bottle', how: 'lower' },
@@ -114,6 +117,9 @@
      9.6: most pictures are taller than 16:9 because a plain strip was added along the bottom, for the camera to sink onto while the caption box covered it. That box is gone, so the camera stops at the foot of the painting itself (floor).
      A picture that is tall because it was painted tall says so with floor: 1 in macabre_art.js, or gives the share of its height that is painting. */
   const floor = a => a.floor !== undefined ? a.floor : a.im.naturalWidth / a.im.naturalHeight < 1.6 ? Math.min(1, a.im.naturalWidth * 9 / 16 / a.im.naturalHeight) : 1;
+  /* how far along its way the camera is, x being how much of the panel's time is over (10.9). Whatever a move uncovers has to be there long enough to be looked at, so a camera that pulls back or wanders does most of its way early: half of it after a third of the time, 90% after 70, and it creeps to a stop.
+     (Up to 10.8 it was halfway at half time, and what it was on its way to was there for the last two seconds.) One that closes in on something uncovers nothing and leaves things out, so it goes the old way, later. A paper theater keeps its own time. */
+  const glide = (a, x) => A.ease(a.act || a.to && a.from && a.to[2] > a.from[2] + .02 ? x : Math.pow(x, .62));
   function view(a, u, SW) {
     const iw = a.im.naturalWidth, ih = a.im.naturalHeight * floor(a), bw = Math.min(iw, ih * SW / H), bh = bw * H / SW, F = a.from || [.5, .45, 1], T = a.to || [F[0], F[1], F[2] * 1.07], z = Math.max(1, A.lerp(F[2], T[2], u)), w = bw / z, h = bh / z, full = a.im.naturalHeight;
     return [A.clamp(A.lerp(F[0], T[0], u) * iw, w / 2, iw - w / 2) - w / 2, A.clamp(A.lerp(F[1], T[1], u) * full, h / 2, ih - h / 2) - h / 2, w, h, iw, full];
@@ -136,7 +142,7 @@
   }
   function hear(e, sim, boss) {
     if (!ready || due) return;
-    due = cue === 'launch' ? e.e === 'launch' : cue === 'load' ? e.e === 'load' && sim.shots > 0 : cue === 'out' ? e.e === 'out' && (!whose || e.k === whose) : cue === 'boss' ? (e.e === 'out' || e.e === 'ouch') && boss(e.k) : cue === 'break' && e.e === 'break' && e.o.area > .2;
+    due = cue === 'launch' ? e.e === 'launch' : cue === 'load' ? e.e === 'load' && sim.shots > 0 && (!whose || e.k === whose) : cue === 'spent' ? e.e === 'load' && !!sim.last && !sim.last.dead && sim.last.k === whose : cue === 'out' ? e.e === 'out' && (!whose || e.k === whose) : cue === 'boss' ? (e.e === 'out' || e.e === 'ouch') && boss(e.k) : cue === 'break' && e.e === 'break' && e.o.area > .2;
     if (due) spot = { e: e.e, id: e.e === 'break' ? undefined : e.id, x: e.x, y: e.y };
   }
   const last = () => { if (ready) due = true; return due; };
@@ -171,7 +177,7 @@
     g.save(); if (S.shake) { g.translate(SW / 2 + sh(), H / 2 + sh()); g.scale(1.035, 1.035); g.translate(-SW / 2, -H / 2); }
     const art = painted(s, S.i), taken = [];          // taken: where this panel's balloons and burst are, so that the caption can keep clear of them (9.6)
     if (art) {          // a painted picture, the camera drifting over it; balloons and bangs go on top, where the picture says its speakers are
-      const u = A.ease(Math.min(1, S.t / Math.max(long(p), 1.5))), [vx, vy, vw, vh, iw, ih] = view(art, u, SW), at = (x, y) => [(x * iw - vx) / vw * SW - half, (y * ih - vy) / vh * H], k = art.act || art.film ? 1 : long(p) / p.dur; g.imageSmoothingQuality = 'high'; g.drawImage(art.im, vx, vy, vw, vh, 0, 0, SW, H);          // k: a balloon that comes or goes in the middle of a panel does so later, by as much as the panel lasts longer than it did in 9.5 (9.6)
+      const u = glide(art, Math.min(1, S.t / Math.max(long(p), 1.5))), [vx, vy, vw, vh, iw, ih] = view(art, u, SW), at = (x, y) => [(x * iw - vx) / vw * SW - half, (y * ih - vy) / vh * H], k = art.act || art.film ? 1 : long(p) / p.dur; g.imageSmoothingQuality = 'high'; g.drawImage(art.im, vx, vy, vw, vh, 0, 0, SW, H);          // k: a balloon that comes or goes in the middle of a panel does so later, by as much as the panel lasts longer than it did in 9.5 (9.6)
       for (const b of art.say || []) { const [bx, by] = at(b[1], b[2]), q = A.balloonBox(g, bx, by, b[0], at(b[3], b[4])[1]); taken.push([q[0] + half, q[1], q[2], q[3]]); } if (art.bang) { const [bx, by] = at(art.bang[1], art.bang[2]), z = art.bang[3] || 1; taken.push([bx + half - 150 * z, by - 84 * z, 300 * z, 168 * z]); }
       if (art.act) { g.save(); g.scale(SW / vw, H / vh); g.translate(-vx, -vy); theater(g, art, S.t); g.restore(); }
       if (art.rain || art.lines) A.drawMoving(g, art.rain ? 'btas' : 'ova', S.t, SW, H); g.translate(half, 0); g.globalAlpha = words;

@@ -8,16 +8,16 @@
   const IDS3 = Array.from({ length: 40 }, (_, i) => 'tr' + (i + 41)), item = f => lv => lv.items.some(f), bot = k => lv => lv.bots.some(o => o.k === k);
   R.IDS = [...R.IDS, ...IDS3]; R.CAMPS[0].last = 'tr80';
   const TEACH = {
-    ears: ['Swallow the pink one', 'Whoever takes a pink pill grows ears, and for a while everybody falls for them. That goes for bunnies, too.'],
+    ears: ['Swallow the pink one', 'Whoever takes a pink pill, bunny or robot, grows ears. For a while, everybody falls for them like they fall for a double.'],
     matron: ['Meet Head Nurse', 'She rolls over to any double she sees. The first robot in her way gets whatever is next on her tray.'],
-    gas3: ['Swallow the green one', 'Green gives you gas. Up you go like a balloon, until you can’t hold it in anymore. Bunnies tap to let go.'],
-    mirror: ['Mind the mirror', 'A double in front of it is also behind it, just as far in. Everybody back there falls for that one.'],
+    gas3: ['Swallow the green one', 'Green gives you gas, and robots too. Up you go like a balloon, until you can’t hold it in anymore. Bunnies tap to let go.'],
+    mirror: ['Mind the mirror', 'Leave a double in front of it and there’s another one behind it, just as far in. Everybody back there falls for that one.'],
     sarge: ['Meet Sergeant Discharge', 'He shoots at doubles: dead straight, and right through small robots. Every shot kicks him back a step.'],
-    plate: ['Turn the plate', 'Steel sends a shot on its way, like a mirror. The plunger with the same letter turns the plate over.'],
+    plate: ['Turn the plate', 'Steel sends his shots on their way, like a mirror. Hit the plunger with the same letter and the plate turns, and so do his shots.'],
     bottle: ['Knock the valve off', 'Hit a gas bottle and it takes off the way it points. Robots and plaster don’t stop it. Walls do.'],
     flasher: ['Meet the Flasher', 'He opens his coat for any double. Whoever is in front of him goes stiff, and stiff ones break at a touch.'],
     thighs: ['Meet Thunder Thighs', 'She jumps any double she sees and comes straight down on that spot, with everything she’s got.'],
-    rods: ['Raise the rods', 'They still work. The plunger with the same letter sends them up and down again. The dashed line shows how far.']
+    rods: ['Raise the rods', 'They still work. Hit the plunger with the same letter and they go up or down. The dashed line shows how far.']
   };
   const NEEDS = { ears: item(o => o.k === 'pill' && o.hue === 'pink'), matron: bot('matron'), gas3: item(o => o.k === 'pill' && o.hue === 'green'), mirror: item(o => o.style === 'twoway9'), sarge: bot('sarge'), plate: item(o => o.style === 'plate9' && o.to9 !== undefined), bottle: item(o => o.k === 'bottle9'), flasher: bot('flasher'), thighs: bot('thighs'), rods: item(o => o.k === 'rod9') }, MET3 = Object.keys(NEEDS);
   Object.assign(R.TEACH, TEACH); Object.assign(R.NEEDS, NEEDS);

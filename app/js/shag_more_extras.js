@@ -7,13 +7,13 @@
   /* ---------------- lessons: what they are called, and which level gives them ---------------- */
   Object.assign(L5.teach, {
     cuckoo5: ['Here he comes', 'When the hand gets to the top, out he comes, and whatever’s in front of his door goes flying. The clock starts with your first throw.'],
-    bear5: ['Heavy breather', 'He’s a rug, but he still snores. In, and light things slide into his mouth. Out, and he coughs them up again.'],
+    bear5: ['Heavy breather', 'He’s a rug, but he still snores. Breathing in, he sucks light things into his mouth. Breathing out, he coughs them up again.'],
     sled5: ['Get on and hold tight', 'One good push and she’s off, with whatever’s sitting on her. The heavier it is, the harder she hits.'],
     coin5: ['Exact change only', 'Hit the box and it takes your quarter. Whatever has the same color opens, shuts, or gets going.'],
     blower5: ['Suck and blow', 'What fits in his mouth comes out at the top. What doesn’t fit, he chokes on, and it takes three of those. Merkin fits. Until you tap.'],
     couple5: ['Meet Randy and Candy', 'Knock one out and the other one kisses it better, so get them both within three seconds. Or push one over an edge, and the other one blows a fuse.'],
     buzz5: ['Twenty-five cents a pop', 'A bed that takes quarters. Nothing in it moves, however steep it is, till somebody pays. Then everything does.'],
-    disc5: ['Going round and round', 'Whatever comes down on a record gets thrown off the side. The knob goes from 33 to 45 to 78. The faster, the further.'],
+    disc5: ['Going round and round', 'Whatever comes down on a record gets thrown off the side. Hit the knob and it goes from 33 to 45 to 78. The faster, the further.'],
     block5: ['Meet the Cockblocker', 'Wherever you’re trying to get in, he’s there first, mattress and all. Get him to go the wrong way, then take him from behind.'],
     swing5: ['Everybody’s swinging', 'The seat’s been waxed and nobody’s holding on. Get it going, and sooner or later whoever’s on it slides off.'],
     tester5: ['How hard was that?', 'Three bells, and it’s how hard the pad gets hit that decides which one rings. Weigh more, or fall further.'],

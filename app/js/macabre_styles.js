@@ -546,12 +546,14 @@
      o.avoid: boxes on the stage that are taken (the balloons and the burst of this panel). o.pt: seconds into the panel, for the moment it takes to arrive. */
   let placed = null;          // where the caption of the panel on the screen went: it stays there while the camera drifts and the balloons with it
   const overlap = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  let evened = {};
   function drawCaption(g, story, panel, idx, W, H, pad, o = {}) {
     const raw = panel.caption; if (!raw) return; const T = window.MacabreType || {}, mine = T[story.id] || {}, L = { font: '800 30px Nunito', fill: '#fff7e8', edge: '#140c10', ...T.BASE, ...mine, ...((mine.panels || {})[idx] || {}) };
     const text = L.caps ? raw.toUpperCase() : raw, x0 = Math.max(pad[0], 22) + 6, x1 = W - Math.max(pad[1], 22) - 6, B = L.box, face = L.font + ', Nunito, system-ui, sans-serif', px0 = +/([\d.]+)px/.exec(L.font)[1], sq = L.squeeze || 1;
     const padX = B ? (B.px === undefined ? px0 * .62 : B.px) : 0, padY = B ? (B.py === undefined ? px0 * .36 : B.py) : 0, most = Math.max(200, (B && B.band ? x1 - x0 : (x1 - x0) * (L.wide || .72)) - padX * 2);
     g.save(); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     let px = px0, lines; do { g.font = face.replace(/[\d.]+px/, px + 'px'); lines = text.split('\n').flatMap(par => wrap(g, par, most / sq)); } while (lines.length > (L.lines || 3) && (px -= 1) > px0 * .6);
+    if (lines.length > 1 && !text.includes('\n')) { let lo = most / sq / 3, hi = most / sq; const even = story.id + ':' + idx + ':' + Math.round(most) + ':' + px + ':' + g.measureText(text).width; if (evened.key === even) lines = evened.lines; else { for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2, l = wrap(g, text, m); if (l.length === lines.length && l.every(q => g.measureText(q).width <= most / sq)) { hi = m; lines = l; } else lo = m; } evened = { key: even, lines }; } }          // 10.9: lines of about the same length. The captions tell more now, and up to 10.8 the last word often stood alone on a line of its own
     const mm = g.measureText('Hxgy'), up = mm.actualBoundingBoxAscent || px * .72, down = mm.actualBoundingBoxDescent || px * .2, lh = px * (L.lead || 1.2), tw = Math.max(...lines.map(l => g.measureText(l).width)) * sq, bw = tw + padX * 2, bh = lines.length * lh + padY * 2;
     const ew = L.edge && !B ? (L.ew === undefined ? Math.max(4, px * .2) : L.ew) : 0, m = B ? (B.w || 0) / 2 + 2 : ew / 2 + 2;
     const spot = at => { const v = at[0], h = at[1] || 'c'; return [(h === 'l' ? x0 + m : h === 'r' ? x1 - m - bw : (x0 + x1 - bw) / 2) + (L.dx || 0), (v === 't' ? (h === 'l' ? 68 : 82) + m : B && B.band ? H - 5 - bh : H - 22 - bh - m) + (L.dy || 0), bw, bh]; };          // a band lies along the very bottom, on the line that shows how far the panel has got

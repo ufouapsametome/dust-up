@@ -21,7 +21,7 @@
   const pop = (x, y, n = 8) => K => { K.Sound('blow7'); K.dust(x, y, n, 3, .24, '#ffffff'); };
 
   /* ==================== Air Male ==================== */
-  scene(FROM, ROOM, 14.6, [[.4, 'Three weeks ago Fluffer ordered something in a plain brown box.'], [4, 'What came was Muncher, the courier, with crumbs on his chin.'], [7.5, '“Robots bought the parcel company. They open everything now.”'], [11.1, '“Everything?” said Fluffer, and turned a much lighter gray.']],
+  scene(FROM, ROOM, 14.6, [[.4, 'Fluffer had ordered something in a plain brown box.'], [4, 'Instead came Muncher, the courier, crumbs on his chin.'], [7.5, '“Robots bought the post office. They open everything.”'], [11.1, '“Everything?” Fluffer turned a much lighter gray.']],
     [[.8, 'huh'], [2, 'say', 'fluff', 'hm'], [3.9, 'suck7'], [4.35, pop(14, 6.2)], [4.95, bump(.25)], [5.3, 'chomp7', 'junk'], [6.4, 'say', 'snacky', 'yay'], [7.8, 'propeller7'], [9.2, 'laugh', 'swarm'], [11.2, 'say', 'fluff', 'eep'], [11.6, 'unwrap', 'junk'], [12.2, 'laugh', 'head7'], [13, 'say', 'clod', 'hm']],
     (t, K) => {
       tube(K, 14, 6.4); if (t > 4.4 && t < 4.6) chips(K, 14, 5.8, 2); const [mx, my, mq] = arc(t, 4.35, 4.95, 14, 5.6, 12.4, .5, .3); if (t > 4.35) { if (mq < 1) K.bunny('snacky', mx, my, -mq * TAU, 'fly', { vx: -3, vy: -6 }); else stand(K, 'snacky', 12.4, t > 6.2 && t < 7.4 ? joy(t, 0, .4) : 0, t < 5.2 ? 'hurt' : t < 7.4 ? 'happy' : t > 11 ? 'calm' : 'aim'); }
@@ -32,7 +32,7 @@
   const wink = (K, i) => (K.clock * .31 + i * .37) % 1 < .04;
 
   /* ==================== The Lower Intestine ==================== */
-  scene(FROM + 1, ROOM + 1, 14.4, [[.4, 'The plain brown box went down the tubes. So did they.'], [3.7, 'It was dark, wet and warm. Chode said it felt like home.'], [7.1, 'Somebody was squatting behind a pipe. “Occupied!” said Deuce.'], [10.7, '“Express delivery. Twice a day, three times after coffee.”']],
+  scene(FROM + 1, ROOM + 1, 14.4, [[.4, 'The brown box went down the tubes. So did they.'], [3.7, 'Dark, wet and warm. Chode said it felt like home.'], [7.1, 'Somebody squatted behind a pipe. “Occupied!” said Deuce.'], [10.7, '“Express delivery. Twice a day, three times after coffee.”']],
     [...[.7, 1.25, 1.8, 2.35].map(q => [q, pop(6, 5.4, 6)]), [.7, 'say', 'fluff', 'whee'], [1.8, 'say', 'clod', 'oof'], [2.7, bump(.2)], [3.9, 'say', 'clod', 'hm'], [4.8, 'gurgle'], [6.9, 'fart7'], [7.4, 'say', 'scooter', 'eep'], [8.2, 'say', 'fluff', 'eep'], [10.8, 'say', 'scooter', 'hup'], [11.2, 'fart7', 1], [11.7, bump(.3)], [12.2, 'medal'], ...yay(12.6, ['snacky', 'scooter'])],
     (t, K) => {
       creek(K, 14.6, 1.5, false); const bx = 10 + t * 1.75; if (t > 3 && bx < 32) brown(K, max(15.6, bx), 1.05 + wave(bx, K.clock), sin(K.clock * 1.4) * .1); creek(K, 14.6, 1.5, true); prop(K, 'tub', .5, 1.7, 14.4, 0); tube(K, 6, 5.6, 2);
@@ -42,7 +42,7 @@
     });
 
   /* ==================== Tilt-a-Hurl ==================== */
-  scene(FROM + 2, ROOM + 2, 14.6, [[.4, 'The sewer came out behind a fair. Most fairs smell like that.'], [3.9, 'SUX gave away lost mail as prizes. Somebody had won a hip.'], [7.4, 'And there it was, on the top shelf: one plain brown box.'], [10.8, '“Try your luck,” purred the Ringmaster. “Everybody’s a loser.”']],
+  scene(FROM + 2, ROOM + 2, 14.6, [[.4, 'The sewer let out behind a fair. Fairs smell like that.'], [3.9, 'SUX gave out lost mail as prizes. Somebody won a hip.'], [7.4, 'And there, on the top shelf: one plain brown box.'], [10.8, '“Step up,” purred the Ringmaster. “Everybody’s a loser.”']],
     [[.6, 'hop'], [.9, 'hop'], [1.2, 'hop'], [2.4, 'sniff'], [4.1, 'medal'], [5.6, 'say', 'snacky', 'hm'], [7.5, 'twinkle'], [7.9, 'say', 'fluff', 'yay'], [9.7, 'shove7'], [10.4, 'grab7'], [11.6, 'laugh', 'ring7'], [12.6, 'crush7'], [12.8, bump(.3)], [13.2, 'say', 'fluff', 'eep']],
     (t, K) => {
       const X = 14.4, g = K.g; K.shade(X, 0, 6); for (const u of [-3, 3]) { const o = { k: 'prop', fixed: 1, style: 'land', x: 0, y: 0, w: .3, h: 6.4, seed: 4 + u, spec: { look: 'plank7', pts: [[-.15, -3.2], [-.15, 3.2], [.15, 3.2], [.15, -3.2]] } }; K.stamp(Art.item(o), X + u, 3.2); } for (const y of [1.3, 3.3, 5.3]) item(K, 'plank', 6.4, .22, X, y - .22, 0, { mat: 'wood' });
@@ -53,7 +53,7 @@
     });
 
   /* ==================== The Dead Letter Orifice ==================== */
-  scene(FROM + 3, ROOM + 3, 14.8, [[.4, 'The box had been weighed, sniffed and stamped UNDELIVERABLE.'], [3.9, 'Whatever nobody wants ends up at Returns, with a number.'], [7.4, 'There sat the Postmaster General. He hadn’t got it up in years.'], [11, '“No receipt,” he wheezed, “no release.”']],
+  scene(FROM + 3, ROOM + 3, 14.8, [[.4, 'The box was weighed, sniffed and stamped UNDELIVERABLE.'], [3.9, 'Whatever nobody wants ends up at Returns, with a number.'], [7.4, 'The Postmaster General hadn’t gotten it up in years.'], [11, '“No receipt,” he wheezed, “no release.”']],
     [[1, 'press7'], [1.35, 'stamp7'], [1.4, K => { K.shake(.4); K.buzz(50); }], [3, 'reject7'], [4.6, 'bell'], [5.2, 'say', 'snacky', 'hm'], [6.9, 'waddle7'], [8, bump(.3)], [8.6, 'creak'], [11.1, 'reject7'], [12.4, 'laugh', 'post7'], [13, 'return7'], [13.05, K => K.shake(.4)], [13.2, 'say', 'fluff', 'eep']],
     (t, K) => {
       const SX = 12.6, d = t < 1 ? 0 : t < 1.35 ? (t - 1) / .35 : t < 1.7 ? 1 : max(0, 1 - (t - 1.7) / 1.2), y = lerp(6.4, 1.5, d * d), off = glide(t, 2.6, 3.8, 0, 1); if (t < 7.6) { const o = 1 - seg(t, 6.9, 7.6); K.g.globalAlpha = o; prop(K, 'frame7', 2.9, 8.6, SX, 0, { spec: { press: { top: 7, foot: 1.4, w: 2 } } }); string(K, SX, y + .3, SX, 7.9, '#b8703c', .24); item(K, 'stamp7', 2, .6, SX, y, 0, { mat: 'iron' }); K.g.globalAlpha = 1; }
@@ -65,7 +65,7 @@
 
   /* ==================== the end: what was in the box ==================== */
   const brush = () => Art.ui('brush7', 3.6, 1.3, g => { const { box, fill, ink, curve } = Art.cel; g.lineCap = 'round'; for (let i = 0; i < 13; i++) { const x = -1.5 + i * .14; g.strokeStyle = '#3a1c3a'; g.lineWidth = .05; g.beginPath(); g.moveTo(x, .1); g.lineTo(x + (i - 6) * .012, .5); g.stroke(); Art.cel.fill(g, Art.cel.oval(x + (i - 6) * .012, .52, .035), '#fff'); } const p = curve([[-1.7, .06], [-1.5, -.24], [-.9, -.34], [-.1, -.26], [.3, -.12], [1.4, -.16], [1.66, 0], [1.4, .16], [.3, .1], [.1, .16], [-1.5, .18]]); fill(g, p, Art.lin(g, 0, -.34, 0, .18, '#ffb0d2', '#ff5fa2', '#b82a6a')); ink(g, p, '#4a0c2c', .07); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(-.9, -.18, .44, .05, .05, 0, TAU); g.fill(); fill(g, box(.7, -.09, .3, .13, .04), '#ffe28a'); ink(g, box(.7, -.09, .3, .13, .04), '#4a0c2c', .025); });
-  scene(FROM + 4, ROOM + 3, 18.4, [[.4, 'The Postmaster General went back to his sender. Postage due.'], [4, 'Everybody got their mail at last. Some of it was buzzing.'], [7.8, 'Fluffer took her plain brown box home and locked the door.'], [11.8, 'It was a hairbrush. “What did you think it was?”']],
+  scene(FROM + 4, ROOM + 3, 18.4, [[.4, 'The Postmaster went back to his sender. Postage due.'], [4, 'Everybody got their mail at last. Some of it was buzzing.'], [7.8, 'Fluffer took her plain brown box home and locked the door.'], [11.8, 'It was a hairbrush. “What did you think it was?”']],
     [[.6, 'stamp7'], [.65, K => K.shake(.4)], [1.6, 'suck7'], [2.2, 'fan7'], [3, pop(17, 6)], [4.1, 'cheer'], ...yay(4.3, ['snacky', 'scooter', 'clod', 'tacky']), [5, 'tuning'], [6.2, 'tuning'], [8.4, 'lid7'], [9.4, 'say', 'fluff', 'hm'], [10.6, 'unwrap', 'junk'], [11.6, 'twinkle'], [12, 'fanfare'], [14.4, 'tuning'], [15.2, 'say', 'fluff', 'yay'], [16, 'tuning']],
     (t, K) => {
       if (t < 7.6) {

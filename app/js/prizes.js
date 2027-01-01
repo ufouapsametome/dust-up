@@ -68,7 +68,7 @@
 
   /* 10. Every pompom in the house */
   const N1 = 58, CX = 14.6;
-  S[10] = { room: 0, len: 17.4, lines: [[.4, 'Fluffer counted the last hairy ball in the shithole.'], [3.7, '“Where do we put all these balls?”'], [6.1, 'The balls had a suggestion.'], [9.3, 'Chode backed away. “Is that breathing? Is it… throbbing?”'], [12.3, 'The Great Hairy Ball opened his eyes. “Somebody cup me.”']],
+  S[10] = { room: 0, len: 17.4, lines: [[.4, 'Fluffer counted the last hairy ball in the shithole.'], [3.7, '“Where do we put all these balls?”'], [6.1, 'The balls had a suggestion.'], [9.3, 'Chode backed off. “Is it breathing? Throbbing?”'], [12.3, 'The Great Hairy Ball opened his eyes. “Somebody cup me.”']],
     cam: t => { const q = smooth(seg(t, 5.8, 7.4)) - smooth(seg(t, 11.2, 12)); return { x: 2.4 * q, y: 0, z: 1 + .16 * q }; },
     cues(t, cue, Q) {
       cue(.9, 'one', () => Q.Sound('hit', 'fluff', 9)); cue(1.4, 'two', () => Q.Sound('hit', 'fluff', 5)); cue(4.6, 'hm', () => Q.Sound('say', 'fluff', 'hm')); for (let i = 0; i < 30; i++) cue(6.1 + i * .105, 'r' + i, () => Q.Sound('roll1')); cue(8, 'eep', () => Q.Sound('say', 'achoo', 'eep')); cue(9.5, 'sw', () => Q.Sound('swell')); cue(9.6, 'sh', () => Q.shake(.25)); cue(10.3, 'sh2', () => Q.shake(.4));

@@ -53,11 +53,11 @@
 
   const FORTS = {
     tr21: {
-      world: 0, name: 'Product Recall', q: 'quickie fluff quickie fluff', tough: 1, star: ['shots', 2], pom: [12000, 16000], tip: 'He is a plow. Let him push',
-      hints: ['The ball has a sticker on it. Recall brings it back the way it came, through whoever is standing there.', 'It is on the wrong side of the hump. But right behind it there is somebody who does nothing but push.', 'A double over the roof, far enough back that he can see it through the skylight. When the ball is over the hump, hit Recall.'],
+      world: 0, name: 'Product Recall', q: 'quickie fluff quickie fluff', tough: 1, star: ['shots', 2], pom: [12000, 16000], tip: 'He’s a plow. Let him push',
+      hints: ['The ball has a sticker on it. Recall brings it back the way it came, through whoever is standing there.', 'It’s on the wrong side of the hump. But right behind it there is somebody who does nothing but push.', 'A double over the roof, far enough back that he can see it through the skylight. When the ball is over the hump, hit Recall.'],
       lines: [['a ghost he can see through the skylight, then Recall', 'quickie:34:x19', 'fluff:23.4:-:1:3'], ['a ghost right over the ball: it never gets across the hump', 'quickie:30:x14', 'fluff:23.4:-:1:3']],
       two: { q: 'quickie quickie fluff fluff', tough: 1, star: ['ghosts', 1], pom: [8500, 12500],
-        hints: ['There is another one at the far end now, and he is looking right at the ball.', 'He has to turn around first. A double behind him, out past the far end, will do.', 'The far one first. Then one over the roof for the pusher. Then Recall.'],
+        hints: ['There’s another one at the far end now, and he’s looking right at the ball.', 'He has to turn around first. A double behind him, out past the far end, will do.', 'The far one first. Then one over the roof for the pusher. Then Recall.'],
         lines: [['turn the far one around, then the pusher, then Recall', 'quickie:62:x25', 'quickie:34:x19:1:2', 'fluff:23.4:-:1:3'], ['the one spot they can both see', 'quickie:58:x26', 'quickie:23.4:-:1:3'], ['like last time: it bounces off the far one', 'quickie:34:x19', 'quickie:23.4:-:1:3']] },
       build(b, two) {
         b.placard(['RETURNS', 'THE WAY IT CAME'], 6.35, 0, 4, 2.15, { b: 1.3 }); const H = 3.3, T = 3.85;
@@ -69,11 +69,11 @@
       }
     },
     tr22: {
-      world: 0, name: 'Clogged', q: 'quickie fluff fluff fluff', tough: 1, star: ['shots', 3], pom: [8000, 12000], tip: 'First he is in the way. Then he is the way',
-      hints: ['There is a toilet in the middle of the road, and the ball does not fly over toilets.', 'Plowboy has exactly the right size for it. He just has to be invited.', 'A double on the far side, and he drops in. Push the ball over his back. When it is through with them, flush.'],
+      world: 0, name: 'Clogged', q: 'quickie fluff fluff fluff', tough: 1, star: ['shots', 3], pom: [8000, 12000], tip: 'First he’s in the way. Then he’s the way',
+      hints: ['There’s a toilet in the middle of the road, and the ball doesn’t fly over toilets.', 'Plowboy has exactly the right size for it. He just has to be invited.', 'A double on the far side, and he drops in. Push the ball over his back. When it’s through with them, flush.'],
       lines: [['into the bowl, the ball over his back, then flush', 'quickie:42:x18', 'fluff:28:-:1:2', 'fluff:31:-:1:3'], ['the ball first: it is gone', 'quickie:28', 'fluff:31:-:1:3']],
       two: { q: 'quickie fluff fluff fluff fluff', tough: 1, star: ['shots', 4], pom: [8000, 12000],
-        hints: ['That is a bigger bowl. He goes all the way down, and the ball goes in right after him.', 'The nurse has a pill that makes a robot bigger. It hangs right over the bowl.', 'Get him in there first, then call the nurse. When he fills it out, the ball over his back, and flush.'],
+        hints: ['That’s a bigger bowl. He goes all the way down, and the ball goes in right after him.', 'The nurse has a pill that makes a robot bigger. It hangs right over the bowl.', 'Get him in there first, then call the nurse. When he fills it out, the ball over his back, and flush.'],
         lines: [['into the bowl, the pill, the ball, then flush', 'quickie:44:x18', 'fluff:-6:-:1:1', 'fluff:30:-:1:2', 'fluff:33:-:1:3'], ['no pill: the ball goes in after him', 'quickie:44:x18', 'fluff:30:-:1:2', 'fluff:33:-:1:3']] },
       build(b, two) {
         b.placard(['RESTROOM', two ? 'FOR BIG JOBS ONLY' : 'PLEASE FLUSH'], 5.6, 0, 3.6, 2.15, { b: 1.3 });
@@ -86,7 +86,7 @@
     },
     tr23: {
       world: 0, name: 'Call Her a Cab', q: 'quickie quickie fluff quickie', tough: 1, star: ['onefare', 0], pom: [6000, 10000], tip: 'A cab takes anybody',
-      hints: ['The cab takes whoever lands in its seat. Nobody has to ask for a ride.', 'She would never climb in by herself. But she runs from whatever comes too close, and there is a hatch in that floor.', 'Scare her to the left until she stands on the hatch over the seat. That takes two. Then hit the plunger.'],
+      hints: ['The cab takes whoever lands in its seat. Nobody has to ask for a ride.', 'She would never climb in by herself. But she runs from whatever comes too close, and there’s a hatch in that floor.', 'Scare her to the left until she stands on the hatch over the seat. That takes two. Then hit the plunger.'],
       lines: [['two scares, then the hatch', 'quickie:67:x19', 'quickie:71:x16.5:1:2', 'fluff:-5:-:1:1'], ['from the left: she runs the wrong way', 'quickie:60:x14.5', 'quickie:67:x19:1:2', 'fluff:-5:-:1:1']],
       two: { q: 'quickie quickie fluff quickie fluff', tough: 1, star: ['shots', 3], pom: [10000, 14000],
         hints: ['One cab, one seat, two ladies.', 'The plunger opens both hatches. One of them is over the seat, and the other one is over the road.', 'The near one first: one scare, and she stands on the near hatch. Then the far one, onto the far hatch. Then the plunger. One gets a ride, and the other one gets the cab.'],
@@ -103,7 +103,7 @@
     },
     tr24: {
       world: 0, name: 'Maximum Occupancy', q: 'fluff quickie quickie fluff fluff', tough: 1, star: ['onecall', 0], pom: [9000, 13000], tip: 'It holds one robot. One thin robot',
-      hints: ['That elevator was built for one robot, and he only just fits.', 'There is a blue pill on the ground floor. After that he would still get in. He just would not like the ceiling.', 'The bell takes him down. A double past the far end sends him over the pill and through the crowd. One in front of the house calls him back in. Then Recall.'],
+      hints: ['That elevator was built for one robot, and he only just fits.', 'There’s a blue pill on the ground floor. After that he would still get in. He just wouldn’t like the ceiling.', 'The bell takes him down. A double past the far end sends him over the pill and through the crowd. One in front of the house calls him back in. Then Recall.'],
       lines: [['down, out over the pill, back in, and up', 'fluff:10', 'quickie:54:x26.8:1:1', 'quickie:-4:x8:1:3', 'fluff:40:-:1:3'], ['down and up again: he enjoyed that', 'fluff:10', 'quickie:40:-:1:2']],
       two: { q: 'quickie fluff quickie fluff quickie', tough: 1, star: ['shots', 4], pom: [12500, 16500],
         hints: ['Somebody is downstairs already, right next to the pill.', 'It makes a difference who gets it. The one in the elevator can wait.', 'A double past the far end, and the one downstairs takes the pill on his way. The bell. A double in front of the house, and he squeezes in with the other one. Then Recall.'],
@@ -122,7 +122,7 @@
       hints: ['A chandelier only falls once. Unless it has a sticker on it, and somebody presses Recall.', 'He runs over whoever stands between him and a double. Even family.', 'A double high over the chandelier: he runs over one of them and stops right under it. Cut the rope and open the door. Then Recall, and while it hangs up there, chase the other one in under it.'],
       lines: [['over the first one, the chandelier, and the second one under it when it comes down again', 'quickie:64:x15.4', 'fluff:44:-:1:2', 'fluff:19:-:1:2', 'quickie:-2:-:1:1.2'], ['the same, with the rope cut on the way to the plunger', 'quickie:73:x15.8', 'fluff:44:-:1:2', 'fluff:19:-:1:2', 'quickie:-2:-:1:1.2'], ['the chandelier first: there is nobody under it', 'quickie:44', 'fluff:19:-:1:2']],
       two: { q: 'fluff quickie fluff quickie fluff fluff', tough: 1, star: ['shots', 4], pom: [9500, 13500],
-        hints: ['His wheels are clamped, and he could not stand in a worse place.', 'There is a wife behind each door. And every time the chandelier goes up, there is room under it for one more.', 'Cut the rope. A double behind the one on the right, and Recall: she runs in while it is up there. Then the one on the left, and Recall again.'],
+        hints: ['His wheels are clamped, and he couldn’t stand in a worse place.', 'There’s a wife behind each door. And every time the chandelier goes up, there’s room under it for one more.', 'Cut the rope. A double behind the one on the right, and Recall: she runs in while it’s up there. Then the one on the left, and Recall again.'],
         lines: [['the rope, then one wife at a time', 'fluff:46', 'quickie:63.5:l.4:1:2', 'fluff:20:-:1:.3', 'quickie:-4:x12.5:1:3', 'fluff:20:-:1:.3'], ['both of them at once', 'fluff:46', 'quickie:63.5:l.4:1:2', 'fluff:20:-:1:0', 'quickie:-4:x12.5:1:0'], ['Recall with nobody behind her: she stays where she is', 'fluff:46', 'quickie:20:-:1:2', 'fluff:20:-:1:3']] },
       build(b, two) {
         b.placard(two ? ['WEDDING HALL', 'THIRD ONE IS FREE'] : ['WEDDING HALL', 'NO REFUNDS ON THE FIRST ONE'], 5.6, 0, 3.6, 2.15, { b: 1.3 });
@@ -134,10 +134,10 @@
     },
     tr26: {
       world: 1, name: 'Tag Team', q: 'quickie fluff quickie fluff', tough: 1, star: ['ghosts', 1], pom: [10000, 14000], tip: 'One double, two admirers',
-      hints: ['A plow on a grating is perfectly safe. A skeleton on a grating is not.', 'They both come running for a double. One of them on the ground, and one in the air.', 'Leave a double in the air, right over the grating. He stops under it, and the officer takes care of the rest. Then take care of the officer.'],
+      hints: ['A plow on a grating is perfectly safe. A skeleton on a grating isn’t.', 'They both come running for a double. One of them on the ground, and one in the air.', 'Leave a double in the air, right over the grating. He stops under it, and the officer takes care of the rest. Then take care of the officer.'],
       lines: [['a ghost in the air over the grating, then the officer while he has his hands full', 'quickie:24:x16.2', 'fluff:29:-:1:.4'], ['the officer first: now there is nobody to x-ray anybody', 'quickie:50', 'fluff:29:-:1:1', 'quickie:24:x16.2:1:2']],
       two: { q: 'quickie quickie fluff quickie fluff', tough: 1, star: ['shots', 3], pom: [15500, 19500],
-        hints: ['He is behind bars, they are in the middle, and the pit is on our side.', 'Bones go through bars sideways, too.', 'A double over the bars, and he drives through them as a skeleton. The next one over the pit, and he takes everybody along. Then the officer.'],
+        hints: ['He’s behind bars, they’re in the middle, and the pit is on our side.', 'Bones go through bars sideways, too.', 'A double over the bars, and he drives through them as a skeleton. The next one over the pit, and he takes everybody along. Then the officer.'],
         lines: [['through the bars, over the crowd and into the pit, then the officer', 'quickie:26:x18', 'quickie:21:x11.2:1:1', 'fluff:24:-:1:.4'], ['straight over the pit: he never gets past the bars', 'quickie:21:x11.2', 'quickie:24:-:1:.4']] },
       build(b, two) {
         b.placard(two ? ['NO ENTRY', 'EXCEPT BONES'] : ['ROAD WORK', 'MIND THE GRATE'], 6.35, 0, 4, 2.15, { b: 1.3 }); const Y = 1.5, G0 = 15.2, G1 = 17.8, H = Y + 1.9;
@@ -153,10 +153,10 @@
     },
     tr27: {
       world: 1, name: 'Jaywalkers', q: 'fluff clod fluff', tough: 1, star: ['shots', 2], pom: [8000, 12000], tip: 'Everybody stops for a good show',
-      hints: ['The cab runs over anybody who stands in the road. Right now nobody does.', 'They would all come down for a talking head. There is one up on that screen, and the bell on the roof turns him on.', 'Ring the bell, and wait until they are all in the road. Then Chode at the button over the cab. That opens the barrier, and he drops right into the back seat.'],
+      hints: ['The cab runs over anybody who stands in the road. Right now nobody does.', 'They would all come down for a talking head. There’s one up on that screen, and the bell on the roof turns him on.', 'Ring the bell, and wait until they’re all in the road. Then Chode at the button over the cab. That opens the barrier, and he drops right into the back seat.'],
       lines: [['the show, and then one Chode for the barrier and the cab', 'fluff:35', 'clod:24:-:1:2'], ['the barrier first, but without a passenger', 'fluff:17', 'clod:38:-:1:2', 'fluff:-4:-:1:2'], ['the cab first: nobody is in the road yet', 'fluff:17', 'clod:-2:-:1:2', 'fluff:35:-:1:3']],
       two: { q: 'fluff quickie clod quickie', tough: 1, star: ['shots', 3], pom: [11500, 15500],
-        hints: ['Plowboy does not watch television. He just stands in the road, and the cab does not run over a plow that is looking at it.', 'There is a window in the back wall. It has bars, but he can see out.', 'Ring the bell. When they are all in the road, leave a double out behind the house: he goes right through them. Then send the cab after him.'],
+        hints: ['Plowboy doesn’t watch television. He just stands in the road, and the cab doesn’t run over a plow that’s looking at it.', 'There’s a window in the back wall. It has bars, but he can see out.', 'Ring the bell. When they’re all in the road, leave a double out behind the house: he goes right through them. Then send the cab after him.'],
         lines: [['the show, the plow through the audience, and the cab up his behind', 'fluff:35', 'quickie:54:x27:1:2', 'clod:-2:-:1:3'], ['no cab: he runs them over and gets away with it', 'fluff:35', 'quickie:54:x27:1:2']] },
       build(b, two) {
         b.placard(two ? ['TONIGHT', 'STANDING ROOM ONLY'] : ['ROAD CLOSED', 'DURING THE SHOW'], 5.4, 0, 3.4, 2.15, { b: 1.3 }); const E = two ? 18.2 : 17.8, T = 16.9, L = 12.6, S = 19.6, R = 23.6, H = 5.4, h = 3;
@@ -169,10 +169,10 @@
     },
     tr28: {
       world: 1, name: 'Press Conference', q: 'fluff clod quickie fluff', tough: 1, star: ['shots', 3], pom: [12000, 16000], tip: 'No further questions',
-      hints: ['They all come when the head starts talking. If somebody opens the door for them.', 'Where they stand and listen, there is a grating, and a shredder under it. All that is missing is an x-ray.', 'Open the door and ring the bell. When they stand on the grating, a double on the roof right above it. They go down, and the head takes the officer with him.'],
+      hints: ['They all come when the head starts talking. If somebody opens the door for them.', 'Where they stand and listen, there’s a grating, and a shredder under it. All that is missing is an x-ray.', 'Open the door and ring the bell. When they stand on the grating, a double on the roof right above it. They go down, and the head takes the officer with him.'],
       lines: [['the door, the show, and security', 'fluff:35', 'clod:16:-:1:2', 'quickie:33:x16.8:1:1.2'], ['no officer: they just stand there and listen', 'fluff:35', 'clod:16:-:1:2']],
       two: { q: 'fluff clod quickie quickie fluff', tough: 1, star: ['multi', 5], pom: [22500, 26500],
-        hints: ['Two rooms, one plunger. When one door opens, the other one shuts.', 'The ones on the right can walk in right away. The ones on the left are waiting for you. And he is only going to talk for so long.', 'Ring the bell. When the right side is in, hit the plunger for the left side. Then a double on the roof before he is done.'],
+        hints: ['Two rooms, one plunger. When one door opens, the other one shuts.', 'The ones on the right can walk in right away. The ones on the left are waiting for you. And he’s only going to talk for so long.', 'Ring the bell. When the right side is in, hit the plunger for the left side. Then a double on the roof before he’s done.'],
         lines: [['the show, the other door, and security', 'fluff:13.5', 'clod:35:-:1:.4', 'quickie:33:x16.8:1:.6'], ['like last time: half of them stay in their room', 'fluff:35', 'clod:13.5:-:1:2', 'quickie:33:x16.8:1:1.2']] },
       build(b, two) {
         b.placard(['PRESS ROOM', 'NO FURTHER QUESTIONS'], 6, 0, 3.8, 2.15, { b: 1.3 }); const T = 17, Y = 1.3, L = two ? 10.4 : 14.2, R = 24.4, H = 4.95, h = 3.5, G = 2.2;
@@ -186,10 +186,10 @@
     },
     tr29: {
       world: 1, name: 'Connecting Flight', q: 'fluff quickie fluff quickie fluff', tough: 1, star: ['shots', 3], pom: [16500, 20500], tip: 'One stop for a second x-ray',
-      hints: ['Bones last for about a second. After that, a ball is a ball again.', 'The gate gets it through the first grating. For the second one it needs another x-ray, and there is an officer around.', 'Push the ball through the gate. Then a double over the second grating, so that he comes and has a look at it. Then the officer himself, while he is at it.'],
+      hints: ['Bones last for about a second. After that, a ball is a ball again.', 'The gate gets it through the first grating. For the second one it needs another x-ray, and there’s an officer around.', 'Push the ball through the gate. Then a double over the second grating, so that he comes and has a look at it. Then the officer himself, while he’s at it.'],
       lines: [['the ball, the officer over it, then the officer', 'fluff:41', 'quickie:42:x21:1:3', 'fluff:46:-:1:.4'], ['the officer first: the ball stays where it is', 'fluff:46', 'quickie:41:-:1:2']],
       two: { q: 'fluff quickie quickie fluff quickie fluff', tough: 1, star: ['shots', 4], pom: [16500, 20500],
-        hints: ['The gate is out of order. There is only one x-ray left around here, and it wears a hat.', 'Nobody says he cannot look at the same ball twice.', 'Push the ball onto the first grating, and leave a double over it. When it is through, leave one over the second grating. Then him, before he flies home.'],
+        hints: ['The gate is out of order. There’s only one x-ray left around here, and it wears a hat.', 'Nobody says he can’t look at the same ball twice.', 'Push the ball onto the first grating, and leave a double over it. When it’s through, leave one over the second grating. Then him, before he flies home.'],
         lines: [['the ball, the officer over it, and over it again, then the officer', 'fluff:41', 'quickie:42:x15.5:1:3', 'quickie:42:x21:1:3', 'fluff:46:-:1:.4'], ['like last time: it never gets through the first one', 'fluff:41', 'quickie:42:x21:1:3', 'quickie:46:-:1:.4']] },
       build(b, two) {
         b.placard(['CONNECTING FLIGHT', 'PLEASE HOLD YOUR BALLS'], 5.8, 0, 3.8, 2.15, { b: 1.3 }); const L = 10.2, R = 22.4, G = 14, D = 20.2;
@@ -200,11 +200,11 @@
       }
     },
     tr30: {
-      world: 1, name: 'Mile High Club', boss: true, q: 'quickie fluff quickie fluff', tough: 1, star: ['multi', 5], pom: [15500, 19500], tip: 'He is already looking at them. Leave him there',
-      hints: ['Break the pane, and everything that is loose goes out through it. Bars do not hold bones.', 'The officer is on them already. The one who holds on is Plowboy, unless he has somebody to chase.', 'A double right under the officer: Plowboy comes running, and the officer stays where he is. Then the pane.'],
+      world: 1, name: 'Blowing Through Customs', boss: true, q: 'quickie fluff quickie fluff', tough: 1, star: ['multi', 5], pom: [15500, 19500], tip: 'He’s already looking at them. Leave him there',
+      hints: ['Break the pane, and everything that’s loose goes out through it. Bars don’t hold bones.', 'The officer is on them already. The one who holds on is Plowboy, unless he has somebody to chase.', 'A double right under the officer: Plowboy comes running, and the officer stays where he is. Then the pane.'],
       lines: [['a ghost right under the officer, then the pane', 'quickie:22:x16', 'fluff:54:-:1:.8'], ['a ghost next to Plowboy: the officer goes there, and the bars hold the others', 'quickie:18:x19', 'fluff:54:-:1:.4'], ['the pane first: Plowboy holds on', 'quickie:54', 'fluff:0:-:1:1']],
       two: { q: 'fluff quickie fluff quickie fluff', tough: 1, star: ['shots', 3], pom: [18000, 22000],
-        hints: ['They are under a solid roof this time, and he is shining his light on nobody.', 'They would get up and move for a talking head.', 'Ring the bell, so that they come and stand in his light. A double right under the officer. Then the pane.'],
+        hints: ['They’re under a solid roof this time, and he’s shining his light on nobody.', 'They would get up and move for a talking head.', 'Ring the bell, so that they come and stand in his light. A double right under the officer. Then the pane.'],
         lines: [['the show, the ghost, the pane', 'fluff:4', 'quickie:22:x16:1:1', 'fluff:54:-:1:.4'], ['the pane first: nobody is standing in the light yet', 'fluff:54', 'quickie:22:x16']] },
       build(b, two) {
         b.placard(['MILE HIGH CLUB', 'MEMBERS ONLY'], 6, 0, 3.8, 2.15, { b: 1.3 });
@@ -219,7 +219,7 @@
       hints: ['Gas lifts anybody, even you. And it holds you up there until you tap.', 'With two grates open it goes to the first floor. With one it goes to the second.', 'Throw Quickie in at the bottom, and tap when he floats at the first floor. Then Chode on the other grate, and ride to the second.'],
       lines: [['the first floor, a plug, and the second floor', 'quickie:0:2.2', 'clod:-12:-:1:2', 'quickie:0:2.6:1:2'], ['Chode in the elevator: now it is out of order', 'quickie:0:2.2', 'clod:0:-:1:2', 'quickie:0:2.6:1:2']],
       two: { q: 'quickie fluff quickie quickie', tough: 1, star: ['shots', 3], pom: [9500, 13500],
-        hints: ['Plowboy sits on the other grate, and his behind is right there in front of you. Do not.', 'As long as he sits there, the elevator goes to the second floor. After that, it never will again.', 'The second floor first. Then his behind. Then the first floor.'],
+        hints: ['Plowboy sits on the other grate, and his behind is right there in front of you. Don’t.', 'As long as he sits there, the elevator goes to the second floor. After that, it never will again.', 'The second floor first. Then his behind. Then the first floor.'],
         lines: [['the second floor while he is still sitting there, then his behind, then the first floor', 'quickie:0:2.6', 'fluff:-16:-:1:2', 'quickie:0:2.2:1:2'], ['his behind first: nobody gets to the second floor anymore', 'quickie:-16', 'fluff:70:-:1:1', 'quickie:0:2.2:1:2', 'quickie:0:2.2:1:2']] },
       build(b, two) {
         b.placard(['ELEVATOR', 'RUNS ON BEANS'], 17.4, 0, 2.8, 1.85, { b: 1.3 }); const F = .3, B = 7, V = 12.2, P = 6.6, A = V - 1.05, C = V + 1.05, R = 21.4, Y1 = 2.5, Y2 = 5.8, G = 1.75, T = 8.4;
@@ -230,10 +230,10 @@
     },
     tr32: {
       world: 2, name: 'The Seven-Inch Itch', q: 'rebound clod rebound', tough: 1, star: ['shots', 2], pom: [3000, 7000], tip: 'The wind goes where it can',
-      hints: ['There is a fan up there. All she needs is to stand on that grate, and a lot more wind.', 'She runs from whatever comes at her. So something has to come at her from behind.', 'Rebound off the far wall and in at the back window. When she floats over the grate, sit Chode on the other one.'],
+      hints: ['There’s a fan up there. All she needs is to stand on that grate, and a lot more wind.', 'She runs from whatever comes at her. So something has to come at her from behind.', 'Rebound off the far wall and in at the back window. When she floats over the grate, sit Chode on the other one.'],
       lines: [['off the far wall and in at the back window, then sit on the other grate', 'rebound:35', 'clod:-14:-:1:2'], ['she never gets to the grate: she has not been scared from behind', 'rebound:20', 'clod:-14:-:1:2']],
       two: { q: 'clod clod quickie clod', tough: 1, star: ['shots', 2], pom: [7000, 11000],
-        hints: ['There is no wall back there anymore. There is another grate.', 'Chode is heavy enough to shut a grate, and ugly enough to scare a lady.', 'One Chode on the grate in front of you. The other one high over the house, right down onto the grate behind it. She will take off by herself.'],
+        hints: ['There’s no wall back there anymore. There’s another grate.', 'Chode is heavy enough to shut a grate, and ugly enough to scare a lady.', 'One Chode on the grate in front of you. The other one high over the house, right down onto the grate behind it. She’ll take off by herself.'],
         lines: [['sit on both: when he comes down behind the house, she runs', 'clod:-14', 'clod:69.5:-:1:2'], ['the one behind the house first', 'clod:69.5', 'clod:-14:-:1:2']] },
       build(b, two) {
         b.placard(['WINDY CORNER', two ? 'NOW WITH MORE WIND' : 'HOLD ON TO YOUR SKIRT'], 10, 0, 3, 2.15, { b: 1.3 }); const F = .3, A = 15.2, B = 7, L = 13.2, M = 16.9, R = 19, C = 20.9, T = 4.7, W = 23.4, P = 4.2, N = 2.7;
@@ -244,10 +244,10 @@
     },
     tr33: {
       world: 2, name: 'Two for One', q: 'fluff quickie fluff quickie', tough: 1, star: ['multi', 4], pom: [12000, 16000], tip: 'Something for everybody',
-      hints: ['They only lean out if there is something to look at. And there are windows on both sides.', 'A double in front does nothing for the ones in the back. But Fupa hangs back there, and a rub is good for one more tap.', 'Drop a coin and take a breath. Then Quickie high over the house: tap in front of it, touch the belly, tap again.'],
+      hints: ['They only lean out if there’s something to look at. And there are windows on both sides.', 'A double in front does nothing for the ones in the back. But Fupa hangs back there, and a rub is good for one more tap.', 'Drop a coin and take a breath. Then Quickie high over the house: tap in front of it, touch the belly, tap again.'],
       lines: [['a coin, one ghost in front, the belly, and one ghost behind', 'fluff:24', 'quickie:39:x10+r.2:1:1'], ['one ghost: only half of them lean out', 'fluff:24', 'quickie:39:x10:1:1']],
       two: { q: 'fluff quickie fluff quickie', tough: 1, star: ['multi', 6], pom: [15000, 19000],
-        hints: ['Three floors, a fence in front, and an awning in the back.', 'Behind that fence they only see what is right above them. Under that awning they only see what is way down.', 'The coin. The first tap when he is over the fence. Touch the belly, and wait with the second tap until he is almost down.'],
+        hints: ['Three floors, a fence in front, and an awning in the back.', 'Behind that fence they only see what’s right above them. Under that awning they only see what’s way down.', 'The coin. The first tap when he’s over the fence. Touch the belly, and wait with the second tap until he’s almost down.'],
         lines: [['the first tap over the fence, the second one at the bottom', 'fluff:13', 'quickie:47:x12+r.6:1:1.2'], ['the second tap too high: the one under the awning sees nothing', 'fluff:13', 'quickie:47:x12+r.1:1:1.2']] },
       build(b, two) {
         b.placard(['PEEP SHOW', two ? 'THREE FLOORS, TWO SIDES' : 'FRONT AND BACK'], 5.8, 0, 3.8, 2.15, { b: 1.3 }); const F0 = 13.4, F1 = 19.2, M = (F0 + F1) / 2, H = 2.3, W = 23, N = two ? 3 : 2;
@@ -257,7 +257,7 @@
       }
     },
     tr34: {
-      world: 2, name: 'Ding Dong Ditch', q: 'rebound rebound rebound', tough: 1, star: ['shots', 2], pom: [9000, 13000], tip: 'Ring once. Then let yourself in',
+      world: 2, name: 'Let Yourself In', q: 'rebound rebound rebound', tough: 1, star: ['shots', 2], pom: [9000, 13000], tip: 'Ring once. Then let yourself in',
       hints: ['The doorbell is on the wall back there. It opens the back door. And it shuts it again, if you ring twice.', 'Rebound always comes back. If she hits the bell, the door is open by the time she gets there.', 'Ring, and she flies straight into his behind. The next one has to come off the wall above the bell, and run through to the button inside.'],
       lines: [['ring, and straight into his behind. The next one must not ring', 'rebound:34', 'rebound:43:-:1:2'], ['ring twice: the door is shut again', 'rebound:34', 'rebound:34:-:1:2']],
       two: { q: 'rebound rebound rebound', tough: 1, star: ['shots', 2], pom: [9000, 13000],
@@ -272,7 +272,7 @@
     },
     tr35: {
       world: 2, name: 'Sit on It and Spin', boss: true, q: 'quickie clod fluff quickie fluff', tough: 1, star: ['shots', 3], pom: [12000, 16000], tip: 'Every hole needs somebody to sit on it',
-      hints: ['There is a crowd over one of the grates, and a fan over the crowd. But the wind has too many ways out.', 'Plowboy is heavy enough to shut one. Once he sits on it, he does not get up again.', 'A double over his grate, and Chode on the near one. And leave that behind of his alone until the crowd is gone.'],
+      hints: ['There’s a crowd over one of the grates, and a fan over the crowd. But the wind has too many ways out.', 'Plowboy is heavy enough to shut one. Once he sits on it, he doesn’t get up again.', 'A double over his grate, and Chode on the near one. And leave that behind of his alone until the crowd is gone.'],
       lines: [['a ghost over the grate for Plowboy, Chode on the other one, and only then his behind', 'quickie:22:x14', 'clod:-12:-:1:3', 'fluff:-2:-:1:3'], ['his behind too soon', 'quickie:22:x14', 'clod:-2:-:1:3', 'fluff:-12:-:1:3']],
       two: { q: 'quickie clod fluff rebound rebound', tough: 1, star: ['shots', 4], pom: [11500, 15500],
         hints: ['One more plow, one more grate. And still only one Chode.', 'They both come running for the same double.', 'A double between the two of them, and Chode on the near grate. When the crowd is gone, one behind from the front, and the other one off the wall.'],
@@ -287,7 +287,7 @@
     },
     tr36: {
       world: 3, name: 'Push Comes to Shove', q: 'quickie quickie quickie', tough: 1, star: ['shots', 2], pom: [9000, 13000], tip: 'He can only push. So where does he have to be?',
-      hints: ['The ball belongs in the cradle, and it is much too heavy for you.', 'Plowboy could do it. But he would have to stand on the other side of it.', 'A double far out on the right gets him down from that shelf. Then one over the cradle, and he shoves it all the way home.'],
+      hints: ['The ball belongs in the cradle, and it’s much too heavy for you.', 'Plowboy could do it. But he would have to stand on the other side of it.', 'A double far out on the right gets him down from that shelf. Then one over the cradle, and he shoves it all the way home.'],
       lines: [['off the shelf on the far side, and then back', 'quickie:42:x19', 'quickie:9:x8:1:3'], ['the near side first: he sits in the cradle himself', 'quickie:9:x8', 'quickie:42:x19:1:3']],
       two: { q: 'quickie zip quickie quickie', tough: 1, star: ['shots', 3], pom: [9000, 13000],
         hints: ['Somebody left the gravity off. Everything flies a little too far.', 'Even that ball. If he shoves it now, it goes right over the cradle.', 'Get him down on the far side. Shocker at the console. Then one over the cradle.'],
@@ -301,11 +301,11 @@
       }
     },
     tr37: {
-      world: 3, name: 'Undermined', q: 'quickie quickie quickie quickie', tough: 1, star: ['multi', 4], pom: [11500, 15500], tip: 'He will follow you anywhere. Take the long way',
-      hints: ['Where he has been, there is no floor. They are standing on a lot of floor.', 'On the short way there is a rock, and it gets him before he gets to them.', 'A double low down in front of the hill. Then one past the far end, so that he comes up from below. Then one over the rock.'],
+      world: 3, name: 'Undermined', q: 'quickie quickie quickie quickie', tough: 1, star: ['multi', 4], pom: [11500, 15500], tip: 'He’ll follow you anywhere. Take the long way',
+      hints: ['Where he has been, there’s no floor. They’re standing on a lot of floor.', 'On the short way there is a rock, and it gets him before he gets to them.', 'A double low down in front of the hill. Then one past the far end, so that he comes up from below. Then one over the rock.'],
       lines: [['down in front, around below, and back to the rock', 'quickie:-8:x8.6', 'quickie:46:x22:1:2', 'quickie:60:x15.4:1:4'], ['straight across: the rock gets him first', 'quickie:46:x22', 'quickie:60:x15.4:1:4']],
       two: { q: 'quickie quickie quickie quickie quickie', tough: 1, star: ['shots', 4], pom: [14500, 18500],
-        hints: ['Two rooms, one drill, and the rock is right between them.', 'He goes wherever you call him. So never call him across the middle.', 'One over the first room. One low in front of the hill. One past the far end. And when there is nothing left to dig, one over the rock.'],
+        hints: ['Two rooms, one drill, and the rock is right between them.', 'He goes wherever you call him. So never call him across the middle.', 'One over the first room. One low in front of the hill. One past the far end. And when there’s nothing left to dig, one over the rock.'],
         lines: [['under the first room, back out, around below, and to the rock', 'quickie:66:x15', 'quickie:-8:x8.6:1:3', 'quickie:46:x23:1:3', 'quickie:58:x17.4:1:4'], ['from the first room straight across: that is where the rock is', 'quickie:66:x15', 'quickie:46:x23:1:3', 'quickie:58:x17.4:1:4']] },
       build(b, two) {
         b.placard(['WE ARE HIRING', 'OWN DRILL REQUIRED'], 5.6, 0, 3.4, 2.15, { b: 1.3 }); const R = .8, Y = 3.7, D = 1.1, L = 10.4, S = 12, C = two ? 17.4 : 15, E = two ? 23.2 : 21, H = 6.2, K = Y + R;
@@ -317,10 +317,10 @@
     },
     tr38: {
       world: 3, name: 'Special Delivery', q: 'quickie quickie quickie', tough: 1, star: ['shots', 1], pom: [7500, 11500], tip: 'He shoves, the cab drives',
-      hints: ['The ball has to get to the cradle, and there is a cab going that way.', 'Plowboy shoves whatever is in front of him. Off a ledge, for example.', 'Open the barrier with a high one. Then a double right over the end of the ledge. Any farther out, and he shoves too hard.'],
+      hints: ['The ball has to get to the cradle, and there’s a cab going that way.', 'Plowboy shoves whatever is in front of him. Off a ledge, for example.', 'Open the barrier with a high one. Then a double right over the end of the ledge. Any farther out, and he shoves too hard.'],
       lines: [['the barrier, and then a ghost over the end of the ledge', 'quickie:67.5', 'quickie:32:x11.6:1:2'], ['one bunny for everything: he takes the cab himself, it throws him at the button, and by the time it is back the ball is on its way', 'quickie:74:2.6'], ['the shove first: the cab stops at the barrier', 'quickie:32:x11.6', 'quickie:67.5:-:1:2'], ['a ghost too far out: the ball sails right over the seat', 'quickie:67.5', 'quickie:32:x15:1:2']],
       two: { q: 'rebound fluff quickie rebound quickie', tough: 1, star: ['shots', 3], pom: [15000, 19000],
-        hints: ['There is a plow in the road, and the cab does not argue with plows.', 'He is showing his behind to that wall back there. Rebound knows about walls.', 'Rebound off the far wall and into his behind. The barrier. Then a double over the end of the ledge.'],
+        hints: ['There’s a plow in the road, and the cab doesn’t argue with plows.', 'He’s showing his behind to that wall back there. Rebound knows about walls.', 'Rebound off the far wall and into his behind. The barrier. Then a double over the end of the ledge.'],
         lines: [['the one in the road first, off the far wall', 'rebound:35', 'fluff:67.5:-:1:2', 'quickie:32:x11.6:1:2'], ['like last time: the cab stops at the plow', 'rebound:67.5', 'fluff:80:-:1:1', 'quickie:32:x11.6:1:2']] },
       build(b, two) {
         const Y = 3.2, E = 20.9, X = 25; b.placard(['DELIVERIES', 'IN THE REAR'], 5.4, 0, 3, 2.15, { b: 1.3 }); b.land('shaft', [[7.4, Y - .35], [12.6, Y - .35], [12.6, Y], [11, Y], [10.75, Y - .05], [10.5, Y], [7.4, Y]]); b.guy('plowboy', 8.5, Y); b.orb(10.75, Y - .05, { heavy: 1.2 });
@@ -329,11 +329,11 @@
       }
     },
     tr39: {
-      world: 3, name: 'Kicked Upstairs', q: 'zip rebound rebound', tough: 1, star: ['shots', 2], pom: [3000, 7000], tip: 'She gets up there if she is light enough',
-      hints: ['The button up there opens the floor under them. And there is only one way up.', 'Rebound can kick herself up from a wall. She would get a lot higher if there were less of her.', 'Shocker at the console. Then Rebound low in at the tunnel, and tap when she hits the far wall.'],
+      world: 3, name: 'Kicked Upstairs', q: 'zip rebound rebound', tough: 1, star: ['shots', 2], pom: [3000, 7000], tip: 'She gets up there if she’s light enough',
+      hints: ['The button up there opens the floor under them. And there’s only one way up.', 'Rebound can kick herself up from a wall. She would get a lot higher if there were less of her.', 'Shocker at the console. Then Rebound low in at the tunnel, and tap when she hits the far wall.'],
       lines: [['the console, then in at the bottom, and up at the far wall', 'zip:38:x5.6', 'rebound:-8:l.57:1:2'], ['Shocker misses the console: she does not get half as high', 'zip:10', 'rebound:-7:l.8:1:1', 'rebound:-7:l.8:1:2']],
       two: { q: 'zip rebound rebound rebound', tough: 1, star: ['shots', 2], pom: [8000, 12000],
-        hints: ['They moved up a couple of floors.', 'Even when she is light, she has to kick twice for that. Fupa lives halfway up.', 'The console. In at the tunnel, tap at the far wall, and tap again when she has touched the belly.'],
+        hints: ['They moved up a couple of floors.', 'Even when she’s light, she has to kick twice for that. Fupa lives halfway up.', 'The console. In at the tunnel, tap at the far wall, and tap again when she has touched the belly.'],
         lines: [['the console, up at the far wall, and once more off the belly', 'zip:38:x5.6', 'rebound:-8:l.57+r.3:1:2'], ['only as far as last time', 'zip:38:x5.6', 'rebound:-8:l.57:1:2']] },
       build(b, two) {
         b.placard(['STAIRS', 'FOR QUITTERS'], 5.6, 0, 3.2, 2.15, { b: 1.3 }); const A = 9.6, L = 15, R = 19.5, F = .3, Y = two ? 11.4 : 5.8, H = two ? 3.2 : 2.4, C = L - 3.3;
@@ -344,7 +344,7 @@
     },
     tr40: {
       world: 3, name: 'Everybody Comes at Once', boss: true, q: 'zip quickie clod quickie quickie', tough: 1, star: ['multi', 5], pom: [39000, 43000], tip: 'One double, five admirers',
-      hints: ['He will burst if he gets everything that is in that pipe. But there are four grates on it, and the gas is off.', 'Look at them one at a time. Most of them would shut a grate on the way to a double. If they can see it.', 'Shocker turns on the gas. Then one double, high up between the bowling ball and the last grate, where all five can see it.'],
+      hints: ['He’ll burst if he gets everything that’s in that pipe. But there are four grates on it, and the gas is off.', 'Look at them one at a time. Most of them would shut a grate on the way to a double. If they can see it.', 'Shocker turns on the gas. Then one double, high up between the bowling ball and the last grate, where all five can see it.'],
       lines: [['the gas, and one ghost that everybody sees', 'zip:39:x15', 'quickie:38:x19.5:1:2'], ['Shocker misses the console: they all come, and nothing happens', 'zip:10', 'quickie:38:x19.5:1:2']],
       two: { q: 'zip clod clod quickie clod', tough: 1, star: ['shots', 4], pom: [35000, 39000],
         hints: ['Two more grates, and only one Quickie. So there will be only one double.', 'Everything has to be ready before he takes off. Everybody else knows what to do.', 'The gas. One Chode in the pit in front, one on top of the corridor. Then the double, in the same spot as last time.'],
@@ -368,7 +368,7 @@
   /* ---------------- two more lessons: one small scene each, like the ones in rectall_levels.js ---------------- */
   const D = (place, q, o, build) => ({ id: 'demo', world: W + place, name: '', q, ...o, build });
   Object.assign(Levels.DEMOS, {
-    blades: D(2, 'clod', { shot: [-2.232, 0.556] }, b => { b.land('sleaze', box(9.4, 13.4, 0, .3)); b.land('sleaze', [[13.4, 0], [17.4, 0], [17.4, 6.2], [13.4, 6.2], [13.4, 2.9], [13.8, 2.9], [13.8, 5.8], [17, 5.8], [17, .3], [13.4, .3]]); b.panel(13.8, 17, .3, 5.8, { c: HEIGHTS, lines: 1.2 }); b.vent9(11, .3, 2, 7); b.vent9(15.4, .3, 1.8, 7); b.blades(15.4, 5.2, 2.6, .26, { rod: .42 }); b.bot('mini', 15.4, 2.6); }),
+    blades: D(2, 'clod', { shot: [-2.186, 0.710] }, b => { b.land('sleaze', box(9.2, 13.4, 0, .3)); b.land('sleaze', box(12.2, 12.5, .3, 1.5)); b.land('sleaze', [[13.4, 0], [17.4, 0], [17.4, 6.2], [13.4, 6.2], [13.4, 2.9], [13.8, 2.9], [13.8, 5.8], [17, 5.8], [17, .3], [13.4, .3]]); b.panel(13.8, 17, .3, 5.8, { c: HEIGHTS, lines: 1.2 }); b.vent9(10.8, .3, 2, 5.5); b.vent9(15.4, .3, 1.8, 5.5); b.blades(15.4, 5.2, 2.6, .26, { rod: .42 }); b.bot('mini', 15.4, 2); }),
     lift: D(2, 'quickie', { shot: [-2.3, 0], tap: 2.3 }, b => { const V = 12.2, A = V - 1.05, C = V + 1.05, F = .3, Y = 2.9, T = 5.4; b.land('sleaze', [[A - .3, 0], [C + .3, 0], [C + .3, Y - .5], [C, Y - .5], [C, F], [A, F], [A, .5], [A - .3, .5]]); b.vent9(V, F, 1.9, 3.7); b.lift(); b.land('glass9', [[A - .2, 2.85], [A, 2.85], [A, T], [C + .2, T], [C + .2, T + .2], [A - .2, T + .2]]); b.clear(); b.land('sleaze', [[C, Y - .5], [20, Y - .5], [20, T + .2], [C + .2, T + .2], [C + .2, Y + 1.75], [19.6, Y + 1.75], [19.6, Y], [C, Y]]); b.panel(C + .2, 19.6, Y, Y + 1.75, { c: HEIGHTS, lines: 1.2 }); b.bot('mini', 16.4, Y); b.bot('mini', 17.8, Y); })
   });
 

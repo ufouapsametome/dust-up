@@ -165,7 +165,7 @@
   L.push({ id: 'bx16', c: 2, by: ['pom', 13], name: 'Prove You’re Not a Robot', q: 'cursor13 cursor13 cursor13 cursor13 cursor13 cursor13', g: 8.4,
     tip: 'Tap to click. Click every picture with a robot',
     rule: ['Select all squares with robots', 'She’s the pointer and nothing’s in her way. Tap to click whatever she’s over, as often as you like. When there are no robots left, click VERIFY.'],
-    hints: ['One throw is good for more than one click. Find a curve that goes over several robots.', 'New pictures turn up where you’ve clicked. Look again before you verify.', 'A toaster is not a robot. We checked.'],
+    hints: ['One throw is good for more than one click. Find a curve that goes over several robots.', 'New pictures turn up where you’ve clicked. Look again before you verify.', 'A toaster isn’t a robot. We checked.'],
     star: ['do13', 'Win with one bunny to spare'], pom: [7000, 11000], lines: [],
     build(b) { const { fix, man, edge } = b.k13; fix('panel16', 14.52, 4.9, 7.7, 9.6, { sensor: true }); const R = { A: [2, 0], B: [2, 1], C: [0, 2], D: [2, 2] }; for (const k in R) man('mini', gx16(R[k][0]), gy16(R[k][1]) - .28, { id: k, nailed: 1, safe: 1, look: 'none' }); man('mini', gx16(2), gy16(1) - .28, { id: 'E', nailed: 1, safe: 1, look: 'none' }); edge(20.6, 10.2); },
     mod13(s, H) {

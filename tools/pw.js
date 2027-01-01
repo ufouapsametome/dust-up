@@ -16,6 +16,7 @@ async function open(o = {}) {
   if (!o.girls) await page.addInitScript(() => { window.GIRLS_OFF = 1; });          // no pin-up breaks either; t_girls.js is the one that tests them
   if (!o.pops) await page.addInitScript(() => { window.BONUS_OFF = 1; });          // nor does a bonus level tell the player that it has opened: that fills the screen until somebody taps it away. t_pop.js tests it (10.2)
   if (!o.puke) await page.addInitScript(() => { window.PUKE_OFF = 1; });          // nor is anybody sick by chance; t_puke.js tests that (9.0)
+  if (!o.epics) await page.addInitScript(() => { window.EPICS_OFF = 1; });          // the epics are not forts: the scripts that play forts get the old ones. t_epics.js tests them
   if (o.init) await page.addInitScript(o.init);
   await page.goto('file://' + APP + '/index.html');
   await page.waitForFunction(() => window.Dust, null, { timeout: 30000 });

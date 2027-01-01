@@ -1,0 +1,6 @@
+The typefaces of the epics (fonts_epics.css), from Google Fonts by way of the Fontsource packages, cut down to the letters that are used.
+All under the SIL Open Font License 1.1, https://openfontlicense.org, which lets a font be bundled with an app. Caesar Dressing and Josefin Sans reserve their names and are left whole.
+
+Caesar Dressing: Copyright (c) 2011, Open Window (https://profiles.google.com/openwindowfonts/about),
+Yuji Boku: Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
+Josefin Sans: Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name "Josefin Sans".

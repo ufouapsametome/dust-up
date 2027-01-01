@@ -31,11 +31,11 @@
   const campNow = () => Bonus13.room(roomNow) ? camp(DEFS[li] || { world: 0 }) : roomNow < 4 ? 0 : roomNow < 8 ? 1 : 2 + (roomNow - 8 >> 2), space = () => roomNow >= 4 && roomNow < 8;
 
   /* ---------------- saving ---------------- */
-  const VERSION = '10.8', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2, girls: 1, girlsnd: 1 };
-  const blank = () => ({ name: '', best: {}, skip: {}, seen: {}, fails: {}, chal: {}, socks: {}, story: {}, open: {}, eggs: {}, own: {}, wear: {}, daily: {}, diff: 1, spent: 0, last: '', dark: 1, sky: 1, wet: 1, film: 1, dusk: 1, snack: 1, groove: 1, post: 1, ...Rectall.SAVE, deco: 1, gags: {}, bon13: {} });
+  const VERSION = '10.14', KEY = 'dust-up-1', SETS = { music: 1, sfx: 1, buzz: 1, tips: 1, pace: 1, line: 1, shake: 2, girls: 1, girlsnd: 1 };
+  const blank = () => ({ name: '', best: {}, skip: {}, seen: {}, fails: {}, chal: {}, socks: {}, story: {}, open: {}, eggs: {}, own: {}, wear: {}, daily: {}, diff: 1, spent: 0, last: '', dark: 1, sky: 1, wet: 1, film: 1, dusk: 1, snack: 1, groove: 1, post: 1, ...Rectall.SAVE, deco: 1, gags: {}, bon13: {}, epic: {} });
   const BEFORE = [['c', 10], ['k', 10], ['a', 10], ['l', 10], ['s', 4]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => k + (i + 1)));      // the order the house was played in before the rooms were rearranged
   /* any version's saved game becomes this version's. GAME goes up whenever the forts change: from then on an old score makes way for the first new win, and everything won stays won. */
-  const BUILT = { 7: ['c3', 'l3', 'l14', 'a14', 'p4', 'n5', 'x3', 'x5', 'x12', 'g7', 'v13', 'z4', 'i8', 'f2', 'f8'], 8: ['c14', 'm15', 'h14', 'n14', 'g17', 'v14', 'f12', 'w18'], ...Levels.built }, GAME = Math.max(...Object.keys(BUILT)), REDONE = new Set(Object.values(BUILT).flat());          // what was built again and for which GAME: 7 for Sudsy, Wedge and Scoop, 8 for the second set of showpieces, and from 9 on every batch of clockwork forts adds itself (the last lines of clock1.js and so on). Only what has changed since somebody last played starts over
+  const BUILT = { 7: ['c3', 'l3', 'l14', 'a14', 'p4', 'n5', 'x3', 'x5', 'x12', 'g7', 'v13', 'z4', 'i8', 'f2', 'f8'], 8: ['c14', 'm15', 'h14', 'n14', 'g17', 'v14', 'f12', 'w18'], ...Levels.built, ...(Epics.ids.length ? { [Epics.GAME]: [...(Levels.built[Epics.GAME] || []), ...Epics.ids] } : {}) }, GAME = Math.max(...Object.keys(BUILT)), REDONE = new Set(Object.values(BUILT).flat());          // what was built again and for which GAME: 7 for Sudsy, Wedge and Scoop, 8 for the second set of showpieces, and from 9 on every batch of clockwork forts adds itself (the last lines of clock1.js and so on). Only what has changed since somebody last played starts over
   const since = g => new Set(Object.keys(BUILT).filter(v => g < v && !BUILT[v].debut).flatMap(v => BUILT[v]));          // every level rebuilt after that version
   const aged = (p, from = 0) => { const R = since(from), hit = k => R.has(k.replace(/r$/, '')); for (const k in p.best) if (from < 6 || hit(k)) p.best[k] = { ...p.best[k], old: 1 }; for (const k in p.fails) if (hit(k)) delete p.fails[k]; return p; };          // losses on a level that is no longer there do not count either
   function adopt(o) {
@@ -94,7 +94,7 @@
     DPR = Math.min(maxDPR, window.devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     vig = Art.canvas(W / 4, H / 4); const q = vig.getContext('2d'), r = q.createRadialGradient(W / 8, H / 8, H / 9, W / 8, H / 8, W / 6.4); r.addColorStop(0, 'rgba(36,8,40,0)'); r.addColorStop(1, 'rgba(36,8,40,.46)'); q.fillStyle = r; q.fillRect(0, 0, W, H);
     if (level && (W !== prevW || H !== prevH || turned !== wasTurned || off[0] !== offset[0] || off[1] !== offset[1])) { clearTouch(); view = null; fit(); snapCam(); }
-    tagH = 0; tagX = -1; if (level) seat();
+    tagH = 0; tagX = -1; if (level) seat(); Epics.size(W, H, DPR);
   }
   const spot = e => { const x = turned ? e.clientY : e.clientX, y = turned ? innerWidth - e.clientX : e.clientY; return [x - off[0], y - off[1]]; };
 
@@ -125,7 +125,7 @@
     let s = Math.min(W / (right - left), H / (top + 1.5 + floor));
     // Leave the score plaque above targets that occupy its corner.
     for (const [r, t] of extents) if ((r - x) * s > .24 * W) s = Math.min(s, H * .755 / (t + floor + .24));
-    const f = clamp(said * H / s, floor, 2.8);
+    const f = clamp(said * H / s, floor, screen === 'demo' ? 3.6 : 2.8);
     base = { s, f, x, g: H - f * s };
   }
   function snapCam() {
@@ -166,6 +166,8 @@
     const lv = Levels.get(i), S = save.seen;
     return lv.q.find(k => k !== 'fluff' && !S[k]) || (i > 0 && !S.fluff && lv.q.includes('fluff') ? 'fluff' : null) || (!S.fan && lv.bots.some(b => b.k === 'fan') ? 'fan' : null) || (!S.dock && lv.items.some(o => o.k === 'dock') ? 'dock' : null) || (!S.scrap && lv.bots.some(b => b.k === 'scrap') ? 'scrap' : null) || (!S.lever && lv.items.some(o => o.style === 'switch') ? 'lever' : null) || (!S.window && lv.items.some(o => o.k === 'window') ? 'window' : null) || (!S.planet && lv.planets ? 'planet' : null) || (!S.tunnel && lv.tunnels ? 'tunnel' : null) || (!S.plug && lv.drain ? 'plug' : null) || (!S.globe && lv.globe ? 'globe' : null) || (!S.satellite && lv.items.some(o => o.k === 'satellite') ? 'satellite' : null) || NEWS.find(k => !S[k] && SEEN[k](lv)) || Object.keys(WILD).find(k => !S[k] && WILD[k](lv)) || PC.lack(lv, S) || Rectall.lack(lv, S);
   }
+  /* somebody who has been away for so long that he is introduced once more (10.11; lessons11.js says who, and where): only to a player who knows him already, once, and not in a level that has been won or skipped */
+  function again11(i, own) { const q = Levels.BACK[own]; return q && save.seen[q[0]] && !save.seen[q[1]] && !(own === DEFS[i].id ? done(i) : save.best[own]) ? q[1] : null; }
   const styled = q => lv => lv.items.some(o => o.style === q), SEEN = { faucet: styled('faucet'), skip: lv => lv.id === 'd2', toon: lv => !!lv.cartoon, pause: styled('pause'), quake: lv => !!lv.quake, buzzer: styled('buzzer'), seed: lv => lv.items.some(o => o.k === 'pip'), cloud: styled('cloud'), poles: styled('poles'), hum: lv => !!lv.hum }, NEWS = Object.keys(SEEN), has1 = k => lv => lv.items.some(o => o.k === k), bot1 = k => lv => lv.bots.some(o => o.k === k), WILD = { boom: has1('tnt'), balloon: has1('balloon'), cannon: styled('cannon'), sudsy: bot1('sudsy'), wedge: bot1('wedge'), scoop: bot1('scoop') };
   /* the level as it should be played right now: as built, in its second round, or today's fort */
   function deal(i, o) {
@@ -177,7 +179,9 @@
     if (o.mode) mode = o.mode; else if (!o.again) mode = 'one'; if (o.again) o = { ...dealt, ...o }; dealt = o;
     const d = mode === 'daily' ? o.lv : DEFS[i], r = mode === 'daily' ? d.room : roomFor(d), tale = taleOf(d.world);
     if (mode === 'one' && !side(d) && place(i) === 1 && !save.story[tale] && !ahead(i)) { story(tale, () => play(i, o)); return; }
-    const k = mode === 'daily' || ahead(i) || d.bonus13 ? null : mode === 'one' ? lack(i) : mode === 'two' ? lack2(i) : null; if (k) { teach(k, r, () => { save.seen[k] = 1; keep(); play(i, o); }); return; }
+    if (mode !== 'daily' && Epics.at(d.id)) { sim = null; li = i; helped = 0; level = deal(i, o); held = ''; show('epic'); if (mode === 'one') { save.last = d.id; keep(); } Epics.open({ i, id: d.id, key: level.key, two: mode === 'two', again: !!o.again }); return; }          // an epic (epics.js): another game altogether, with a screen of its own
+    const own = d.id + (mode === 'two' ? 'r' : ''), back = Levels.BACK[own], k = mode === 'daily' || ahead(i) || d.bonus13 ? null : (mode === 'one' ? lack(i) : mode === 'two' ? lack2(i) : null) || again11(i, own);          // BACK (10.11): who comes back here after a long time
+    if (k) { const both = back && back[0] === k; teach(k, r, () => { save.seen[k] = 1; if (both) save.seen[back[1]] = 1; keep(); play(i, o); }, both ? back[1] : k); return; }
     show('play'); const lv = deal(i, o); Art.tidy(); begin(lv, i, { still: !!o.again, again: true, gift: o.gift || 0, room: r }); Sound.song(SONG[r]); Sound.room(SONG[r]); Sound.duck(false); const counted = Macabre.begin(mode === 'daily' ? null : d, save.gags, opt.gagall); if (held && held !== d.id) held = ''; if (mode === 'one') { save.last = d.id; keep(); } else if (counted) keep();          // counted: one more attempt since the gag of this level last played (9.6)
     const b = save.best[level.key]; $('best').textContent = b && !b.old ? 'Best ' + num(b.s) : ''; $('pts').textContent = '0'; dial(true);
     const where = mode === 'daily' ? 'Daily Dump' : mode === 'two' ? `Round 2, level ${place(i)}, ${WORLDS[d.world].name}` : `${side(d) ? 'Bonus level' : `Level ${place(i)}`}, ${WORLDS[d.world].name}`;
@@ -217,7 +221,7 @@
     if (!!still !== tagOn) { tagOn = !!still; $('tag').classList.toggle('on', tagOn); }
   }
   function thumb() {                                                   // the pulsing hand while a tap would do something
-    const b = sim && !paused && (screen === 'play' && opt.tips || screen === 'demo') && !sim.over ? sim.active() : null, now = !!b && (screen === 'play' || lesson && lesson.d.tap && sim.t - b.born > lesson.d.tap - .3 || clock - flash < .5);
+    const b = sim && !paused && (screen === 'play' && opt.tips || screen === 'demo') && !sim.over ? sim.active() : null, now = !!b && (screen === 'play' || lesson && lesson.tap && sim.t - b.born > lesson.tap - .3 || clock - flash < .5);
     if (now !== thumbOn || now && $('thumb').dataset.kind !== b.k) {
       thumbOn = now; $('thumb').dataset.kind = now ? b.k : ''; $('thumb').classList.toggle('on', now);
       $('thumb').disabled = !now || screen !== 'play'; if (now) $('thumb').querySelector('b').textContent = (ACT[b.k] || 'bust').replace(/^./, c => c.toUpperCase()) + '!'; if (!$('hint').hidden) seat(); }
@@ -774,11 +778,12 @@
   const live = () => screen === 'play' && !paused || screen === 'demo' || screen === 'replay';
   let touched = performance.now(), bright = false; addEventListener('pointerdown', () => { touched = performance.now(); }, true);
   /* the phone may not go dark in the middle of a throw or a story; three minutes without a touch and it may */
-  function stayLit() { const on = (live() || screen === 'scene') && performance.now() - touched < 18e4; if (on === bright) return; bright = on; try { if (app) app.awake(on); } catch (e) { /* an older shell */ } }
+  function stayLit() { const on = (live() || screen === 'scene' || screen === 'epic') && performance.now() - touched < 18e4; if (on === bright) return; bright = on; try { if (app) app.awake(on); } catch (e) { /* an older shell */ } }
   function frame(ts) {
     requestAnimationFrame(frame); stayLit(); if (later.length) later.shift()(); let dt = (ts - last) / 1000; last = ts; if (!(dt > 0) || dt > .25) dt = .016;
     if (Bonus13.tick(dt)) return;                                                        // 10.2: a bonus level has opened, and nothing else moves until the player has been told
     if (Girls.tick(dt)) return;                                                          // a pin-up break: the game holds still until she is gone
+    if (Epics.tick(dt)) return;                                                          // an epic is on: a game of its own (epics.js)
     if (Macabre.active) { tickBy(Math.min(dt, .05)); if (Macabre.active) { try { if (lead && !lead.over) { draw(); if (lead.melt !== undefined) melting(); } else { g.setTransform(DPR, 0, 0, DPR, 0, 0); Macabre.draw(g, W, H, DPR, gagPad, Macabre.soak ? { over: soaking } : {}); } } catch (e) { cv.width = cv.width; console.error('a frame was skipped:', e.message); } } return; }
     if (!live() && screen !== 'scene') { skip ^= 1; if (skip && dt < .012) return; }
     if (screen === 'play' && !paused && !wake) { meter += dt; if (++meterN === 150) { if (meter / 150 > .0215 && maxDPR > 1.2) { maxDPR = Math.max(1.2, maxDPR - .4); layout(); } meter = meterN = 0; } }
@@ -821,15 +826,18 @@
     if (kind === 'bunny' && star) {
       const mine = air.filter(q => q.k === star && q.x > Art.VIEW.x0 && q.x < Art.VIEW.x1).pop(); if (mine) return bun(mine); if (sim.loaded === star) { const r = BUNNY[star].r; return { loaded: 1, x: SLING.x, y: SLING.y, r, top: r, wide: r }; }
       const i = sim.queue.indexOf(star), [gap, z] = lineUp(0), r = BUNNY[star].r; if (i >= 0) return { waiting: 1, i, x: 1.32 - i * gap, y: r * .97 * z, r: r * z, top: r * z, wide: r * z };
+      if (level.q.includes(star)) return { cameo: star, own: 1, x: Math.max(Art.VIEW.x0 + r + .3, 1.32 - sim.queue.length * gap), y: r * .97, r, top: r, wide: r };          // 10.9: she is one of this level's, but has been thrown and is gone: she hops back in at the end of the line instead of dropping from the sky
       return { cameo: star, x: beside(r), y: r * .97, r, top: r, wide: r };
     }
     /* a robot named alone: the nearest of his kind, or else he drops in, the big ones at half their size so that they don't fill the picture (9.2) */
+    /* 10.9: one of this level's own who has been knocked out and cleared away comes rolling back in from the right, in the state he is in. Until now he dropped from the sky like a stranger, or the camera went to whoever stood nearest */
+    const back = k => { const b = BOT[k], z = Math.min(1, 2.6 / Math.max(b.w, b.h)), wide = b.w * z / 2; return { cameo: k, robot: 1, own: 1, z, x: beside(wide), y: b.h * z / 2, r: Math.max(b.w, b.h) * z / 2, top: b.h * z / 2, wide }; }, lives = k => level.bots.some(q => q.k === k);
     if (typeof star === 'string' && BOT[star]) {
-      const mine = bots.filter(q => q.k === star); if (mine.length) return bot(the && the.k === star ? the : near(mine)); const b = BOT[star], z = Math.min(1, 1.9 / Math.max(b.w, b.h)), wide = b.w * z / 2;
+      const mine = bots.filter(q => q.k === star); if (mine.length) return bot(the && the.k === star ? the : near(mine)); if (lives(star)) return back(star); const b = BOT[star], z = Math.min(1, 1.9 / Math.max(b.w, b.h)), wide = b.w * z / 2;
       return { cameo: star, robot: 1, z, x: beside(wide), y: b.h * z / 2, r: Math.max(b.w, b.h) * z / 2, top: b.h * z / 2, wide };
     }
     /* the nearest of the kinds that are named: first among those who qualify, then among the rest, so that the camera never goes to a stranger while the star is lying right there */
-    const kin = list => { for (const some of [list, bots]) for (const k of star || []) { const one = near(some.filter(q => q.k === k)); if (one) return one; } return null; }, up = bots.filter(q => !q.out);
+    const kin = list => { for (const some of [list, bots]) for (const k of star || []) { const one = near(some.filter(q => q.k === k)); if (one) return one; } return null; }, up = bots.filter(q => !q.out), lost = kind === 'boss' ? bots.some(q => boss(q.k)) ? null : (level.bots.find(q => boss(q.k)) || {}).k : Array.isArray(star) && !bots.some(q => star.includes(q.k)) ? star.find(lives) : null; if (lost) return back(lost);
     const o = kind === 'boss' ? bots.find(q => boss(q.k)) || the || near(bots) : kind === 'live' ? kin(up) || near(up) || the || near(bots) : kind === 'bot' ? the && star && star.includes(the.k) ? the : kin(bots.filter(q => q.out)) || the || near(bots) : null; if (o) return bot(o);
     const b = kind === 'spent' ? air[air.length - 1] : air.find(q => q.touchT < 0) || (sim.loaded ? null : air[air.length - 1]); if (b) return bun(b);
     if (sim.loaded) { const r = BUNNY[sim.loaded].r; return { loaded: 1, x: SLING.x, y: SLING.y, r, top: r, wide: r }; }
@@ -897,18 +905,20 @@
     const last = L.ph === L.lens.length - 1; if (last && L.sp && !L.hit && L.t >= L.at) leadHit(L);
     if (L.L.fx === 'erupt' && !L.bled && L.all > 1.1 && L.who.bot && L.who.bot.out) { L.bled = true; if (!gory.has(L.who.bot.id)) erupt(L.who.bot, boss(L.who.bot.k)); }
     if (L.all > .4 && live()) spurt(dt * slow);
-    if (L.who.cameo && !L.landed && L.all > .52) { const w = L.who, flop = L.L.fall === 'splat'; L.landed = true; dust(w.x, .15, flop ? 12 : 7, flop ? 3.2 : 2, .28); Sound.go(flop ? 'thud' : 'tuft', 1); if (flop) { cam.shake = .3; buzz(30); } else if (w.robot) { cam.shake = .22; buzz(24); Sound.go('clang', .7); if (L.L.fall === 'bleed') { spray(w.x, w.y, 26, 6.5, Math.PI / 2, 1.3, .9); stain(w.x + .3, .9, 1); Sound.go('gush', .7); } } else Sound.go('say', w.cameo, 'hup'); }
+    if (L.who.cameo && !L.landed && L.all > (L.who.own ? .9 : .52)) { const w = L.who, flop = L.L.fall === 'splat'; L.landed = true; dust(w.x, .15, flop ? 12 : 7, flop ? 3.2 : 2, .28); Sound.go(flop ? 'thud' : 'tuft', 1); if (flop) { cam.shake = .3; buzz(30); } else if (w.robot) { cam.shake = .22; buzz(24); Sound.go('clang', .7); if (L.L.fall === 'bleed') { spray(w.x, w.y, 26, 6.5, Math.PI / 2, 1.3, .9); stain(w.x + .3, .9, 1); Sound.go('gush', .7); } } else Sound.go('say', w.cameo, 'hup'); }
     if (L.melt !== undefined) { L.melt += dt; if (L.melt >= MELT) leadGo(); return; }
     if (L.t >= L.lens[L.ph]) { if (last) leadOut(); else { L.ph++; L.t = 0; } }
   }
   /* the star who is not in this level: in she drops, squashes and sits up, or lies there. During the lead-in, and until the dream is over */
   function cameo() {
-    const L = lead && !lead.over ? lead : null, w = L ? L.who : wake && !wake.gone ? wake.who : null; if (!w || !w.cameo) return; const t = L ? L.all : 9, fell = clamp(t / .52, 0, 1), since = t - .52, flop = (L ? L.L : Macabre.LEAD[wake.id] || {}).fall === 'splat', y = w.y + 9 * (1 - fell * fell), sq = since < 0 ? 1.06 : 1 - .17 * Math.exp(-since * 7) * Math.cos(since * 24);
+    const L = lead && !lead.over ? lead : null, w = L ? L.who : wake && !wake.gone ? wake.who : null; if (!w || !w.cameo) return; const t = L ? L.all : 9, own = w.own, LAND = own ? .9 : .52, fell = clamp(t / LAND, 0, 1), since = t - LAND, flop = (L ? L.L : Macabre.LEAD[wake.id] || {}).fall === 'splat', y = own ? w.y + (w.robot ? .05 : .75) * Math.abs(Math.sin(fell * Math.PI * (w.robot ? 6 : 3))) : w.y + 9 * (1 - fell * fell), sq = since < 0 ? 1.06 : 1 - .17 * Math.exp(-since * 7) * Math.cos(since * 24);
+    const X = !own ? w.x : w.robot ? w.x + 5.5 * (1 - fell) * (1 - fell) : w.x - 4.5 * (1 - fell);          // own: a bunny comes hopping in from the left, where the line is, and a robot rolls in from the right (10.9)
     if (w.robot) {
-      const D = Macabre.LEAD[L ? L.s.id : wake.id] || {}, b = BOT[w.cameo], face = since < 0 ? 'eek' : since < .35 ? 'ouch' : wink(5) && D.face !== 'ouch' ? 'blink' : D.face || 'idle', a = since < 0 ? 0 : (D.fall === 'bleed' ? .2 : 0) * Math.min(1, since * 6) + .1 * Math.exp(-since * 5) * Math.sin(since * 20), sx = w.z * (2 - sq), sy = w.z * sq, yy = y - w.top * (1 - sq), c = Math.cos(a), n = Math.sin(a);
-      shade2(w.x, Math.max(0, y - w.top), w.wide * 2.1); stamp(Art.robot(w.cameo, face, b.w, b.h), w.x, yy, a, sx, sy); if (w.cameo === 'fan') { const u = .17 * w.z, hx = w.x - n * u, hy = yy + c * u; stamp(Art.blades(), hx, hy, -clock * 3 - t * 4, w.z); stamp(Art.grill(), hx, hy, a, w.z); } return;
+      const D = Macabre.LEAD[L ? L.s.id : wake.id] || {}, b = BOT[w.cameo], face = own ? 'ouch' : since < 0 ? 'eek' : since < .35 ? 'ouch' : wink(5) && D.face !== 'ouch' ? 'blink' : D.face || 'idle', a = since < 0 ? 0 : (D.fall === 'bleed' ? .2 : 0) * Math.min(1, since * 6) + .1 * Math.exp(-since * 5) * Math.sin(since * 20), sx = w.z * (2 - sq), sy = w.z * sq, yy = y - w.top * (1 - sq), c = Math.cos(a), n = Math.sin(a);
+      shade2(X, Math.max(0, y - w.top), w.wide * 2.1); stamp(Art.robot(w.cameo, face, b.w, b.h), X, yy, a, sx, sy); if (w.cameo === 'fan') { const u = .17 * w.z, hx = X - n * u, hy = yy + c * u; stamp(Art.blades(), hx, hy, -clock * 3 - t * 4, w.z); stamp(Art.grill(), hx, hy, a, w.z); } return;
     }
-    shade2(w.x, Math.max(0, y - w.r), w.r * 1.8); bunny(w.cameo, w.x, flop && since > 0 ? w.y * .9 : y, flop ? -1.5 * smooth(clamp(t / .5, 0, 1)) : 0, flop ? 'hurt' : since < 0 ? 'fly' : since < .5 ? 'happy' : wink(5) ? 'blink' : 'calm', { vy: since < 0 ? -12 : 0, sq, i: 7 });
+    const lie = -1.5 * smooth(own ? clamp(since / .35, 0, 1) : clamp(t / .5, 0, 1));          // one who is to lie there keels over when she has arrived
+    shade2(X, Math.max(0, y - w.r), w.r * 1.8); bunny(w.cameo, X, flop && since > 0 ? w.y * .9 : y, flop ? lie : 0, flop && since > 0 ? 'hurt' : own && since < 0 ? 'happy' : flop ? 'hurt' : since < 0 ? 'fly' : since < .5 ? 'happy' : wink(5) ? 'blink' : 'calm', { vy: since < 0 ? own ? 2 : -12 : 0, sq, i: 7 });
   }
   /* the prop, in the level, over everything that stands there */
   function leadProp() {
@@ -999,7 +1009,7 @@
     const extra = Math.max(0, half + edge - (V.x1 - V.x0) / 2);
     p.x = clamp(p.x, V.x0 + half + edge - extra, V.x1 - half - edge + extra);
     const low = V.y0 + edge + (H - base.g) / s, high = V.y1 - edge - base.g / s;
-    p.y = clamp(p.y, low - (airborne && level.pad ? 9 : level && level.deep13 || 0), high + (airborne ? 32 : 0));
+    p.y = clamp(p.y, low - (screen === 'demo' || airborne && level.pad ? 9 : level && level.deep13 || 0), high + (airborne ? 32 : 0));
   }
   function holdCam(airborne = false) { constrain(cam, airborne); cam.s = base.s * cam.z; }
   /* At rest the full structure, sling and queue share one frame. Include
@@ -1018,6 +1028,15 @@
     }
     const s = Math.min(base.s, W / (r - l), H / (t - b));
     return { x: (l + r) / 2, y: clamp(0, t - base.g / s, b + (H - base.g) / s), z: s / base.s };
+  }
+  /* A lesson (10.11). Following the bunny, as in a level, showed her bouncing back while the robots rode off the belt outside the picture, and a high throw pushed whoever stood on the floor behind the card.
+     So the camera stays on the whole scene here, steps back when somebody leaves it, and always keeps the floor right above the card. */
+  function wholeScene(b) {
+    const half = W / (2 * base.s); let l = base.x - half, r = base.x + half, t = base.g / base.s;
+    for (const o of sim.bots) if (!o.carried && !o.hid13 && o.x < 27) { r = Math.max(r, o.x + o.w / 2 + .6); t = Math.max(t, Math.min(13, o.y + o.h / 2 + .6)); }
+    if (b && b.touchT < 0) { r = Math.max(r, Math.min(26, b.x + 1.2)); t = Math.max(t, Math.min(13, (b.top || b.y) + 1.3 + clamp(b.vy * .16, 0, 2))); }
+    const s = Math.max(base.s * .64, Math.min(base.s, W / (r - l), base.g / t));          // and for a real lob she may leave at the top for a moment: any farther back and there is nothing left to see
+    return { x: (l + r) / 2, y: 0, z: s / base.s };
   }
   function loading() {
     loadT = clock; stay = { t: -9, from: { x: cam.x, y: cam.y, z: cam.z } };
@@ -1052,6 +1071,8 @@
       if (intro > .87) { x = cam.x; y = cam.y; z = cam.z; } else k = 6.8;
     } else if (view) {
       ({ x, y, z } = view); k = view.slow ? 7 : Infinity;
+    } else if (screen === 'demo') {
+      ({ x, y, z } = wholeScene(b)); k = 5;
     } else if (aim && aim.id !== 'keys') {
       x = cam.x; y = cam.y; z = cam.z; k = Infinity;
     } else if (!calm && !aim && playing && !sim.over && sim.winT >= 0 && focus) {
@@ -1286,7 +1307,7 @@
   }
   /* what a tap would do this very moment */
   function foresee() {
-    ring = null; if (!sim || sim.over || screen === 'replay' || lesson && !lesson.d.tap || save.diff === 2 || !opt.tips && screen === 'play') return; const b = sim.active(); if (!b || paused) return; const al = clamp((sim.t - b.born - .08) / .14, 0, 1) * .92, v = sim.preview(b); if (!v || al <= 0) return; ring = v; const hot = v.bot || v.bots && v.bots.length, col = hot ? '#d9ff7a' : '#fffaf0';
+    ring = null; if (!sim || sim.over || screen === 'replay' || lesson && !lesson.tap || save.diff === 2 || !opt.tips && screen === 'play') return; const b = sim.active(); if (!b || paused) return; const al = clamp((sim.t - b.born - .08) / .14, 0, 1) * .92, v = sim.preview(b); if (!v || al <= 0) return; ring = v; const hot = v.bot || v.bots && v.bots.length, col = hot ? '#d9ff7a' : '#fffaf0';
     flat(); g.globalAlpha = al; g.lineCap = 'round'; const mark = (x, y) => { const q = .3 + .05 * Math.sin(clock * 11); for (const [c, w] of [['rgba(60,20,54,.6)', .13], [col, .07]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.ellipse(x, -y, q, q * .55, 0, 0, TAU); g.stroke(); } };
     if (v.hop) PC.hop(g, v.hop); if (v.kind === 'path') { const P = v.pts; let d = 0; for (let i = 2; i < P.length - 2; i += 2) { d += Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1]); if (d < .42) continue; d = 0; g.fillStyle = 'rgba(60,20,54,.5)'; g.beginPath(); g.arc(P[i], -P[i + 1] + .02, .085, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(P[i], -P[i + 1], .06, 0, TAU); g.fill(); } if (P.length > 6) mark(P[P.length - 2], P[P.length - 1]); }
     else if (v.kind === 'line') { const [x, y, x2, y2] = v.pts; for (const [c, w] of [['rgba(60,20,54,.5)', .12], [col, .065]]) { g.strokeStyle = c; g.lineWidth = w; g.setLineDash([.16, .22]); g.lineDashOffset = -clock * 2.4; g.beginPath(); g.moveTo(x, -y); g.lineTo(x2, -y2); g.stroke(); } g.setLineDash([]); mark(x2, y2); }
@@ -1434,26 +1455,29 @@
   }
 
   /* ---------------- animated lessons ---------------- */
-  const TEACH = { ...(window.Lodge5 ? Lodge5.teach : {}),
-    fluff: ['Fluffer can hump', 'Tap to hump your way over a wall, even after landing. The dots show where Fluffer comes down.'], clod: ['Meet Chode', 'Short, thick and heavy. Tap above a target and he pounds it. If he’s landed, he gets it up first.'],
-    achoo: ['Meet Blowie', 'Tap near cardboard and he blows. He always blows twice.'], zip: ['Meet Shocker', 'Tap near a robot to give it the Shocker. It passes through metal to the next robot, like the clap.'],
-    shimmer: ['Meet Herpes', 'Glitter is forever. Tap in flight and she breaks out in five places. Tap early for a wider spread.'], tacky: ['Meet Sticky', 'Nobody asks why she’s sticky. Let her stick to a support, then tap to yank it off and swing back in.'], plug: ['Pull the butt plug', 'Pop the butt plug and everything loose gets sucked toward the hole.'], globe: ['Shake the snow globe', 'Gravity pulls toward the glass. Aim low to roll around the inside of the globe.'], pocket: ['Meet Gloryhole', 'Tap near a cluster of targets. Whatever is close gets sucked in. Nobody sees who’s on the other side.'],
-    fan: ['Watch the blower', 'The fan blows low shots back. Lob a bunny over the blades.'], dock: ['Break the dock', 'The dock gets limp robots up again, like a little blue pill. Smash it first, or finish them all at once.'],
-    scrap: ['Tin-foil chastity belt', 'Scrap armor soaks up hits. Strip it off him, or let Shocker slip one through the metal.'], lever: ['The big red switch', 'Hit the switch to turn gravity off for a moment. Watch where the pieces land.'],
-    window: ['Space sucks', 'Break the glass and space sucks the nearby robots right out. No dinner, no kiss.'], planet: ['Little round worlds', 'Each planet bends your shot. Aim past the edge to curve around the far side.'],
+  const TEACH = { ...(window.Lodge5 ? Lodge5.teach : {}), ...Levels.SAID,
+    fluff: ['Fluffer can hump', 'Tap in the air or after landing, and Fluffer humps: one extra hop, up and forward. The dots show where you’ll come down.'], clod: ['Meet Chode', 'Short, thick and heavy. Tap above a target and he drops straight down on it. If he’s already landed, he gets it up first.'],
+    achoo: ['Meet Blowie', 'Tap close to something and he blows it over, onto whoever’s behind it. He always blows twice.'], zip: ['Meet Shocker', 'Tap near a robot and he shocks it, even through a wall. From there it jumps to the next one close by, like the clap.'],
+    shimmer: ['Meet Herpes', 'Tap in flight and she breaks out in five places. Tap early and they spread, tap late and they all hit one spot. Glitter is forever.'], tacky: ['Meet Sticky', 'Nobody asks why she’s sticky. Let her stick to a support, then tap: she snaps back toward you, yanks it out, and swings in again.'], plug: ['Pull the butt plug', 'Knock the butt plug out, and everything loose gets sucked toward the hole it was in.'], globe: ['Shake the snow globe', 'In here you don’t fall down, you fall toward the glass. Aim low and you’ll roll around the inside of the globe.'], pocket: ['Meet Gloryhole', 'Tap near a group of robots and a hole opens up. Whatever is close gets sucked in. Nobody sees who’s on the other side.'],
+    fan: ['Watch the blower', 'The fan blows low shots right back at you. Lob a bunny over the blades and come down on top of him.'], dock: ['Break the dock', 'The dock gets limp robots up again, like a little blue pill. Smash the dock, or knock them all out before it does.'],
+    scrap: ['Tin-foil chastity belt', 'Scrap armor soaks up hits. Knock it off him first, or let Shocker slip one through the metal.'], lever: ['The big red switch', 'Hit the switch and gravity goes off for a moment. Everything loose floats up. Then it all comes back down.'],
+    window: ['Space sucks', 'Break the glass and space sucks the nearby robots right out. No dinner, no kiss.'], planet: ['Little round worlds', 'Each planet pulls on you and bends your shot. Aim past the edge and you’ll curve around to the far side.'],
     tunnel: ['In one sock, out the other', 'Whatever goes in one sock comes out the other at the same speed. Do not ask what the socks are for.'], satellite: ['Booty call from above', 'The satellite gets nearby robots up again. Knock it down, or wait until it wanders off.'],
-    squelch: ['Meet Squirt', 'She gets everything wet. Squirt weighs boats down. Tap and she squirts the way she’s going.'], rerun: ['Meet Rerun', 'Tap and he comes again, right behind himself. The repeat starts when you tap and lands a little off.'], turnip: ['Meet Stiffy', 'Tap above a target and he dives in. Something long and hard grows underneath and lifts the whole fort.'], polly: ['Meet Cougar', 'A magnet in a fur coat and nothing else. Tap, and anything hard and metal comes running. Robots too.'],
-    skip: ['Skipping stones', 'Skim a light bunny across the water. Heavy ones like Chode sink like a turd in a punch bowl.'], faucet: ['Turn her on', 'Smack the tap and the water comes up or goes down. Most robots can’t swim.'], toon: ['Nobody looks down', 'Cartoon physics! Knock away a support and the fort hangs in the air before it falls.'], pause: ['Hold it right there', 'Hit Pause and the fort freezes for three seconds. Bunnies keep going. Stamina.'],
-    quake: ['Watch the pussy', 'One enormous pussy takes a step after each throw. Whatever you’ve knocked loose will jiggle.'], buzzer: ['Hit the buzzer', 'The buzzer opens trapdoors and starts conveyor belts. Mind the prizes.'], seed: ['Spill your seed', 'Hit a seed and it grows a plant under the fort. A big enough stalk lifts the whole thing.'], cloud: ['Make it rain', 'Hit the cloud and it pisses on every seed at once.'],
-    poles: ['Switch-hitter', 'Hit the switch and the magnets swing the other way. Pinned things drop. Tops become bottoms.'], hum: ['The hummer', 'After each throw the coils hum and grab any metal you’ve knocked loose. Then they let go.'],
-    boom: ['Bang crates', 'Hit a red crate and stand well back. One bang sets off the next.'], balloon: ['Getting it up', 'Pop the balloon or rock the basket. Either way it all goes limp, and down they come.'], cannon: ['Loaded and cocked', 'Hit the cannon and it shoots its load wherever it’s pointing.'],
+    squelch: ['Meet Squirt', 'Tap and she squirts the way she’s going, hard enough to push things over. In a boat, all that squirt weighs it down.'], rerun: ['Meet Rerun', 'Tap and he comes again: the moment you do, a second one leaves the launcher on the same path, or close to it.'], turnip: ['Meet Stiffy', 'Tap above a target and he dives in. Something long and hard grows up from underneath and lifts whatever’s above it.'], polly: ['Meet Cougar', 'A magnet in a fur coat and nothing else. Tap, and anything metal nearby comes running, robots too. Compass needles point at her.'],
+    skip: ['Skipping stones', 'Throw a light bunny low and flat, and it skips across the water. Heavy ones like Chode sink like a turd in a punch bowl.'], faucet: ['Turn her on', 'Smack the faucet and the water comes up or goes down. Most robots can’t swim.'], toon: ['Nobody looks down', 'Cartoon physics! Knock away a support and the fort just hangs there, until somebody looks down. Then it drops.'], pause: ['Hold it right there', 'Hit Pause and the whole fort freezes for three seconds. Bunnies keep going. Stamina.'],
+    quake: ['Watch the pussy', 'After every throw, one enormous pussy takes a step and everything shakes. Whatever you’ve knocked loose can come down.'], buzzer: ['Hit the buzzer', 'Hit the buzzer and the belts start rolling. Whoever’s standing on one gets carried off the end.'], seed: ['Spill your seed', 'Hit a seed and it grows a plant under the fort. A big enough stalk lifts the whole thing.'], cloud: ['Make it rain', 'Hit the cloud and it pisses on every seed at once. Up come the plants, and off comes whatever was on top of them.'],
+    poles: ['Switch-hitter', 'Hit the switch and every magnet flips. What was pinned drops. What was pulled gets pushed, and the other way around.'], hum: ['The hummer', 'After every throw the big coils hum and grab any metal you’ve knocked loose, robots too. Then they let go, and it drops.'],
+    boom: ['Bang crates', 'Hit a red crate and it blows up, with everything next to it. One bang sets off the next.'], balloon: ['Getting it up', 'Pop the balloon or rock the basket. Either way it all goes limp, and down they come.'], cannon: ['Loaded and cocked', 'Hit the cannon and it shoots its load wherever it’s pointing.'],
     sudsy: ['Meet Nutsack', 'He’s one big hairless ball. Knock him and he rolls right over everybody behind him.'], wedge: ['Meet Wedgie', 'Low shots ride up his crack and over his head. Drop in from above, or take him from behind.'], scoop: ['Meet Codpiece', 'Whoever is tucked under Codpiece is safe from above. Knock him off first, then go for the junk.'], ...PC.teach
   };
-  function teach(k, r, then) {
-    const d = { ...Levels.DEMOS[k], world: r }; show('demo'); Sound.song(SONG[r]); Sound.room(SONG[r]); Sound.duck(true); lesson = { k, d, shots: [d.shot, d.shot2, d.shot3].filter(Boolean), then, r }; again();
+  /* k: whose card it is. scene: what is shown with it, if that is not his usual one */
+  function teach(k, r, then, scene = k) {
+    const d = { ...Levels.DEMOS[scene], world: r }; show('demo'); Sound.song(SONG[r]); Sound.room(SONG[r]); Sound.duck(true); lesson = { k, d, shots: [d.shot, d.shot2, d.shot3].filter(Boolean), then, r }; again();
     $('lesson').innerHTML = `<div><b>${TEACH[k][0]}</b><span>${TEACH[k][1]}</span></div><button class="btn" data-go="learned">Yes, daddy</button>`;
   }
-  function again() { begin(Levels.build(lesson.d, 0), -1, { still: true, room: lesson.r }); Object.assign(lesson, { i: 0, t: 0, phase: 'wait', shotT: 0, last: null, tapped: false }); }
+  function again() { begin(Levels.build(lesson.d, 0), -1, { still: true, room: lesson.r }); Object.assign(lesson, { i: 0, t: 0, phase: 'wait', shotT: 0, last: null, tapped: false, tap: tapOf(0) }); }
+  /* when to tap: one time for every throw of a lesson, or a list with one for each (0: nobody taps) */
+  function tapOf(i) { const q = lesson.d.tap; return Array.isArray(q) ? q[i] || 0 : q || 0; }
   function teachBy(dt) {
     const L = lesson; L.t += dt;
     if (L.phase === 'wait') { if (L.i === 0 ? L.t > .7 : sim.t - L.shotT > (L.d.gap || 3) - 1.05 * PACE && sim.canLaunch()) { L.phase = 'pull'; L.t = 0; Sound.go('stretch', .5); } }
@@ -1462,10 +1486,10 @@
     else if (L.t > .5) again();
     stage.classList.toggle('dim', L.phase === 'gone');
   }
-  function loose() { const L = lesson, v = L.shots[L.i++]; L.last = fire(v[0], v[1]); L.shotT = sim.t; L.phase = 'fly'; L.t = 0; L.tapped = !L.d.tap; }
+  function loose() { const L = lesson; L.tap = tapOf(L.i); const v = L.shots[L.i++]; L.last = fire(v[0], v[1]); L.shotT = sim.t; L.phase = 'fly'; L.t = 0; L.tapped = !L.tap; }
   function teachStep() {
     const L = lesson; if (L.phase === 'pull' && L.i > 0 && sim.canLaunch() && sim.t >= L.shotT + (L.d.gap || 3)) loose();
-    if (L.last && !L.tapped && sim.t - L.last.born >= L.d.tap - 1e-9) { L.tapped = true; L.more = L.d.tap2; sim.tap(); flash = clock; slow = .4; slowT = .55; }
+    if (L.last && !L.tapped && sim.t - L.last.born >= L.tap - 1e-9) { L.tapped = true; L.more = L.d.tap2; sim.tap(); flash = clock; slow = .4; slowT = .55; }
     if (L.more && L.last && sim.t - L.last.born >= L.more - 1e-9) { L.more = 0; sim.tap(); flash = clock; slow = .4; slowT = .55; }      // RECTALL: Fupa gives a tap back, so his lesson has two
   }
   function learned() { const t = lesson.then; stage.classList.remove('dim'); lesson = null; t(); }
@@ -1507,7 +1531,7 @@
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   document.querySelectorAll('[data-i]').forEach(b => { b.insertAdjacentHTML('afterbegin', svg(b.dataset.i)); });
   const shade = $('shade'), card = $('card');
-  function show(s) { Macabre.drop(); after.length = 0; if (s !== 'play') held = ''; if (Macabre.active) { screen = s; Macabre.stop(); } if (wake) { wake = null; Dream.free(); stage.classList.remove('gag'); } thaw = 0; screen = s; stage.dataset.screen = s; stage.classList.remove('dim'); $('title').hidden = s !== 'title'; $('map').hidden = s !== 'map'; $('camps').hidden = s !== 'camps'; $('hud').hidden = s !== 'play'; $('lesson').hidden = s !== 'demo'; $('reel').hidden = s !== 'replay'; $('tale').hidden = s !== 'scene'; hint(''); close(); try { if (app) app.playing(s === 'play' || s === 'scene' || s === 'demo'); } catch (e) { /* older build of the app */ } }
+  function show(s) { if (s !== 'epic') Epics.close(); Macabre.drop(); after.length = 0; if (s !== 'play') held = ''; if (Macabre.active) { screen = s; Macabre.stop(); } if (wake) { wake = null; Dream.free(); stage.classList.remove('gag'); } thaw = 0; screen = s; stage.dataset.screen = s; stage.classList.remove('dim'); $('title').hidden = s !== 'title'; $('map').hidden = s !== 'map'; $('camps').hidden = s !== 'camps'; $('hud').hidden = s !== 'play'; $('lesson').hidden = s !== 'demo'; $('reel').hidden = s !== 'replay'; $('tale').hidden = s !== 'scene'; hint(''); close(); try { if (app) app.playing(s === 'play' || s === 'scene' || s === 'demo'); } catch (e) { /* older build of the app */ } }
   function close() { shade.hidden = true; paused = false; }
   function ask(html, cls = '') { card.className = cls; card.innerHTML = html; shade.hidden = false; const f = card.querySelector('[data-go].main') || card.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
   function hint(t) { const h = $('hint'); h.textContent = t; h.hidden = !t; seat(); }
@@ -1571,7 +1595,7 @@
     const L = $('levels'); L.className = 'w' + tab + (part === 'two' ? ' two' : '') + (ids(tab).length > 10 ? ' many' : ''); const chief = all.find(d => d.world === tab && d.boss);
     L.innerHTML = part === 'two' && WORLDS[tab].bonus13 ? '<p class="none">There is no Round 2 in here. Once was enough for everybody.</p>' : part === 'two' && !roomWon(tab) && !opt.openall ? `<p class="none">Beat level ${place(all.indexOf(chief))} (${chief.name}) to unlock Round 2 here. Every level you clear comes back bigger, harder and wearing protection.</p>` : part !== 'one' && !ids(tab).some(d => save.best[d.id]) && !opt.openall ? `<p class="none">Clear a bonus level to unlock its second round here.</p>` : all.map((d, i) => {
       if (d.world !== tab || d.bonus13 && part === 'two') return ''; const won = !!save.best[d.id], o = part === 'one' ? open(i) : won || !!save.best[key(d)] || !!opt.openall, gag = !!opt.gagall && !!Macabre.at[d.id], b = save.best[key(d)], now = part === 'one' && tab !== 4 && !b && i === frontier(half), need = d.world === 4 && !o && part === 'one' && !d.bonus13, want13 = d.bonus13 && !o ? Bonus13.wants(d, { save, tally, sweep, IDS, WORLDS, CAMPS, pic }) : '';
-      return `<button data-l="${i}" ${o ? '' : 'disabled'} class="${b ? 'won' : ''} ${now ? 'now' : ''} ${d.boss ? 'boss' : ''} ${d.show ? 'grand' : ''} ${isNew(d, part === 'two') ? 'anew' : ''}" aria-label="Level ${place(i)}, ${d.name}${d.show ? ', a showpiece' : ''}${o ? (b ? `, best ${num(b.s)}, ${b.t} of 3 hairy balls` : '') + (save.chal[key(d)] ? ', star won' : ', star not won yet') + (part === 'one' ? (HIDES.has(d.id) ? save.socks[d.id] ? `, ${C.got.toLowerCase()}` : `, ${C.one.toLowerCase()} is still hidden here` : '') : '') : ', locked'}${gag ? ', has a cutaway' : ''}"><i>${o ? `<b>${place(i)}</b>` : svg('lock')}${o ? `<u class="${save.chal[key(d)] ? '' : 'off'}">${svg('star')}</u>${part === 'one' && HIDES.has(d.id) ? `<s class="${save.socks[d.id] ? '' : 'off'}"><img src="${pic(charm(d, !!save.socks[d.id]))}" alt=""></s>` : ''}` : ''}${gag ? `<em class="cutmark">${svg('clap')}</em>` : ''}</i>${want13 ? want13 : need ? `<span class="tufts">${SOCKED[d.room].map((id, k) => `<img src="${pic('sock')}" alt="" class="${k < socksIn(d.room) ? '' : 'faint'}">`).join('')}</span><small>${WORLDS[d.room].name}</small>` : `${tufts(b ? b.t : 0)}<small>${b ? num(b.s) : ''}</small>`}</button>`;
+      return `<button data-l="${i}" ${o ? '' : 'disabled'} class="${b ? 'won' : ''} ${now ? 'now' : ''} ${d.boss ? 'boss' : ''} ${d.show ? 'grand' : ''} ${Epics.at(d.id) && (save.epic || {})[key(d)] ? 'epic' : ''} ${isNew(d, part === 'two') ? 'anew' : ''}" aria-label="Level ${place(i)}, ${Epics.at(d.id) ? Epics.name(d.id) : d.name}${d.show ? ', a showpiece' : ''}${o ? (b ? `, best ${num(b.s)}, ${b.t} of 3 hairy balls` : '') + (save.chal[key(d)] ? ', star won' : ', star not won yet') + (part === 'one' ? (HIDES.has(d.id) ? save.socks[d.id] ? `, ${C.got.toLowerCase()}` : `, ${C.one.toLowerCase()} is still hidden here` : '') : '') : ', locked'}${gag ? ', has a cutaway' : ''}"><i>${o ? `<b>${place(i)}</b>` : svg('lock')}${o ? `<u class="${save.chal[key(d)] ? '' : 'off'}">${svg('star')}</u>${part === 'one' && HIDES.has(d.id) ? `<s class="${save.socks[d.id] ? '' : 'off'}"><img src="${pic(charm(d, !!save.socks[d.id]))}" alt=""></s>` : ''}` : ''}${gag ? `<em class="cutmark">${svg('clap')}</em>` : ''}</i>${want13 ? want13 : need ? `<span class="tufts">${SOCKED[d.room].map((id, k) => `<img src="${pic('sock')}" alt="" class="${k < socksIn(d.room) ? '' : 'faint'}">`).join('')}</span><small>${WORLDS[d.room].name}</small>` : `${tufts(b ? b.t : 0)}<small>${b ? num(b.s) : ''}</small>`}</button>`;
     }).join('');
     Bonus13.look({ save, keep, toast, tally, sweep, IDS, pic, camp, here: () => screen === 'map' && shade.hidden }); comeAndSee(); if (root.fresh) { const n = root.fresh; delete root.fresh; keep(); setTimeout(() => { if (screen === 'map') toast(`<img src="${pic('pom')}" alt=""><span><b>${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] || n} ${n > 1 ? 'levels have' : 'level has'} been rebuilt</b>Look for the ${n > 1 ? 'ones' : 'one'} marked New.</span>`); }, 700); }
     const tale = !side({ world: tab }) && (save.story[taleOf(tab)] || open(all.findIndex(d => d.world === tab))); $('bTale').hidden = !tale || part !== 'one'; $('bEnd').hidden = part !== 'one' || !(tab === lastPlace(half) && save.story[C.end]);
@@ -1584,12 +1608,12 @@
   const top = (h, extra = '') => `<div class="head"><h2>${h}</h2>${extra}<button class="ico" data-go="shut" aria-label="Close">${svg('shut')}</button></div>`, money = () => `<span class="purse"><img src="${pic('pom')}" alt="Hairy balls to spend">${num(purse())} to blow</span>`;
   const seg = (k, names, v) => `<div class="seg">${names.map((n, i) => `<button data-opt="${k}" data-v="${i}" aria-pressed="${i === v}">${n}</button>`).join('')}</div>`, pips = k => `<div class="pips">${[0, .25, .5, .75, 1].map((v, i) => `<button data-opt="${k}" data-v="${v}" class="${opt[k] >= v && (v || !opt[k]) ? 'on' : ''}" style="height:${i ? 30 + i * 17 : 16}%" aria-label="${Math.round(v * 100)}%"></button>`).join('')}</div>`;
   const nameOf = (p, i) => p.name || `Player ${i + 1}`;
-  const EASE = ['An extra bunny, limp robots, a longer line. For the stupid.', 'Standard robots, lineup and aiming line. Missionary.', 'Harder robots, a shorter line and no previews. Raw.'];
+  const EASE = ['An extra bunny, weaker robots and a longer aiming line.', 'Standard robots, lineup and aiming line.', 'Tougher robots, a shorter aiming line and no previews.'];
   function settings() {
     if (screen === 'play') paused = true; else tune(1); const poms = p => Object.values(p.best).reduce((t, b) => t + (b.t || 0), 0);
-    ask(`${top('Settings')}<div class="cols"><div><h3>Players</h3><div class="who">${[0, 1, 2].map(i => { const p = root.players[i]; return i > root.players.length ? '<span></span>' : `<button data-go="who" data-n="${i}" aria-pressed="${i === root.who}">${p ? `<b></b>${poms(p)} balls` : '<b class="plus">+</b>Fresh meat'}</button>`; }).join('')}</div><div class="opt"><span>Name</span><input id="nm" maxlength="12" aria-label="Player name" autocomplete="off"></div>
-      <h3>How hard?</h3>${seg('diff', ['Soft', 'Semi', 'Hard'], save.diff)}<div class="opt"><small>${EASE[save.diff]}${screen === 'play' ? ' Changes apply on your next try.' : ''}</small></div><h3>Progress</h3><button class="link" data-go="move">Transfer progress</button> &nbsp; <button class="link" data-go="over">Start over</button>${Girls.link()}<div class="opt note"><small>Saved on this ${app ? 'phone' : 'device'} as you play. <button class="g-ver" data-seven>Dust-Up ${VERSION}.</button></small></div></div>
-      <div><h3>Sound and controls</h3><div class="opt"><span>Music</span>${pips('music')}</div><div class="opt"><span>Sound</span>${pips('sfx')}</div><div class="opt"><span>Game speed</span>${seg('pace', ['Tantric', 'Normal', 'Quickie'], opt.pace)}</div><div class="opt"><span>Aiming line</span>${seg('line', ['Stubby', 'Average', 'Hung'], opt.line)}</div><div class="opt"><span>Screen shake</span>${seg('shake', ['Off', 'A little', 'Full'], opt.shake)}</div><div class="opt"><span>Vibrator</span>${seg('buzz', ['Off', 'On'], opt.buzz ? 1 : 0)}</div><div class="opt"><span>Nagging and hints</span>${seg('tips', ['Off', 'On'], opt.tips ? 1 : 0)}</div>${Girls.rows(seg)}</div></div>`, 'wide');
+    ask(`${top('Settings')}<div class="cols"><div><h3>Players</h3><div class="who">${[0, 1, 2].map(i => { const p = root.players[i]; return i > root.players.length ? '<span></span>' : `<button data-go="who" data-n="${i}" aria-pressed="${i === root.who}">${p ? `<b></b>${poms(p)} balls` : '<b class="plus">+</b>New player'}</button>`; }).join('')}</div><div class="opt"><span>Name</span><input id="nm" maxlength="12" aria-label="Player name" autocomplete="off"></div>
+      <h3>Difficulty</h3>${seg('diff', ['Easy', 'Normal', 'Hard'], save.diff)}<div class="opt"><small>${EASE[save.diff]}${screen === 'play' ? ' Changes apply on your next try.' : ''}</small></div><h3>Progress</h3><button class="link" data-go="move">Transfer progress</button> &nbsp; <button class="link" data-go="over">Start over</button>${Girls.link()}<div class="opt note"><small>Saved on this ${app ? 'phone' : 'device'} as you play. <button class="g-ver" data-seven>Dust-Up ${VERSION}.</button></small></div></div>
+      <div><h3>Sound and controls</h3><div class="opt"><span>Music</span>${pips('music')}</div><div class="opt"><span>Sound</span>${pips('sfx')}</div><div class="opt"><span>Game speed</span>${seg('pace', ['Slow', 'Normal', 'Fast'], opt.pace)}</div><div class="opt"><span>Aiming line</span>${seg('line', ['Short', 'Normal', 'Long'], opt.line)}</div><div class="opt"><span>Screen shake</span>${seg('shake', ['Off', 'A little', 'Full'], opt.shake)}</div><div class="opt"><span>Vibration</span>${seg('buzz', ['Off', 'On'], opt.buzz ? 1 : 0)}</div><div class="opt"><span>Tips and hints</span>${seg('tips', ['Off', 'On'], opt.tips ? 1 : 0)}</div>${Girls.rows(seg)}</div></div>`, 'wide');
     card.querySelectorAll('[data-go=who] b').forEach((b, i) => { if (root.players[i]) b.textContent = nameOf(root.players[i], i); }); const nm = $('nm'); nm.value = save.name; nm.placeholder = nameOf(blank(), root.who); nm.oninput = () => { save.name = nm.value.trim(); keep(); const b = card.querySelector(`[data-go=who][data-n="${root.who}"] b`); if (b) b.textContent = nameOf(save, root.who); };
   }
   /* the developer options for the levels (9.0). They sit on the card of girls.js, above the pin-ups. refresh: the menu behind the card shows the change at once */
@@ -1705,10 +1729,10 @@
   /* a lesson watched from the guide, with the level kept as it was */
   function showOff(k) {
     const h = { level, li, sim, trail, old, shown, loadT, hops, r: roomNow, base, eggd, helped, fx, goals, stood };
-    teach(k, h.r, () => { show('play'); ({ level, li, sim, trail, old, shown, loadT, hops, base, eggd, helped, fx, goals, stood } = h); parts = []; faces.clear(); aim = null; acc = 0; ended = 0; focus = null; view = null; intro = 0; slow = 1; band = { x: 0, y: 0, vx: 0, vy: 0 }; stay.t = -9; fit(); snapCam(); $('pts').textContent = num(shown); paused = true; Sound.duck(true); guide(); });
+    const from = Levels.GUIDE[k] || k; teach(k, h.r, () => { show('play'); ({ level, li, sim, trail, old, shown, loadT, hops, base, eggd, helped, fx, goals, stood } = h); parts = []; faces.clear(); aim = null; acc = 0; ended = 0; focus = null; view = null; intro = 0; slow = 1; band = { x: 0, y: 0, vx: 0, vy: 0 }; stay.t = -9; fit(); snapCam(); $('pts').textContent = num(shown); paused = true; Sound.duck(true); guide(); }, from);
   }
 
-  const LOST = ['You got sucked', 'That was retarded', 'Limp finish', 'Back under the couch, shithead'], WHO = { mini: 'little prick', sweeper: 'sucker', max: 'big bastard', fan: 'blower', hover: 'hoverer', scrap: 'tin-can pervert', upright: 'Erection', wetvac: 'Wet Vac', bigvac: 'Vacuum of Space', diver: 'diver', mower: 'bush-whacker', octo: 'six-hosed Deep Throat', promo: 'infomercial', rideon: 'Manscaper', icer: 'frigid Blue Balls machine', saucer: 'anal prober', sudsy: 'Nutsack', wedge: 'Wedgie', scoop: 'Codpiece', ...PC.who, humper: 'Humper', skid: 'Skidmark', bouncer: 'Bouncer', pile: 'Pile Driver', ...Lodge5.who }, whoIs = k => ['sudsy', 'wedge', 'scoop', 'humper', 'skid', ...Lodge5.named].includes(k) ? WHO[k] : `the ${WHO[k]}`;
+  const LOST = ['You got sucked', 'Dust to dust', 'Limp finish', 'Back under the couch, shithead'], WHO = { mini: 'little prick', sweeper: 'sucker', max: 'big bastard', fan: 'blower', hover: 'hoverer', scrap: 'tin-can pervert', upright: 'Erection', wetvac: 'Wet Vac', bigvac: 'Vacuum of Space', diver: 'diver', mower: 'bush-whacker', octo: 'six-hosed Deep Throat', promo: 'infomercial', rideon: 'Manscaper', icer: 'frigid Blue Balls machine', saucer: 'anal prober', sudsy: 'Nutsack', wedge: 'Wedgie', scoop: 'Codpiece', ...PC.who, humper: 'Humper', skid: 'Skidmark', bouncer: 'Bouncer', pile: 'Pile Driver', ...Lodge5.who }, whoIs = k => ['sudsy', 'wedge', 'scoop', 'humper', 'skid', ...Lodge5.named].includes(k) ? WHO[k] : `the ${WHO[k]}`;
   /* how close it was, and the one thing most worth knowing */
   function closeness() {
     const up = sim.bots.filter(b => !b.out), all = level.bots.length, chief = up.find(b => boss(b.k)), one = up.length === 1 ? up[0] : null; let a;
@@ -1716,7 +1740,7 @@
     const crack = sim.items.find(o => o.weak), dock = sim.docks().length, T = [], H = mode === 'daily' ? null : level.hints; if (H) return [a, H[Math.min(H.length, save.fails[level.key] || 1) - 1]];                 // a clockwork fort has hints of its own, each one plainer than the last
     
     if (dock && sim.kos && sim.kos.length > all - up.length) T.push('The charger keeps getting them up again. Break it first.'); if (crack) T.push('Aim for the crack. It’s always the crack.'); const is = k => up.some(b => b.k === k); if (is('wedge')) T.push('Low shots ride up Wedgie’s crack. Drop in from above, or take him from behind.'); if (is('scoop')) T.push('Knock Codpiece off to get at whatever he’s cupping.'); if (is('sudsy')) T.push('Smack Nutsack and he’ll roll right over the robots behind him.'); if (sim.items.some(o => o.style === 'switch') && sim.floatT < 0) T.push('Hit the red switch. Gravity takes a smoke break.'); if (sim.items.some(o => o.k === 'window')) T.push('Shatter the window to pull nearby robots out of the station.'); if (sim.level.drain && !sim.level.drain.on) T.push('Pop the butt plug. Everything heads for the hole.'); if (level.globe) T.push('Aim low to roll around the inside of the globe.'); if (level.tunnels && !sim.stat.warps) T.push(level.cartoon ? 'That hole is only painted on. Stick it in anyway.' : 'Go in one sock and you shoot out of the other.'); const st = q => !sim.stat.pressed && sim.items.some(o => o.style === q); if (st('faucet')) T.push('Hit the faucet to change the water level.'); if (st('pause')) T.push('Hit Pause. The fort holds it in for a moment.'); if (st('buzzer')) T.push('Try the buzzer. It drops trapdoors and starts the belts.'); if (st('poles')) T.push('Hit the magnet switch to shake things loose.'); if (st('cloud')) T.push('Hit the cloud and it pisses on every seed at once.'); else if (sim.items.some(o => o.k === 'pip')) T.push('Hit a seed. Something stiff grows under the fort.'); if (sim.ropes && sim.ropes.some(r => !r.cut)) T.push('A bunny can snap a rope by flying through it.'); if (sim.sea && !sim.stat.dunked && up.some(b => !BOT[b.k].wet && !b.spec?.wet)) T.push('Most robots short out when they get wet. Dunk the bastards.'); if (level.quake) T.push('Crack a support and let the pussy’s next step finish the job.');
-    if (!sim.stat.taps && sim.shots > 1) T.push('Tap after launch, stupid. Every bunny has a special move.'); if (sim.items.some(o => ['superball', 'bowling', 'boulder', 'bearing'].includes(o.k))) T.push('Nudge a ball toward a row of robots. Balls do the rest.'); if (level.bots.some(b => b.k === 'fan')) T.push('Fans only blow from the front. Come in from above.'); T.push('Pull it all the way back. Harder. You won’t break it.', 'Knock out whatever a robot is sitting on. Works in bars too.', 'Roll a bunny off a ledge onto a robot below.');
+    if (!sim.stat.taps && sim.shots > 1) T.push('Tap after launch. Every bunny has a special move.'); if (sim.items.some(o => ['superball', 'bowling', 'boulder', 'bearing'].includes(o.k))) T.push('Nudge a ball toward a row of robots. Balls do the rest.'); if (level.bots.some(b => b.k === 'fan')) T.push('Fans only blow from the front. Come in from above.'); T.push('Pull it all the way back. Harder. You won’t break it.', 'Knock out whatever a robot is sitting on. Works in bars too.', 'Roll a bunny off a ledge onto a robot below.');
     return [a, T[(save.fails[level.key] || 0) % Math.min(T.length, 3)]];
   }
   function results(win) {
@@ -1747,13 +1771,13 @@
     sim = s; rep = null; close(); $('hud').hidden = false; fx = { rewound: 1 }; eggd = {}; for (const e of s.log) if (e[0] === 'E') eggd[e[2]] = 1; parts = []; Puke.clear(); trail = old = trail2 = null; aim = null; ended = 0; focus = null; view = null; acc = 0; slow = 1; slowT = 0; faces.clear(); loadT = -9; stay.t = -9; hops = sim.queue.map(() => ({ t: rand(.5, 4), y: 0 })); $('bRew').hidden = true; Sound.duck(false); Sound.go('stretch', 1); Sound.go('swing'); say(SLING.x + 3, 5, 'Pulled out!', .9, '#ff9ad0'); snapCam();
   }
   function back() {                                                    // the Back gesture on Android, or Escape
-    if (Girls.back() || Bonus13.back()) return true;
+    if (Girls.back() || Bonus13.back() || Epics.back()) return true;
     if (Macabre.active) { Macabre.stop(); return true; }
     if (screen === 'scene') { endTale(); return true; } if (screen === 'demo') { learned(); return true; } if (screen === 'replay') { unwatch(); return true; }
     if (screen === 'play') { if (!shade.hidden) { const m = card.querySelector('[data-go="resume"],[data-go="paused"],[data-go="shut"],.main[data-go="settings"]'); if (m) m.click(); else press.map(); } else pause(); return true; }
     if (!shade.hidden) { const m = card.querySelector('.main[data-go="settings"]'); if (m) m.click(); else { close(); tune(); } return true; } if (screen === 'map') { camps(); return true; } if (screen === 'camps') { title(); return true; } return false;
   }
-  window.dustBack = back; window.dustHide = () => { if (!Girls.active && !Bonus13.up) pause(); Sound.sleep(); }; window.dustShow = () => Sound.wake();
+  window.dustBack = back; window.dustHide = () => { if (!Girls.active && !Bonus13.up) { pause(); Epics.hide(); } Sound.sleep(); }; window.dustShow = () => Sound.wake();
 
   function whole() {                                                   // in a browser on a phone, fill the screen and lie sideways when allowed
     if (app || !matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; const d = document.documentElement; if (!d.requestFullscreen) return;
@@ -1767,6 +1791,7 @@
     pop: () => { close(); if (screen !== 'play') tune(); Bonus13.sample(); }, dev: () => Girls.card(), bring: b => Girls.bring(b.dataset.k), undev: () => { opt.openall = opt.gagall = 0; Girls.undev(); refresh(); settings(); },
     shelf, prize: () => { const p = due(); if (p) prize(p); else map(); }, party: () => { const q = showDue(level.world) || anyShow(); if (q) party(q); else map(level.world); }, encore: b => { const n = +b.dataset.n, w = tab, from = screen === 'map' && shade.hidden; story(n, () => { map(w); if (!from) shelf(); }); }, deco: () => { save.deco = save.deco ? 0 : 1; keep(); shelf(); Sound.go(save.deco ? 'glow' : 'tick'); }, rewatch: b => { const p = PRIZES[+b.dataset.n], w = tab; story(p.tale, () => { map(w); shelf(); }); }, trypom: b => { const i = +b.dataset.n; close(); play(DEFS.findIndex(d => by(i >> 1) ? d.id === by(i >> 1).boss : d.id === ['c10', 'p10', 'd10', 'q10', 'o10', 'i10', 'tr10'][i >> 1])); setTimeout(callPom, 1500); },
     look: b => { const k = b.dataset.k, v = b.dataset.v; save[k] = v === undefined ? save[k] ? 0 : 1 : +v; keep(); if (v === undefined) shelf(); else { close(); comeAndSee(); } if (save[k]) Sound.go('glow'); else Sound.go('tick'); },
+    epicTo: b => Epics.to(+b.dataset.n),
     learned, watch, unwatch, guide, paused: pauseCard, show: b => showOff(b.dataset.k), skipGag: () => Macabre.stop(), ending: () => { const c = camp(level); story(CAMPS[c].end, () => map(lastPlace(c))); }, skipTale: endTale
   };
   stage.addEventListener('click', e => {
@@ -1782,7 +1807,7 @@
   });
 
   /* the pin-up breaks (girls.js). busy: in the middle of something she must not barge in on, so she waits for the end of it (the hairy balls popping up on the winning card, too). resume: a moment of stillness before the level moves on, as after a gag, and whatever wanted to be said meanwhile */
-  Girls.init({ stage, opt: () => opt, keep, sound: Sound, buzz, calm, ask, top, seg, more: devRows, freeze: clearTouch, resume: () => { girlT = performance.now(); if (screen === 'play') thaw = .8; for (const f of untold.splice(0)) f(); }, busy: () => !!(clash() || aim || fingers.size || Macabre.active || wake || earlyPower || screen === 'play' && ended && shade.hidden || !shade.hidden && card.querySelector('.tufts.big .lit:not(.pop)') || $('toast').classList.contains('go') || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) });
+  Girls.init({ stage, opt: () => opt, keep, sound: Sound, buzz, calm, ask, top, seg, more: devRows, freeze: clearTouch, resume: () => { girlT = performance.now(); if (screen === 'play') thaw = .8; for (const f of untold.splice(0)) f(); }, busy: () => !!(Epics.busy || clash() || aim || fingers.size || Macabre.active || wake || earlyPower || screen === 'play' && ended && shade.hidden || !shade.hidden && card.querySelector('.tufts.big .lit:not(.pop)') || $('toast').classList.contains('go') || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) });
 
   /* 10.2: the pop-up for a bonus level that has opened (bonus_pop.js). busy: not the moment. wait: how long it has to have been a good moment (on the map the big shows go first, comeAndSee; on the winning card the star has to have landed). mid: in the middle of a level, which goes on afterwards */
   Bonus13.init({ stage, keep, calm, buzz, pic, camps: CAMPS, save: () => save, world: () => ({ save, tally, sweep, IDS }), freeze: () => { clearTouch(); const t = $('toast'); if (t.classList.contains('go')) { const h = t.innerHTML; t.classList.remove('go'); untold.push(() => toast(h)); } }, mid: () => screen === 'play' && shade.hidden, wait: () => screen === 'map' ? 1.1 : shade.hidden ? .45 : .9,
@@ -1799,6 +1824,18 @@
 
   Bonus13.join({ ACT, NAME, WHO, CHIP });
   Rectall.join({ TEACH, ACT, GOOD, WHO, GIFTS, TROPHY, CHIP, SPOTS, K: RK });          // RECTALL: its lessons, names, clothes, prizes and secrets
+
+  /* ---------------- the epics (epics.js): three chapters of another game where a level used to be ---------------- */
+  /* r: key, t hairy balls, s points, star, head, dare. The same things happen as in results(), for a level that has no sim */
+  function epicWon(r) {
+    const was = save.best[r.key], b = was && !was.old ? was : null, rec = !b || r.s > b.s, n = Math.max(r.t, was && !was.old ? was.t : 0), one = mode === 'one'; save.best[r.key] = { s: rec ? r.s : b.s, t: Math.max(n, was ? was.t : 0) }; save.fails[r.key] = 0; const fresh1 = r.star && !save.chal[r.key]; if (r.star) save.chal[r.key] = 1;
+    const nx = DEFS[li + 1], on1 = nx && camp(nx) === camp(level) && !side(nx) && (one || nx.world === level.world && (save.best[nx.id] || !!opt.openall)); if (one) save.last = nx && camp(nx) === camp(level) && !side(nx) ? nx.id : level.id; keep(); Sound.duck(true); Sound.go('win', camp(level)); buzz([20, 60, 20, 60, 50]);
+    const show1 = showDue(level.world), gift = one && !show1 ? due() : null, last = what => what === 'pom' ? 'hairy ball' : 'star';
+    ask(`<h2>${r.head}</h2>${tufts(n, 'big')}<strong id="sum">0</strong><p>${rec && b ? 'New best. ' : ''}${n < 3 && r.left.length ? `Still a hairy ball to be had in chapter${r.left.length > 1 ? 's' : ''} ${r.left.join(' and ')}` : r.name}</p><p class="dare ${r.star || save.chal[r.key] ? 'got' : ''}">${svg('star')}${r.star ? 'Star earned · ' : save.chal[r.key] ? 'Star already earned · ' : 'Challenge: '}${r.dare}</p>${show1 ? `<p class="dare got">${svg('star')}That was the last ${last(show1.what)} ${Shows.PLACE[roomFor({ world: show1.w })]}${show1.two ? ' in Round 2' : ''}.</p>` : gift ? `<p class="dare got">${svg('star')}That was the last ${last(gift.what)} ${CAMPS[gift.half].where}.</p>` : ''}<div class="acts"><button class="btn ${on1 || gift || show1 ? 'soft' : 'main'}" data-go="map">${svg('grid')}Levels</button><button class="btn soft" data-go="again">${svg('redo')}Again</button>${show1 ? `<button class="btn main" data-go="party">${show1.what === 'pom' ? 'What is that noise?' : 'Look up'}${svg('next')}</button>` : gift ? `<button class="btn main" data-go="prize">${gift.what === 'pom' ? 'Something big is coming' : 'Look up'}${svg('next')}</button>` : on1 ? `<button class="btn main" data-go="next">Next${svg('next')}</button>` : ''}</div>`, 'win');
+    [...card.querySelectorAll('.lit')].forEach((im, i) => setTimeout(() => { im.classList.add('pop'); if (im.isConnected && screen === 'epic') { Sound.go('tuft', i); buzz(16); } }, calm ? 0 : 420 + i * 330)); if (fresh1) setTimeout(() => { if (screen === 'epic') Sound.go('medal'); }, 570 + n * 330);
+    const t0 = performance.now(), sum = $('sum'), D = calm ? 1 : 1100; (function count() { if (!sum.isConnected) return; const t = clamp((performance.now() - t0) / D, 0, 1); sum.textContent = num(r.s * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(count); })();
+  }
+  Epics.init({ stage, calm, buzz, pic, svg, spot, keep, close, ask: (h, c) => ask(h, c), save: () => save, opt: () => opt, resize: () => Epics.size(W, H, DPR), cardUp: () => !shade.hidden, won: epicWon, lost: key => { save.fails[key] = (save.fails[key] || 0) + 1; keep(); Sound.go('lose'); }, canSkip: () => mode === 'one' && !done(li), skip: () => press.skip(), leave: () => press.map() });
 
   /* ---------------- start ---------------- */
   addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 120));

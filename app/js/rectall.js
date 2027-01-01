@@ -8,22 +8,22 @@
   /* ---------------- words ---------------- */
   const TEACH = {
     quickie: ['Meet Quickie', 'Tap and he comes and goes at once. He shoots ahead, and a double of him stays behind. Robots fall for the double.'],
-    rebound: ['Meet Rebound', 'Walls don’t slow her down. Tap and she turns right around and goes back to her ex.'],
+    rebound: ['Meet Rebound', 'Walls don’t slow her down. Tap and she turns around in midair and flies back the way she came, to her ex.'],
     plowboy: ['Meet Plowboy', 'He charges at the first thing he sees, over anybody in between. His front is armor. His ass is not.'],
-    pills: ['Read the label', 'Blue makes you hard: big, heavy, straight through plaster. Red gives you the runs: fast and dead straight.'],
-    recall: ['Press Recall', 'Everything with a pink sticker goes back the way it came. Flat, if you’re standing there.'],
+    pills: ['Read the label', 'Fly into a pill to swallow it. Blue makes you hard: big, heavy, straight through plaster. Red gives you the runs: fast and dead straight.'],
+    recall: ['Press Recall', 'Hit the button, and everything with a pink sticker flies back to where it came from. Flat, if you’re standing in the way.'],
     cab: ['Take the Handy Cab', 'Land in the back seat. He drives to the end of the road, over anybody, and throws you out. No tip.'],
-    wife: ['Meet Trophy Wife', 'She slides away from any bunny, real or not. She’s had so much work done that you bounce right off.'],
+    wife: ['Meet Trophy Wife', 'She slides away from any bunny, real or not, and she’s had so much work done that you bounce right off. Drop something on her.'],
     xgate: ['Mind the X-ray', 'Fly through the scanner and you’re nothing but bones for a second. Bones slip right through bars.'],
     patdown: ['Meet Officer Pat Down', 'He flies over to frisk any double he sees. Whoever is under his scanner is all bones. Robots too.'],
     head: ['Two inches', 'Touch the head and it talks. Small robots have to come and look. Then it goes off.'],
     dome: ['Mars sucks', 'Break the glass and Mars sucks for two seconds. Plowboy can hold on, unless he’s chasing something.'],
     gas: ['Pass the gas', 'The vents share one pipe. Sit on one and the others blow harder. Heavy bunnies make the best plugs.'],
-    peep: ['Insert a quarter', 'Hit the slot and the shutters go up. When they drop, whoever is leaning out gets the short end.'],
-    fupa: ['Rub Fupa', 'Brush against Fupa after you’ve tapped and you can tap again. He loves it. His sister rolls her eyes.'],
+    peep: ['Insert a quarter', 'Hit the slot and the shutters go up. Leave a double outside, and they lean out to look. Then the shutters drop.'],
+    fupa: ['Rub Fupa', 'Brush against Fupa after you’ve tapped, and you can tap once more. He loves it. His sister rolls her eyes.'],
     drilldo: ['Meet Drilldo', 'He bores through the soft rock to any double he sees. Whatever was sitting on that rock comes down.'],
     cradle: ['Cradle the ball', 'Get the glowing ball into the cradle and the whole planet lets one rip. Everybody goes up.'],
-    console: ['Two up, one off to the side', 'Only Shocker has the hand for this panel. Tap near it. The robots here wear rubbers, so zapping them does nothing.'],
+    console: ['Two up, one off to the side', 'Only Shocker can work this panel. Tap near it and gravity goes light, so everybody flies farther. Zapping the robots does nothing. They wear rubbers.'],
     clench: ['Governor Clenchhagen', 'He’s been holding it in for years. Leave a double on a vent and he swallows it, gas and all. Fill him up.']
   };
   const item = f => lv => lv.items.some(f), bot = k => lv => lv.bots.some(o => o.k === k), style = s => item(o => o.style === s), kind = k => item(o => o.k === k);

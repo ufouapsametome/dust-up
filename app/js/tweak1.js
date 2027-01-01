@@ -37,7 +37,7 @@
        Round 2: two floors, and two heights to hit. */
     k5: {
       q: 'fluff fluff fluff clod', tough: 0.55, star: ['shots', 2], pom: [9300, 13300], tip: 'Some shots only work off the wall',
-      hints: ['The front is blocked and there is a shelf on top. That leaves the rear.', 'The sponge throws back whatever you throw at it.', 'Just over the towels, into the middle of the sponge, and bounce back in under the shelf.'],
+      hints: ['The front is blocked and there’s a shelf on top. That leaves the rear.', 'The sponge throws back whatever you throw at it.', 'Just over the towels, into the middle of the sponge, and bounce back in under the shelf.'],
       lines: [['off the sponge, then the one on top', 'fluff:22', 'fluff:30']],
       two: { q: 'fluff fluff fluff fluff clod', tough: 0.6, star: ['shots', 3], pom: [11800, 15800], tip: 'Upstairs and downstairs both want some',
         hints: ['Two floors, two sponges. Do the math.', 'The top sponge sends you in upstairs, the bottom one downstairs.', 'Steeper for the top sponge. Flatter, just over the towels, for the bottom one.'],
@@ -61,7 +61,7 @@
        Round 2: the ball is on the far side of the hole, where a push is no use. Tacky pulls. And there is a charger that gets them up again, unless all three go down at once: that is the star. */
     l7: {
       q: 'fluff', tough: 0.6, star: ['plain'], pom: [5000, 5600], tip: 'It’s all about getting the ball in the hole',
-      hints: ['Nobody gets in from the side. The floors in there are glass, though.', 'There is a hole in the roof, and a bowling ball right next to it.', 'Hit the ball from the left. It drops in the hole and goes all the way down.'],
+      hints: ['Nobody gets in from the side. The floors in there are glass, though.', 'There’s a hole in the roof, and a bowling ball right next to it.', 'Hit the ball from the left. It drops in the hole and goes all the way down.'],
       lines: [['the ball, into the hole', 'fluff:29.5']],
       two: { q: 'fluff tacky', tough: 0.6, star: ['dock'], pom: [5600, 6300], tip: 'Pull, don’t push',
         hints: ['The ball is on the wrong side of the hole. Pushing it makes it worse.', 'Sticky can pull. And as long as that charger is there, they keep getting up again.', 'Fluffer flat along the floor into the charger. Then stick Sticky to the ball and yank.'],
@@ -81,10 +81,10 @@
        Round 2: the high sock leads back to where you came from. The low one comes out up on a ledge, behind a bowling ball. */
     p11: {
       q: 'fluff clod fluff', tough: 0.6, star: ['multi', 4], pom: [6900, 10900], tip: 'Front’s closed. Go round the back', tunnels: [{ a: [10.8, 6.4, PI], b: [21.8, 1.1, PI] }],
-      hints: ['The wall is solid. That sock up there is not.', 'Whoever goes in the top sock comes out of the bottom one, right behind them.', 'Into the high sock. The rubber ball by the exit helps.'],
+      hints: ['The wall is solid. That sock up there isn’t.', 'Whoever goes in the top sock comes out of the bottom one, right behind them.', 'Into the high sock. The rubber ball by the exit helps.'],
       lines: [['through the sock', 'fluff:33.5'], ['and with Clod', 'clod:37']],
       two: { q: 'fluff fluff clod', tough: 0.6, star: ['multi', 4], pom: [6900, 10900], tip: 'Not every hole goes where you want it to', tunnels: [{ a: [9.6, .95, PI], b: [23.2, 3.3, PI] }, { a: [11.4, 7, PI], b: [8.6, 5.2, PI] }],
-        hints: ['The high sock spits you right back out.', 'There is another one down low. Its other end is up on the ledge, behind a bowling ball.', 'Flat and low, into the bottom sock. You shove the ball off the ledge and it rolls through the lot.'],
+        hints: ['The high sock spits you right back out.', 'There’s another one down low. Its other end is up on the ledge, behind a bowling ball.', 'Flat and low, into the bottom sock. You shove the ball off the ledge and it rolls through the lot.'],
         lines: [['the low sock', 'fluff:-3'], ['the high sock, as in Round 1: does not work', 'fluff:36', 'fluff:36', 'clod:37']] },
       build(b, two) {
         if (!two) {
@@ -100,10 +100,10 @@
        Round 2: he sits in a hole, with a pile of rocks on either side of it. She has to be right above him. */
     m5: {
       q: 'pocket fluff', tough: 0.8, star: ['shots', 1], pom: [11000, 15000], tip: 'Get right in the middle and squeeze',
-      hints: ['You won’t crush the big bastard by throwing things at him.', 'Gloryhole sucks in everything around her. Rocks too.', 'Over the big rock in front, and tap when she is in the middle of the four towers.'],
+      hints: ['You won’t crush the big bastard by throwing things at him.', 'Gloryhole sucks in everything around her. Rocks too.', 'Over the big rock in front, and tap when she’s in the middle of the four towers.'],
       lines: [['a tug in the middle', 'pocket:21:1.25']],
       two: { q: 'pocket fluff', tough: 0.8, star: ['shots', 1], pom: [7700, 12200], tip: 'One hole, two loads',
-        hints: ['He’s in a hole, with rocks piled up on both sides of it.', 'Gloryhole can suck in both piles at once, if she is in the right spot.', 'Tap when she is right above the hole, higher than the rocks.'],
+        hints: ['He’s in a hole, with rocks piled up on both sides of it.', 'Gloryhole can suck in both piles at once, if she’s in the right spot.', 'Tap when she’s right above the hole, higher than the rocks.'],
         lines: [['a tug above the hole', 'pocket:22:1.4'], ['too soon, on the near side: does not work', 'pocket:22:1', 'fluff:40']] },
       build(b, two) {
         if (!two) { b.prop('crater', 10.1, 0, 1.4, 3.4); [[11.9, 4], [13.6, 2], [16.8, 2], [18.5, 4]].forEach(([x, n]) => { const y = b.stack('rock', x, 0, n); b.bot('mini', x, y); }); b.bot('max', 15.2, 0); }
@@ -118,10 +118,10 @@
        Round 2: this time the anchor on the pier has the roof, and another one hangs over the tip of the plank. Cut it loose and it tips the plank, rolls off the end and lands in the boat. */
     d5: {
       q: 'fluff clod', tough: 0.5, star: ['multi', 3], pom: [5900, 6200], tip: 'That anchor’s the only thing keeping it up',
-      hints: ['You can’t hit the two on the plank. You don’t have to.', 'What is holding down the other end of that plank?', 'Fluffer flat into the boat. Then Chode over the awning and into the anchor.'],
+      hints: ['You can’t hit the two on the plank. You don’t have to.', 'What’s holding down the other end of that plank?', 'Fluffer flat into the boat. Then Chode over the awning and into the anchor.'],
       lines: [['the boat, then the anchor', 'fluff:15', 'clod:37']],
       two: { q: 'fluff', tough: 0.5, star: ['plain'], pom: [5000, 5900], tip: 'Something heavy is about to go down on them',
-        hints: ['This time nobody gets at the anchor on the pier.', 'There is another one, hanging right over the tip of the plank.', 'Cut the rope, up high. The anchor tips the plank and rolls on down into the boat.'],
+        hints: ['This time nobody gets at the anchor on the pier.', 'There’s another one, hanging right over the tip of the plank.', 'Cut the rope, up high. The anchor tips the plank and rolls on down into the boat.'],
         lines: [['cut the rope', 'fluff:54']] },
       build(b, two) {
         const X = 20.2, y = b.prop('pier', X, 0, 3.4, 4.2), B = two ? 12.8 : 13.2;
@@ -143,7 +143,7 @@
       hints: ['Those houses are nothing but front. Like a padded bra.', 'One goes over, and the rest go down on each other.', 'Over the crates, into the top half of the first house.'],
       lines: [['the top of the first one', 'fluff:11']],
       two: { q: 'tacky fluff', tough: 0.42, star: ['shots', 1], pom: [7900, 12000], tip: 'From behind, if you don’t mind',
-        hints: ['They have moved round to the front. Push a house over now, and it falls away from them.', 'Sticky always snaps back. What is standing in her way when she does?', 'Throw Sticky over the last house and let her snap back. They all fall toward you.'],
+        hints: ['They have moved around to the front. Push a house over now, and it falls away from them.', 'Sticky always snaps back. What’s standing in her way when she does?', 'Throw Sticky over the last house and let her snap back. They all fall toward you.'],
         lines: [['over the last one, and back', 'tacky:40:s.3']] },
       build(b, two) {
         const o = { strong: 2, heavy: 1.3 };
@@ -181,7 +181,7 @@
       hints: ['The big bastard is under cover. Nothing gets at him from above.', 'It’s a balance. Take a load off one arm, and the other one goes down.', 'Knock the load off the near arm with a flat Chode. The far arm goes down on him.'],
       lines: [['the load off the near arm', 'clod:19']],
       two: { q: 'turnip clod', tough: 1.1, star: ['multi', 3], pom: [9500, 13500], tip: 'Stiffy knows how to get it up',
-        hints: ['They have put a roof over everything. There is still a gap underneath.', 'Stiffy grows straight up and lifts whatever is above him.', 'Flat, in under the near arm, and tap before he gets to the post. One arm up, the other one down.'],
+        hints: ['They have put a roof over everything. There’s still a gap underneath.', 'Stiffy grows straight up and lifts whatever is above him.', 'Flat, in under the near arm, and tap before he gets to the post. One arm up, the other one down.'],
         lines: [['a vine under the near arm', 'turnip:1:.7']] },
       build(b, two) {
         b.put('log', 14, 0, { h: 3.2, w: .7, strong: 3 }); const y = b.put('plank', 14, 3.2, { w: 6.4, strong: 4 }), K = 'pot', o = { heavy: two ? 2 : 1, strong: 3 };
@@ -198,7 +198,7 @@
       hints: ['They’re tucked away in there, and you can’t get at them from outside.', 'That nut is only held back by one peg.', 'Fly in just over the end of the branch and knock the nut through its peg. Then lob one onto the roof.'],
       lines: [['the nut, then the roof', 'fluff:25', 'clod:64']],
       two: { q: 'fluff fluff', tough: 0.6, star: ['multi', 3], pom: [6900, 7100], tip: 'My nut hangs to the left today',
-        hints: ['The nut rolls the other way now. Follow the ramps with your eyes.', 'The wall hides most of the peg. Just not the tip.', 'Just over the wall, into the tip of the peg. The nut drops, turns round and rolls in. The roof comes last.'],
+        hints: ['The nut rolls the other way now. Follow the ramps with your eyes.', 'The wall hides most of the peg. Just not the tip.', 'Just over the wall, into the tip of the peg. The nut drops, turns around and rolls in. The roof comes last.'],
         lines: [['the tip of the peg, then the roof', 'fluff:32', 'fluff:67']] },
       build(b, two) {
         const R = two ? .55 : .7, nut = (x, y) => b.lay('acorn', x, y, 0, { w: R * 2, h: R * 2, heavy: two ? 8 : 5, strong: 4 }), sl = .9, peg = (x, y, a, h) => b.lay('twig', x, y, a, { w: .45, h, weak: true, heavy: two ? 16 : 30, strong: two ? 5 : 12 });
@@ -245,7 +245,7 @@
       hints: ['The coil hums after every throw and picks up iron. But only iron that somebody has touched.', 'Give the anvil a little nudge and let the coil do the lifting.', 'Fluffer flat into the anvil. The coil drops it in the hole. A little higher gets the other two.'],
       lines: [['a nudge, then the other two', 'fluff:12', 'fluff:20.5']],
       two: { q: 'fluff fluff fluff', tough: 0.7, star: ['shots', 2], pom: [5400, 9300], tip: 'It takes two goes to get it in',
-        hints: ['The hole is too far away for one go.', 'The first coil brings the anvil halfway. From there the second one can reach it.', 'Nudge the anvil, wait until it is down, and nudge it again. The last throw is for the one on the far side.'],
+        hints: ['The hole is too far away for one go.', 'The first coil brings the anvil halfway. From there the second one can reach it.', 'Nudge the anvil, wait until it’s down, and nudge it again. The last throw is for the one on the far side.'],
         lines: [['two nudges, then the last one', 'fluff:13', 'fluff:14:-:1:1', 'fluff:24.5']] },
       build(b, two) {
         const H = 2.4, X = two ? 18.4 : 15.2, w = 1.2, E = two ? 22 : 20.6; b.land('dark', [[9.4, 0], [9.8, H], [X - w, H], [X - w, 0]]); b.land('dark', [[X + w, 0], [X + w, H], [E, H], [E + .4, 0]]);

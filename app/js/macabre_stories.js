@@ -17,7 +17,7 @@
       panels: [
         {
           dur: 6.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Meet Barnaby. New guy. First day.',
+          caption: 'Meet Barnaby. It’s his first day.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 320 - Math.abs(Math.sin(t * 5)) * 18, 56, { style: 'comic', color: '#e6d4be', mood: 'happy' });
             A.drawBalloon(g, 580, 170, 'Gee, I can’t wait to help! My kids are watching!', 510, 255, 'comic');
@@ -25,7 +25,7 @@
         },
         {
           dur: 8.1, bg: 'default', sfx: 'cleaver', shake: 22, flash: '#c8102e',
-          caption: 'Last day.',
+          caption: 'It’s also his last.',
           draw(g, t, W, H, A) {
             const p = A.clamp(t * 3.8, 0, 1);
             const split = p > 0.45 ? A.ease((p - 0.45) / 0.55) : 0;
@@ -40,7 +40,7 @@
         },
         {
           dur: 7.8, bg: 'grave', sfx: null, shake: 0,
-          caption: 'Three days later. Open casket. Bold choice.',
+          caption: 'They held the wake on Thursday. His widow had asked for an open casket.',
           draw(g, t, W, H, A) {
             A.drawCasket(g, 480, 315, 1.15, true);
             A.drawBunny(g, 480, 284, 34, { style: 'comic', color: '#e6d4be', dead: true, suit: true });
@@ -50,7 +50,7 @@
         },
         {
           dur: 8.6, bg: 'grave', sfx: null, shake: 0,
-          caption: 'The mortician did what he could with a roll of Scotch tape.',
+          caption: 'Barnaby was in two pieces, so the mortician had done what he could with Scotch tape.',
           draw(g, t, W, H, A) {
             A.drawCasket(g, 640, 320, 0.95, true);
             A.drawBunny(g, 330, 342, 30, { style: 'comic', color: '#d8c4b0', crying: true, mood: 'sad' });
@@ -60,7 +60,7 @@
         },
         {
           dur: 6.8, bg: 'grave', sfx: null, shake: 0,
-          caption: 'Reverend Chode had prepared a few words. Nobody proofread them.',
+          caption: 'Reverend Chode had never met Barnaby, but he’d asked around.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#5c3318'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(425, 275, 110, 115); g.strokeRect(425, 275, 110, 115);
@@ -72,7 +72,7 @@
         },
         {
           dur: 9.4, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'The fourth stage of grief is deviled eggs.',
+          caption: 'After the service there was a buffet. Everyone grieves in his own way.',
           draw(g, t, W, H, A) {
             A.drawBuffetTable(g, 480, 295);
             A.drawBunny(g, 220, 330, 40, { style: 'comic', color: '#d8c4b0', suit: true, mood: 'happy' });
@@ -82,7 +82,7 @@
         },
         {
           dur: 8, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'Cousin Sticky gave the widow a respectful eleven minutes.',
+          caption: 'Cousin Sticky waited a respectful eleven minutes before she talked to the widow.',
           draw(g, t, W, H, A) {
             A.drawBuffetTable(g, 640, 305);
             A.drawBunny(g, 330, 326, 44, { style: 'comic', color: '#f0b8d4', hat: 'veil', crying: true, mood: 'eek' });
@@ -104,7 +104,7 @@
         },
         {
           dur: 7.5, bg: 'grave', sfx: null, shake: 0,
-          caption: 'Ashes to ashes. Dust to… well. Dust.',
+          caption: 'They buried him as fast as they could, before anything else came off.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#8a949e'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.beginPath(); if (g.roundRect) g.roundRect(410, 210, 140, 165, [65, 65, 0, 0]); else g.rect(410, 210, 140, 165); g.fill(); g.stroke();
@@ -122,7 +122,7 @@
         },
         {
           dur: 7.7, bg: 'grave', sfx: null, shake: 0,
-          caption: 'Life goes on. Yours, anyway. Finish the level.',
+          caption: 'The widow swore she would never love again. She left with Sticky.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 372, 110, 22);
             const grow = A.ease(A.clamp(t / 1.4, 0, 1));
@@ -156,7 +156,7 @@
           }
         },
         { dur: 7.7, bg: 'trench', sfx: null, shake: 0,
-          caption: 'Kevin didn’t know first aid. Kevin knew Norse mythology.',
+          caption: 'His friend Kevin was there in seconds. Kevin didn’t know first aid. He knew Vikings.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 348, 114, 82, { style: 'comic', color: '#6b849e', face: 'eek', angle: -0.18, damaged: true, armless: true, bloodPool: 1.0 });
             A.drawBot(g, 330, 326, 92, 76, { style: 'comic', color: '#4fd0e0', face: 'sad', angle: 0.14 });
@@ -165,7 +165,7 @@
           }
         },
         { dur: 6.8, bg: 'trench', sfx: 'scream', shake: 8,
-          caption: 'Dale was not a religious appliance.',
+          caption: 'Dale had been hoping for a bandage.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 32) * 4;
             A.drawBot(g, 480 + j, 285, 220, 155, { style: 'comic', color: '#6b849e', face: 'eek', damaged: true, armless: true, bloodPool: 0.8 });
@@ -173,7 +173,7 @@
           }
         },
         { dur: 6.9, bg: 'trench', sfx: null, shake: 0,
-          caption: 'Kevin lied beautifully.',
+          caption: 'So Kevin told him what a dying warrior needs to hear.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 520, 345, 115, 84, { style: 'comic', color: '#6b849e', face: 'sad', angle: -0.2, damaged: true, armless: true, bloodPool: 1.1 });
             A.drawBot(g, 360, 322, 102, 82, { style: 'comic', color: '#f0a830', face: 'sad', angle: 0.16 });
@@ -181,7 +181,7 @@
           }
         },
         { dur: 9.1, bg: 'trench', sfx: 'splat', shake: 12,
-          caption: 'Dale had more fluids in him than the manual lets on.',
+          caption: 'Dale took it badly, and all over Kevin.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 520, 342, 118, 84, { style: 'comic', color: '#6b849e', face: 'ouch', angle: -0.22, damaged: true, armless: true, bloodPool: 1.2 });
             A.drawBot(g, 355, 322, 100, 80, { style: 'comic', color: '#f0a830', face: 'eek', damaged: true });
@@ -190,7 +190,7 @@
           }
         },
         { dur: 6.9, bg: 'trench', sfx: null, shake: 0,
-          caption: 'Every dying robot gets one last request. Dale used his poorly.',
+          caption: 'With the last of his battery he pulled Kevin close. There was one more thing.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 500, 344, 120, 86, { style: 'comic', color: '#6b849e', face: 'ouch', angle: -0.24, damaged: true, armless: true, bloodPool: 1.3 });
             A.drawBot(g, 350, 326, 98, 80, { style: 'comic', color: '#4fd0e0', face: 'sad', angle: 0.15 });
@@ -198,7 +198,7 @@
           }
         },
         { dur: 7.1, bg: 'trench', sfx: 'flatline', shake: 0,
-          caption: 'Battery: 0%.',
+          caption: 'Kevin promised. Then the little light went out.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 348, 120, 86, { style: 'comic', color: '#505c6a', face: 'dead', angle: -0.26, damaged: true, armless: true, bloodPool: 1.4 });
             g.strokeStyle = '#ff2647'; g.lineWidth = 4;
@@ -208,7 +208,7 @@
           }
         },
         { dur: 8.8, bg: 'grave', sfx: null, shake: 0,
-          caption: 'He rides eternal, shiny and chrome. You have a level to finish, murderer.',
+          caption: 'And the clouds opened, and it turned out that Kevin had been right about all of it.',
           draw(g, t, W, H, A) {
             g.fillStyle = 'rgba(255,240,170,0.28)';
             g.beginPath(); g.moveTo(390, 0); g.lineTo(570, 0); g.lineTo(660, 420); g.lineTo(300, 420); g.closePath(); g.fill();
@@ -228,7 +228,7 @@
       synopsis: 'Coroner Stiffy and Nurse Cougar unzip a splattered bunny on the cold steel morgue slab, crack the ribcage, pull out impossible contraband, and start making out over the open cavity.',
       panels: [
         { dur: 8.7, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Agent Blowie is dead. Coroner Stiffy could not be happier.',
+          caption: 'Agent Blowie has died in the line of duty. Coroner Stiffy can’t wait to see what’s inside.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a8b8c0'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(280, 320, 400, 26); g.strokeRect(280, 320, 400, 26);
@@ -238,7 +238,7 @@
           }
         },
         { dur: 6.9, bg: 'morgue', sfx: 'chainsaw', shake: 14, flash: '#c8102e',
-          caption: 'He skipped the chapter on gentle incisions.',
+          caption: 'The hospital has scalpels. He’d brought his own saw.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a8b8c0'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(280, 320, 400, 26); g.strokeRect(280, 320, 400, 26);
@@ -248,7 +248,7 @@
           }
         },
         { dur: 8.2, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Stomach contents: one entire Friday night.',
+          caption: 'Nurse Cougar made a list: three peanuts, one earbud, one condom, one parking stub.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 300, 130, 56);
             g.fillStyle = '#ff7b1c'; g.strokeStyle = '#140c10'; g.lineWidth = 3;
@@ -260,7 +260,7 @@
           }
         },
         { dur: 7.5, bg: 'morgue', sfx: 'splat', shake: 6,
-          caption: 'They took out the heart. The heart had notes.',
+          caption: 'The heart was still going, and it had a complaint.',
           draw(g, t, W, H, A) {
             const beat = 1 + Math.sin(t * 14) * 0.14;
             g.save(); g.translate(480, 260); g.scale(beat, beat);
@@ -272,7 +272,7 @@
           }
         },
         { dur: 10.3, bg: 'morgue', sfx: 'orgasm', shake: 0,
-          caption: 'Nothing sets the mood like an open chest cavity.',
+          caption: 'They’d both been working late a lot. One thing led to another. Then they remembered the paperwork.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a8b8c0'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(280, 325, 400, 24); g.strokeRect(280, 325, 400, 24);
@@ -282,7 +282,7 @@
           }
         },
         { dur: 7.1, bg: 'morgue', sfx: 'gavel', shake: 12,
-          caption: 'Official cause of death:',
+          caption: 'Cause of death:',
           draw(g, t, W, H, A) {
             g.fillStyle = '#f8f2e0'; g.strokeStyle = '#140c10'; g.lineWidth = 5;
             g.fillRect(300, 100, 360, 285); g.strokeRect(300, 100, 360, 285);
@@ -293,7 +293,7 @@
           }
         },
         { dur: 5.5, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Laid to rest with full honors. Lunch was at noon.',
+          caption: 'Agent Blowie was laid to rest with full honors, next to the coffee filters.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d91628'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(390, 210, 180, 175); g.strokeRect(390, 210, 180, 175);
@@ -310,7 +310,7 @@
       synopsis: 'A sketchy black-market ambulance screeches up to a downed robot, harvests its lithium kidneys and brass prostate into a Coleman cooler, fights a stray cat over its entrails, and peels out.',
       panels: [
         { dur: 7.5, bg: 'default', sfx: 'siren', shake: 10,
-          caption: 'Somebody called an ambulance. Nobody called this ambulance.',
+          caption: 'Somebody called an ambulance. This isn’t that ambulance.',
           draw(g, t, W, H, A) {
             const x = A.lerp(1080, 560, A.ease(A.clamp(t * 1.4, 0, 1)));
             g.fillStyle = '#f2efe6'; g.strokeStyle = '#140c10'; g.lineWidth = 5;
@@ -321,7 +321,7 @@
           }
         },
         { dur: 6.7, bg: 'default', sfx: 'chainsaw', shake: 12,
-          caption: 'Response time: nine seconds. Medical training: also nine seconds.',
+          caption: 'These two listen in on the radio, and they always get there first. Neither of them is a doctor.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 315, 44, { style: 'comic', color: '#8ad4b8', mood: 'smug', bloody: true });
             A.drawBunny(g, 610, 315, 44, { style: 'comic', color: '#78b8d8', mood: 'mad', bloody: true });
@@ -330,7 +330,7 @@
           }
         },
         { dur: 7.1, bg: 'default', sfx: 'splat', shake: 16, flash: '#c8102e',
-          caption: 'He wasn’t an organ donor. He is now.',
+          caption: 'He had never signed a donor card. They found a way around that.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 344, 112, 78, { style: 'comic', face: 'dead', damaged: true, armless: true, bloodPool: 1.3 });
             A.drawBloodSpray(g, 480, 300, t, 38, 200, 41);
@@ -338,7 +338,7 @@
           }
         },
         { dur: 7.5, bg: 'default', sfx: null, shake: 0,
-          caption: 'A rival buyer made an offer.',
+          caption: 'The neighbor’s cat had seen it first.',
           draw(g, t, W, H, A) {
             const tug = Math.sin(t * 14) * 14;
             A.drawBunny(g, 310 + tug, 322, 46, { style: 'comic', color: '#8ad4b8', mood: 'mad', bloody: true });
@@ -350,7 +350,7 @@
           }
         },
         { dur: 8.8, bg: 'default', sfx: null, shake: 0,
-          caption: 'It all fit in the cooler. Almost all.',
+          caption: 'It took both of them to close the lid. He gave them a thumbs-up for trying.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d91628'; g.strokeStyle = '#140c10'; g.lineWidth = 5;
             g.fillRect(360, 240, 240, 140); g.strokeRect(360, 240, 240, 140);
@@ -360,7 +360,7 @@
           }
         },
         { dur: 7.1, bg: 'default', sfx: 'siren', shake: 8,
-          caption: 'They left a twenty. They’re not animals.',
+          caption: 'They did leave him something for his trouble. They’re not animals.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 344, 114, 80, { style: 'comic', face: 'dead', damaged: true, armless: true, bloodPool: 1.4 });
             g.fillStyle = '#58a85c'; g.strokeStyle = '#140c10'; g.lineWidth = 3;
@@ -370,7 +370,7 @@
           }
         },
         { dur: 6.1, bg: 'default', sfx: 'crash', shake: 10,
-          caption: 'Another life saved. Not his. Somebody’s.',
+          caption: 'Somewhere tonight, a stranger gets a second chance, for four hundred bucks and no questions.',
           draw(g, t, W, H, A) {
             const x = 480 + t * 420;
             g.fillStyle = '#f2efe6'; g.strokeStyle = '#140c10'; g.lineWidth = 5;
@@ -390,7 +390,7 @@
       synopsis: 'Batman: The Animated Series dark noir. Detective Fluffer takes a cheating-husband case from a sultry robot femme fatale, kicks down a motel door on a sweaty mop orgy, and watches crimson pool across the blinds.',
       panels: [
         { dur: 6.6, bg: 'city', sfx: null, shake: 0,
-          caption: 'She had legs all the way to the baseboard.',
+          caption: 'It was raining the night she walked in. She had legs all the way down to the baseboard.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#f5e6d8'; g.font = 'italic bold 36px Georgia, serif'; g.textAlign = 'center';
             g.fillText('THE DAME IN THE LINT TRAP', W / 2, 220);
@@ -399,7 +399,7 @@
           }
         },
         { dur: 6.9, bg: 'office', sfx: null, shake: 0,
-          caption: 'I was three bourbons into a slow Tuesday.',
+          caption: 'I was three bourbons into a slow Tuesday, and the rent was due on Wednesday.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 315, 58, { style: 'btas', hat: 'fedora', mood: 'mad' });
             g.fillStyle = '#ff4422'; g.beginPath(); g.arc(386, 330, 5, 0, A.TAU); g.fill();
@@ -409,7 +409,7 @@
           }
         },
         { dur: 7.1, bg: 'office', sfx: null, shake: 0,
-          caption: 'I don’t do marital. I do rent. Rent was due.',
+          caption: 'I don’t do marital. But she paid up front, and all she wanted was a photograph.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 620, 300, 108, 128, { style: 'btas', led: '#ff4a8a', face: 'idle' });
             A.drawBunny(g, 280, 325, 52, { style: 'btas', hat: 'fedora', mood: 'smug' });
@@ -417,7 +417,7 @@
           }
         },
         { dur: 7.1, bg: 'motel', sfx: 'crash', shake: 14,
-          caption: 'Room 69, the Bates-Lint Motel. I knocked with my foot.',
+          caption: 'I tailed him to the Bates-Lint Motel, Room 69. I knocked with my foot.',
           draw(g, t, W, H, A) {
             if (t < 0.25) { g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(0, 0, W, H); }
             A.drawBunny(g, 220, 320, 54, { style: 'btas', hat: 'fedora', mood: 'mad' });
@@ -426,7 +426,7 @@
           }
         },
         { dur: 7.4, bg: 'motel', sfx: null, shake: 0,
-          caption: 'Two mops and a lint roller. I’ve seen worse. I’ve paid for worse.',
+          caption: 'There he was, tangled up with two mops and a lint roller. I’ve seen worse. I’ve paid for worse.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#180c14'; g.fillRect(260, 320, 440, 75);
             A.drawBot(g, 480, 290, 122, 86, { style: 'btas', led: '#ffe85c', face: 'eek' });
@@ -436,7 +436,7 @@
           }
         },
         { dur: 8.1, bg: 'motel', sfx: 'shotgun', shake: 20, flash: '#ffffff',
-          caption: 'Turns out she didn’t want pictures.',
+          caption: 'I’d brought my camera. She’d followed me there, and she’d brought something louder.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 240, 305, 104, 120, { style: 'btas', led: '#ff2647', face: 'mad' });
             if (t < 0.8) {
@@ -448,14 +448,14 @@
           }
         },
         { dur: 7.2, bg: 'motel', sfx: null, shake: 0,
-          caption: 'She paid cash and left in heels. He stayed.',
+          caption: 'She stepped over him and walked out of my life, one long leg at a time.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 520, 360, 230 * A.clamp(t, 0.4, 1), 46 * A.clamp(t, 0.4, 1));
             A.drawBot(g, 520, 338, 114, 82, { style: 'btas', face: 'dead', angle: 0.25, damaged: true, armless: true });
           }
         },
         { dur: 7.6, bg: 'city', sfx: null, shake: 0,
-          caption: 'Another stiff in a dirty town. At least he died hard.',
+          caption: 'The report says he died of suction failure. In this town, that’s natural causes.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 330, 62, { style: 'btas', hat: 'fedora', mood: 'idle' });
             g.fillStyle = '#ff4422'; g.beginPath(); g.arc(542, 345, 5, 0, A.TAU); g.fill();
@@ -470,14 +470,14 @@
       synopsis: 'A mortally wounded robot drags himself into a Gothic BTAS cathedral confessional to confess his filthy sins—only to discover Chode waiting behind the lattice with a spiked baseball bat.',
       panels: [
         { dur: 8.6, bg: 'cathedral', sfx: null, shake: 0,
-          caption: 'Our Lady of Perpetual Suction. Open late for sinners.',
+          caption: 'He was full of holes and leaking oil when he crawled into church to make his peace.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 360, 376, 170, 22);
             A.drawBot(g, 460 + t * 25, 346, 108, 78, { style: 'btas', face: 'ouch', damaged: true, armless: true });
           }
         },
         { dur: 6.9, bg: 'confess', sfx: null, shake: 0,
-          caption: 'He had a lot on his hard drive.',
+          caption: 'It had been nine years since his last confession. He didn’t ask why the priest had ears.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#c91224'; g.lineWidth = 4;
             for (let x = 320; x <= 640; x += 28) { g.beginPath(); g.moveTo(x, 80); g.lineTo(x + 90, 360); g.stroke(); g.beginPath(); g.moveTo(x + 90, 80); g.lineTo(x, 360); g.stroke(); }
@@ -485,14 +485,14 @@
           }
         },
         { dur: 6.2, bg: 'confess', sfx: null, shake: 0,
-          caption: 'The Chihuahua was fine. Eventually.',
+          caption: 'He started with the small stuff. The Chihuahua was fine. Eventually.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 310, 318, 120, 92, { style: 'btas', face: 'sad', damaged: true });
             A.drawBalloon(g, 480, 145, 'Forgive me Father, for I have sucked... carpets, curtains, and once a sleeping Chihuahua.', 330, 260, 'btas');
           }
         },
         { dur: 9.5, bg: 'confess', sfx: null, shake: 0,
-          caption: 'The real Father Sweeper was tied up at the moment.',
+          caption: 'It was a bad night to unburden himself. The real Father Sweeper was tied up, and Chode had let himself in.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 620, 305, 62, { style: 'btas', suit: true, mood: 'mad' });
             g.strokeStyle = '#7a4822'; g.lineWidth = 14; g.beginPath(); g.moveTo(560, 340); g.lineTo(475, 175); g.stroke();
@@ -501,14 +501,14 @@
           }
         },
         { dur: 5.6, bg: 'confess', sfx: null, shake: 0,
-          caption: 'Penance at this parish is not a metaphor.',
+          caption: 'Chode had heard enough. He’d also picked a penance.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 580, 305, 64, { style: 'btas', suit: true, mood: 'smug' });
             A.drawBalloon(g, 470, 145, 'Say ten Hail Marys and kiss your exhaust port goodbye, motherfucker.', 570, 240, 'btas');
           }
         },
         { dur: 7.8, bg: 'cathedral', sfx: 'crash', shake: 22, flash: '#c91224',
-          caption: 'Absolved.',
+          caption: 'And so the sinner was forgiven, on all four walls.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 260, t, 42, 230, 61);
             A.drawSeveredArm(g, 280 + t * 90, 210, t * 8, 1.15);
@@ -516,7 +516,7 @@
           }
         },
         { dur: 6.6, bg: 'cathedral', sfx: null, shake: 0,
-          caption: 'Go in peace. Or, in your case, pieces.',
+          caption: 'Chode left two coins in the plate on his way out. Go in peace, my son. Or in pieces.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 326, 56, { style: 'btas', suit: true, mood: 'idle', bloody: true });
           }
@@ -530,7 +530,7 @@
       synopsis: 'A cocky mini-bot visits a glowing noir back-alley gloryhole—unaware a sentient Ninja Blender with glowing red eyes waits on the other side.',
       panels: [
         { dur: 7, bg: 'city', sfx: null, shake: 0,
-          caption: '> LOOK\nAn alley. 2 AM. There is a HOLE here.',
+          caption: '> LOOK\nYou are a small robot in an alley. It is 2 AM. There is a HOLE in the wall.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2a1218'; g.fillRect(360, 120, 480, 290);
             g.fillStyle = '#050206'; g.beginPath(); g.arc(540, 285, 34, 0, A.TAU); g.fill();
@@ -539,7 +539,7 @@
           }
         },
         { dur: 5.1, bg: 'city', sfx: null, shake: 0,
-          caption: '> EXAMINE HOLE\nYou don’t examine it nearly enough.',
+          caption: '> EXAMINE HOLE\nIt is dark, it is free and it asks no questions. You see nothing wrong with this.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2a1218'; g.fillRect(540, 120, 320, 290);
             g.fillStyle = '#050206'; g.beginPath(); g.arc(570, 315, 28, 0, A.TAU); g.fill();
@@ -548,7 +548,7 @@
           }
         },
         { dur: 7.9, bg: 'office', sfx: null, shake: 0,
-          caption: '> LOOK IN HOLE\nIt is dark. You are likely to be eaten by a blender.',
+          caption: '> INSERT NOZZLE\nDone. On the other side of the wall, somebody opens two red eyes.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#0a050d'; g.strokeStyle = '#ff2647'; g.lineWidth = 3;
             g.beginPath(); g.moveTo(410, 120); g.lineTo(550, 120); g.lineTo(525, 310); g.lineTo(435, 310); g.closePath(); g.fill(); g.stroke();
@@ -558,7 +558,7 @@
           }
         },
         { dur: 7.1, bg: 'office', sfx: 'chainsaw', shake: 12,
-          caption: '> INSERT NOZZLE\nOK. Somebody turns a dial. It isn’t you.',
+          caption: '> WAIT\nTime passes. You hear a dial. It goes past CHOP. It goes past PUREE.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18101e'; g.strokeStyle = '#ffe85c'; g.lineWidth = 4;
             g.beginPath(); g.arc(480, 250, 95, 0, A.TAU); g.fill(); g.stroke();
@@ -569,7 +569,7 @@
           }
         },
         { dur: 8.1, bg: 'city', sfx: 'scream', shake: 22, flash: '#c91224',
-          caption: '> UNDO\nYou can’t do that here.',
+          caption: '> REMOVE NOZZLE\nYou can’t. Somebody is using it.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 520, 285, t, 46, 240, 71);
             A.drawBot(g, 430 + Math.sin(t * 45) * 10, 322, 92, 72, { style: 'btas', face: 'eek', damaged: true, armless: true });
@@ -577,7 +577,7 @@
           }
         },
         { dur: 8.7, bg: 'city', sfx: 'splat', shake: 0,
-          caption: '> TAKE NOZZLE\nTaken. It comes with a little umbrella.',
+          caption: '> ASK FOR NOZZLE\nIt is handed back to you, with a little umbrella.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2a1218'; g.fillRect(460, 120, 360, 290);
             g.fillStyle = '#050206'; g.beginPath(); g.arc(510, 295, 28, 0, A.TAU); g.fill();
@@ -586,7 +586,7 @@
           }
         },
         { dur: 7.9, bg: 'city', sfx: null, shake: 0,
-          caption: '> RESTORE\nYour score is 0 of a possible 69.',
+          caption: '> UNDO\nThere is no UNDO. You scored 0 of a possible 69 points.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 380, 348, 90, 70, { style: 'btas', face: 'dead', angle: -0.4, damaged: true, armless: true, bloodPool: 1.3 });
           }
@@ -600,7 +600,7 @@
       synopsis: 'Brutalist Art-Deco courtroom drama: a shackled dust bunny is sentenced by towering Judge Erection to hang by his hairy balls—until the rope snaps right above a running woodchipper.',
       panels: [
         { dur: 8.7, bg: 'court', sfx: 'gavel', shake: 12,
-          caption: 'Dust City Superior Court. The charge: aggravated ass-eating in a loading zone.',
+          caption: 'Dust City Superior Court. Blowie stands accused of aggravated ass-eating in a loading zone.',
           draw(g, t, W, H, A) {
             g.fillStyle = 'rgba(255,235,200,0.16)';
             g.beginPath(); g.moveTo(420, 0); g.lineTo(540, 0); g.lineTo(640, 440); g.lineTo(320, 440); g.closePath(); g.fill();
@@ -608,7 +608,7 @@
           }
         },
         { dur: 6.4, bg: 'court', sfx: 'gavel', shake: 16,
-          caption: 'Judge Erection deliberated for as long as it takes to lift a gavel.',
+          caption: 'Judge Erection had made up his mind before lunch. He just likes to use the gavel.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#180c12'; g.fillRect(280, 270, 400, 140);
             A.drawBot(g, 480, 215, 165, 130, { style: 'btas', led: '#ff2647', face: 'mad', wig: true });
@@ -616,7 +616,7 @@
           }
         },
         { dur: 6.7, bg: 'city', sfx: null, shake: 0,
-          caption: 'Midnight. Dust City likes its justice punctual.',
+          caption: 'So at the stroke of midnight they led Blowie up the steps and tied the rope where the judge had said.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#080308'; g.lineWidth = 14;
             g.beginPath(); g.moveTo(310, 380); g.lineTo(310, 110); g.lineTo(520, 110); g.stroke();
@@ -626,7 +626,7 @@
           }
         },
         { dur: 5.7, bg: 'city', sfx: null, shake: 0,
-          caption: 'He was offered last words. He went with those.',
+          caption: 'He was allowed a few last words for the judge. He’d been saving these.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 310, 50, { style: 'btas', hat: 'hood', mood: 'mad' });
             A.drawBunny(g, 560, 275, 44, { style: 'btas', mood: 'smug' });
@@ -634,7 +634,7 @@
           }
         },
         { dur: 9.1, bg: 'city', sfx: 'crash', shake: 18,
-          caption: 'The city buys its rope online. On the woodchipper, they splurged.',
+          caption: 'The city had bought the cheap rope. It hadn’t skimped on the woodchipper.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 510, A.lerp(150, 340, A.clamp(t * 1.4, 0, 1)), 42, { style: 'btas', mood: 'scream', angle: t * 9 });
             g.fillStyle = '#c85a18'; g.strokeStyle = '#080308'; g.lineWidth = 4;
@@ -642,7 +642,7 @@
           }
         },
         { dur: 6.9, bg: 'city', sfx: 'chainsaw', shake: 24, flash: '#c91224',
-          caption: 'The jury was not sequestered. The jury wishes it had been.',
+          caption: 'The jury had asked to sit near the front.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#c85a18'; g.fillRect(420, 325, 180, 85);
             A.drawBloodSpray(g, 510, 315, t, 48, 260, 81);
@@ -650,7 +650,7 @@
           }
         },
         { dur: 6.1, bg: 'court', sfx: 'gavel', shake: 6,
-          caption: 'Court is adjourned. The wig is a write-off.',
+          caption: 'The judge picked a piece of Blowie out of his wig and called the next case.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 265, 140, 112, { style: 'btas', led: '#ffe85c', face: 'idle', wig: true, damaged: true });
           }
@@ -675,7 +675,7 @@
           }
         },
         { dur: 7.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'My dad has the safest job in the whole world.',
+          caption: 'Today the bus took us to see my dad at work. He stands on top of a fort. He is very good at it.',
           draw(g, t, W, H, A) {
             for (let i = 0; i < 5; i++) A.drawBot(g, 190 + i * 82, 345 - Math.abs(Math.sin(t * 7 + i)) * 12, 54, 44, { style: 'native', color: '#58b8ff', propHat: true, face: 'idle' });
             A.drawBot(g, 740, 308, 128, 102, { style: 'native', color: '#4f86d6', face: 'idle' });
@@ -683,14 +683,14 @@
           }
         },
         { dur: 6.3, bg: 'default', sfx: null, shake: 0,
-          caption: 'He says nothing ever falls on him.',
+          caption: 'I asked him if anything ever falls on him. He laughed for a long time.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 308, 148, 118, { style: 'native', color: '#4f86d6', face: 'idle' });
             g.fillStyle = 'rgba(42,18,48,0.35)'; g.beginPath(); g.ellipse(480, 372, 60 + t * 55, 16, 0, 0, A.TAU); g.fill();
           }
         },
         { dur: 8, bg: 'default', sfx: 'crash', shake: 26, flash: '#ff2647',
-          caption: 'Then a thing fell on him.',
+          caption: 'Then something fell on him.',
           draw(g, t, W, H, A) {
             const y = A.lerp(-80, 275, A.ease(A.clamp(t * 3.5, 0, 1)));
             g.fillStyle = '#3a4252'; g.strokeStyle = '#2a1230'; g.lineWidth = 6;
@@ -701,7 +701,7 @@
           }
         },
         { dur: 9, bg: 'default', sfx: 'splat', shake: 0,
-          caption: 'I got to keep some of him.',
+          caption: 'He waved at me one more time. It was only the hand, and it landed on my sandwich.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 326, 86, 70, { style: 'native', color: '#58b8ff', propHat: true, face: 'eek', damaged: true });
             g.fillStyle = '#ff3848'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
@@ -711,13 +711,13 @@
           }
         },
         { dur: 6.7, bg: 'default', sfx: 'scream', shake: 8,
-          caption: 'We all learned a lot.',
+          caption: 'Everybody got some Dad on them. My teacher says this way he’ll always be with us.',
           draw(g, t, W, H, A) {
             for (let i = 0; i < 5; i++) A.drawBot(g, 220 + i * 130, 334, 62, 52, { style: 'native', color: '#58b8ff', propHat: true, face: 'eek', damaged: true });
           }
         },
         { dur: 8.6, bg: 'default', sfx: 'siren', shake: 12,
-          caption: 'The bus left in a hurry. It did not look behind it.',
+          caption: 'Then the bus left in a hurry. The driver forgot three of us. The other two he didn’t miss.',
           draw(g, t, W, H, A) {
             const x = 440 - t * 220;
             g.fillStyle = '#ffd230'; g.strokeStyle = '#2a1230'; g.lineWidth = 5;
@@ -726,7 +726,7 @@
           }
         },
         { dur: 6.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'In conclusion, when I grow up I want to be a dumbbell.',
+          caption: 'In conclusion, I love my dad, and when I grow up I want to be a dumbbell.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 368, 240, 36);
             g.fillStyle = '#ffe85c';
@@ -742,7 +742,7 @@
       synopsis: 'Cougar hosts a thirsty ring-light cam show while simps spam filth in chat—until a loose ceiling fan decapitates her intern Sticky and tips skyrocket to $99,999.',
       panels: [
         { dur: 8.1, bg: 'stream', sfx: null, shake: 0,
-          caption: 'Tuesday night. Two thousand robots told their wives they were charging.',
+          caption: 'It’s Tuesday night and Cougar is live. Four thousand robots have told their wives they’re charging.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 420, 305, 62, { style: 'native', color: '#f4a4d8', bikini: true, mood: 'smug' });
             g.fillStyle = 'rgba(20,8,30,0.82)'; g.fillRect(640, 68, 290, 310);
@@ -752,14 +752,14 @@
           }
         },
         { dur: 7.5, bg: 'stream', sfx: null, shake: 0,
-          caption: 'The cucumber is a professional. It has an agent.',
+          caption: 'It’s a simple business. She names a price, and they forget they have a mortgage.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 460, 295, 72, { style: 'native', color: '#f4a4d8', bikini: true, mood: 'happy' });
             A.drawBalloon(g, 380, 130, '500 tips and the dryer sheet comes OFF, simps!', 450, 220, 'comic');
           }
         },
         { dur: 7.5, bg: 'stream', sfx: null, shake: 0,
-          caption: 'Meet the intern. Don’t get attached.',
+          caption: 'Behind the camera stands Sticky, the intern. Above Sticky hangs a fan with one loose screw.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 325, 48, { style: 'native', color: '#e88aa8', mood: 'eek' });
             g.save(); g.translate(480, 110); g.rotate(Math.sin(t * 28) * 0.35);
@@ -768,7 +768,7 @@
           }
         },
         { dur: 7.9, bg: 'stream', sfx: 'cleaver', shake: 24, flash: '#ff2647',
-          caption: 'The fan blade didn’t either.',
+          caption: 'The screw went first.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 336, 48, { style: 'native', color: '#e88aa8', dead: true, split: 0.9 });
             A.drawBloodSpray(g, 480, 295, t, 46, 230, 101);
@@ -776,7 +776,7 @@
           }
         },
         { dur: 6.6, bg: 'stream', sfx: 'splat', shake: 8,
-          caption: 'Dead air. Literally.',
+          caption: 'For the first time in her career, Cougar didn’t know what to do with her face.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 420, 315, 58, { style: 'native', color: '#f4a4d8', bikini: true, mood: 'eek', bloody: true });
             g.fillStyle = 'rgba(200,16,46,0.72)';
@@ -784,7 +784,7 @@
           }
         },
         { dur: 8.2, bg: 'stream', sfx: null, shake: 0,
-          caption: 'Chat had notes.',
+          caption: 'Then she saw the tips come in.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18b854'; g.strokeStyle = '#2a1230'; g.lineWidth = 6;
             g.beginPath(); if (g.roundRect) g.roundRect(220, 120, 520, 160, 18); else g.rect(220, 120, 520, 160); g.fill(); g.stroke();
@@ -793,7 +793,7 @@
           }
         },
         { dur: 6.8, bg: 'stream', sfx: null, shake: 0,
-          caption: 'Now hiring: Intern 2. Starts immediately. Ends soon.',
+          caption: 'So Cougar gave the people what they wanted. Everybody, say hi to Intern 2.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 305, 66, { style: 'native', color: '#f4a4d8', bikini: true, mood: 'smug', bloody: true });
           }
@@ -807,7 +807,7 @@
       synopsis: 'A tearful sweeper robot sits in a corner cuck chair watching Stiffy and Fluffer bounce on a mattress—until a ceiling anvil flattens the lovers and leaves him slowly clapping.',
       panels: [
         { dur: 7.5, bg: 'attic', sfx: null, shake: 0,
-          caption: 'Sweeper was told to wait in the chair. Sweeper is good at waiting.',
+          caption: 'The marriage counselor had told them to try something new. So Sweeper was given a chair.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#6c3e20'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(190, 250, 16, 140); g.fillRect(190, 325, 95, 16); g.fillRect(270, 325, 16, 65);
@@ -815,7 +815,7 @@
           }
         },
         { dur: 8.6, bg: 'attic', sfx: 'orgasm', shake: 6,
-          caption: 'They said they were organizing the lint.',
+          caption: 'His wife Fluffer had invited Stiffy from down the hall. They weren’t shy about the springs.',
           draw(g, t, W, H, A) {
             const b = Math.abs(Math.sin(t * 12)) * 22;
             g.fillStyle = '#e8d8e8'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
@@ -826,14 +826,14 @@
           }
         },
         { dur: 7.3, bg: 'attic', sfx: null, shake: 0,
-          caption: 'Being supportive was his idea.',
+          caption: 'He told himself that this was growth.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 285, 185, 145, { style: 'native', color: '#6b849e', face: 'sad' });
             A.drawBalloon(g, 480, 110, 'I even bought the scented candles...', 480, 200, 'comic');
           }
         },
         { dur: 7.3, bg: 'attic', sfx: 'crash', shake: 8,
-          caption: 'Grandma always said that anvil would come in handy.',
+          caption: 'Right above the bed hung Grandma’s anvil, on a rope that had never been tested for squeaking.',
           draw(g, t, W, H, A) {
             const y = A.lerp(40, 250, A.ease(A.clamp(t * 1.4, 0, 1)));
             g.fillStyle = '#2c2832'; g.strokeStyle = '#0e0a14'; g.lineWidth = 5;
@@ -842,7 +842,7 @@
           }
         },
         { dur: 7.4, bg: 'attic', sfx: 'splat', shake: 26, flash: '#ff2647',
-          caption: 'It came in handy.',
+          caption: 'The rope held out longer than Stiffy did.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#e8d8e8'; g.fillRect(420, 315, 340, 62);
             g.fillStyle = '#2c2832'; g.fillRect(495, 258, 190, 74);
@@ -852,7 +852,7 @@
           }
         },
         { dur: 6.5, bg: 'attic', sfx: null, shake: 0,
-          caption: 'A moment of silence. A short one.',
+          caption: 'Sweeper gave them a moment of silence. It was a short one.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 330, 305, 118, 92, { style: 'native', color: '#6b849e', face: 'idle' });
             A.drawBloodPool(g, 660, 360, 150, 26);
@@ -860,7 +860,7 @@
           }
         },
         { dur: 6.6, bg: 'attic', sfx: null, shake: 0,
-          caption: 'He lit the candles after all.',
+          caption: 'That night he had the whole mattress to himself. He lit the candles after all.',
           draw(g, t, W, H, A) { A.drawBot(g, 480, 325, 110, 86, { style: 'native', color: '#6b849e', face: 'idle' }); }
         }
       ]
@@ -872,7 +872,7 @@
       synopsis: 'Cheerful HR rep Herpes gives a workplace harassment PowerPoint until Nutsack starts jerking his power cord in the back row—prompting Herpes to pull a 12-gauge shotgun from under the podium.',
       panels: [
         { dur: 7.2, bg: 'office', sfx: null, shake: 0,
-          caption: 'Welcome to Module 1. Attendance is mandatory. Survival is encouraged.',
+          caption: 'All staff must attend today’s training. Herpes from HR has prepared some slides.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffffff'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(360, 90, 440, 210); g.strokeRect(360, 90, 440, 210);
@@ -882,7 +882,7 @@
           }
         },
         { dur: 7.9, bg: 'office', sfx: null, shake: 0,
-          caption: 'Can you spot the violation? Take your time. He is.',
+          caption: 'Ten minutes in, Nutsack from Accounting volunteers an example.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 28) * 9;
             A.drawBot(g, 480, 315 + j * 0.4, 128, 102, { style: 'native', color: '#4fd0e0', led: '#ffe84d', face: 'idle' });
@@ -892,7 +892,7 @@
           }
         },
         { dur: 8.2, bg: 'office', sfx: null, shake: 0,
-          caption: 'HR recommends a three-step process. Step one: the shelf.',
+          caption: 'Company policy is a verbal warning, then a written one. Herpes goes straight to the cabinet.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#7a4b2a'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(420, 290, 120, 105); g.strokeRect(420, 290, 120, 105);
@@ -901,7 +901,7 @@
           }
         },
         { dur: 7.7, bg: 'office', sfx: 'shotgun', shake: 26, flash: '#ffffff',
-          caption: 'Steps two and three.',
+          caption: 'And just like that, Nutsack was let go. In several directions.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#fff5d6'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(360, 105, 240, 180); g.strokeRect(360, 105, 240, 180);
@@ -912,7 +912,7 @@
           }
         },
         { dur: 8.3, bg: 'office', sfx: null, shake: 0,
-          caption: 'Engagement scores rose 300%.',
+          caption: 'There were no further questions. Everybody took notes.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 270, 325, 86, 70, { style: 'native', color: '#7cc232', face: 'eek' });
             A.drawBot(g, 480, 325, 86, 70, { style: 'native', color: '#f0a830', face: 'eek' });
@@ -920,14 +920,14 @@
           }
         },
         { dur: 8.4, bg: 'office', sfx: null, shake: 0,
-          caption: 'There are donuts. There were going to be donuts either way.',
+          caption: 'And because HR cares about morale, there are donuts by the door.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 58, { style: 'native', color: '#d8b4f8', suit: true, mood: 'happy', bloody: true });
             A.drawBalloon(g, 520, 130, 'Don’t forget to sign the attendance sheet before you leave!', 485, 230, 'comic');
           }
         },
         { dur: 5, bg: 'office', sfx: null, shake: 0,
-          caption: 'Compliance: 100%. Headcount: down one.',
+          caption: 'Complaints are down to zero since the training. So is Accounting.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#28a848'; g.font = '800 44px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('✓ HARASSMENT RESOLVED', 480, 250);
           }
@@ -941,7 +941,7 @@
       synopsis: 'Shaky 1989 VHS bodycam footage: two roided-out bunny cops raid a fort, taser a naked wetvac off the toilet until his head explodes like a watermelon, wipe blood off the lens with a donut, and plant lint-coke.',
       panels: [
         { dur: 8.4, bg: 'default', sfx: 'siren', shake: 12,
-          caption: 'An anonymous tip: unlicensed suction. Officer Chode responds to all of his own tips.',
+          caption: 'Officer Chode is looking into an anonymous tip about an illegal vacuum. He phoned it in himself.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 340, 315, 54, { style: 'vhs', color: '#385898', hat: 'cop', mood: 'mad' });
             A.drawBunny(g, 580, 315, 54, { style: 'vhs', color: '#385898', hat: 'cop', mood: 'mad' });
@@ -949,7 +949,7 @@
           }
         },
         { dur: 8.1, bg: 'default', sfx: 'crash', shake: 18,
-          caption: 'The suspect was unarmed, unclothed and mid-dump. Officers feared for their lives.',
+          caption: 'The suspect, a Mr. Guzzler, was found on the toilet. He refused to get up.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#e8eef2'; g.fillRect(540, 315, 84, 75);
             A.drawBot(g, 582, 285, 114, 92, { style: 'vhs', color: '#42b8e0', face: 'eek' });
@@ -958,7 +958,7 @@
           }
         },
         { dur: 5.8, bg: 'default', sfx: 'chainsaw', shake: 16,
-          caption: 'Fifty thousand volts. For his safety.',
+          caption: 'Officer Shocker used only as much force as he needed. Then he used the rest.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 48) * 10;
             A.drawBot(g, 580 + j, 290, 116, 94, { style: 'vhs', color: '#ffe85c', led: '#ffffff', face: 'eek' });
@@ -967,7 +967,7 @@
           }
         },
         { dur: 8.8, bg: 'default', sfx: 'shotgun', shake: 28, flash: '#ff1e56',
-          caption: 'The suspect then resisted with his entire head.',
+          caption: 'At this point the suspect lost his head.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 560, 332, 116, 84, { style: 'vhs', face: 'dead', damaged: true, armless: true, bloodPool: 1.4 });
             A.drawBloodSpray(g, 560, 265, t, 52, 260, 131);
@@ -975,14 +975,14 @@
           }
         },
         { dur: 6.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Evidence was collected. Evidence was glazed.',
+          caption: 'The officers secured the scene and wiped the camera with a donut. Then they secured the donut.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 76, { style: 'vhs', color: '#385898', hat: 'cop', mood: 'idle', bloody: true });
             g.strokeStyle = '#d48c44'; g.lineWidth = 18; g.beginPath(); g.arc(480 + Math.sin(t * 6) * 70, 220, 32, 0, A.TAU); g.stroke();
           }
         },
         { dur: 6.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'A routine search turned up exactly what Officer Chode had brought.',
+          caption: 'A search turned up one bag of dryer lint, right where Officer Chode had put it.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 540, 345, 114, 80, { style: 'vhs', face: 'dead', damaged: true, armless: true, bloodPool: 1.4 });
             g.fillStyle = '#ffffff'; g.strokeStyle = '#6ef5ff'; g.lineWidth = 3;
@@ -999,7 +999,7 @@
           }
         },
         { dur: 5.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Paid leave starts Monday.',
+          caption: 'Both officers were punished with two weeks of paid vacation.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#080510'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#f5ff4a'; g.font = 'bold 28px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('PLAY ▶  RESUMING DUST-UP...', 480, 250);
@@ -1014,7 +1014,7 @@
       synopsis: '3 AM cable TV VHS infomercial where a sleazy Promo-Bot demonstrates a stainless-steel Slap-Chop on a live screaming dust bunny while the price flashes $19.99.',
       panels: [
         { dur: 5.9, bg: 'studio', sfx: null, shake: 0,
-          caption: 'It’s 3 AM. You can’t sleep. Promo-Bot knows.',
+          caption: 'It’s 3 AM, you can’t sleep, and Promo-Bot has something for your kitchen!',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 290, 126, 108, { style: 'vhs', color: '#f0a830', led: '#5cf2ff', face: 'idle' });
             g.fillStyle = '#ff1e56'; g.fillRect(60, 75, 290, 46);
@@ -1022,7 +1022,7 @@
           }
         },
         { dur: 6.9, bg: 'studio', sfx: null, shake: 0,
-          caption: 'You’re gonna love his nuts.',
+          caption: 'Are you still chopping your nuts by hand? There’s a better way!',
           draw(g, t, W, H, A) {
             A.drawBot(g, 340, 295, 118, 98, { style: 'vhs', color: '#f0a830', face: 'idle' });
             A.drawBunny(g, 610, 326, 44, { style: 'vhs', color: '#e6d2be', mood: 'eek' });
@@ -1030,7 +1030,7 @@
           }
         },
         { dur: 8.2, bg: 'studio', sfx: null, shake: 0,
-          caption: 'It dices onions! The onion is the one on the right.',
+          caption: 'Watch it dice this onion! Promo-Bot forgot his glasses, so he grabs whatever’s closest.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 325, 42, { style: 'vhs', color: '#e6d2be', mood: 'scream' });
             g.fillStyle = 'rgba(200,235,255,0.28)'; g.strokeStyle = '#ffffff'; g.lineWidth = 4;
@@ -1040,7 +1040,7 @@
           }
         },
         { dur: 7.9, bg: 'studio', sfx: 'cleaver', shake: 24, flash: '#ff1e56',
-          caption: 'Just slap. And slap. Keep slapping until it stops asking questions.',
+          caption: 'Just slap it! If the onion asks for a lawyer, slap it again!',
           draw(g, t, W, H, A) {
             const slam = Math.abs(Math.sin(t * 18)) * 45;
             g.fillStyle = 'rgba(200,16,46,0.75)'; g.fillRect(410, 210, 140, 160);
@@ -1050,7 +1050,7 @@
           }
         },
         { dur: 8.4, bg: 'studio', sfx: 'splat', shake: 0,
-          caption: 'Fresh salsa in seconds! Dishwasher safe! Conscience sold separately.',
+          caption: 'And there’s your salsa! The teeth are how you know it’s fresh!',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 352, 130, 36);
             g.fillStyle = '#f5ff4a'; g.strokeStyle = '#ff1e56'; g.lineWidth = 6;
@@ -1059,14 +1059,14 @@
           }
         },
         { dur: 7.2, bg: 'studio', sfx: null, shake: 0,
-          caption: 'But wait. There’s more of him.',
+          caption: 'But wait, there’s more! There’s a whole wall of them out back!',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 295, 132, 110, { style: 'vhs', color: '#f0a830', face: 'idle', damaged: true });
             A.drawBalloon(g, 480, 125, 'CALL IN THE NEXT 5 MINUTES AND WE’LL THROW IN A SECOND CORPSE FREE!', 480, 235, 'comic');
           }
         },
         { dur: 3.7, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Operators are standing by. One of them is bleeding.',
+          caption: 'Operators are standing by. One of them is lying down.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#f5ff4a'; g.font = 'bold 34px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('1-800-EAT-SHIT (NO REFUNDS)', 480, 250);
           }
@@ -1080,7 +1080,7 @@
       synopsis: '1989 MTV Spring Break VHS at Queef Reef: drunk bunnies and bots raging in the brown tide get chomped cleanly in half by a colossal robo-shark while the DJ refuses to stop.',
       panels: [
         { dur: 7.4, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Queef Reef, 1989. No lifeguard. No parents. No tetanus shots.',
+          caption: 'Spring break at Queef Reef. The beach was closed for health reasons, so everybody came.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 325 - Math.abs(Math.sin(t * 9)) * 18, 48, { style: 'vhs', color: '#ff96d4', bikini: true, mood: 'happy' });
             A.drawBot(g, 520, 320, 88, 72, { style: 'vhs', color: '#4fd0e0', face: 'idle' });
@@ -1088,14 +1088,14 @@
           }
         },
         { dur: 6.5, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Your host has been awake since Thursday.',
+          caption: 'Your host is Squirt. The party started on Thursday, and she hasn’t been to bed.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 58, { style: 'vhs', color: '#ff96d4', bikini: true, mood: 'happy' });
             A.drawBalloon(g, 480, 130, 'WOOO!! WHO’S READY TO GET BLACKOUT DRUNK IN THE BROWN TIDE?!', 480, 225, 'comic');
           }
         },
         { dur: 8.4, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Nobody heard the music change.',
+          caption: 'Out in the water, three guys were shaking it too hard to notice the fin.',
           draw(g, t, W, H, A) {
             const x = A.lerp(180, 620, A.clamp(t * 0.45, 0, 1));
             g.fillStyle = '#5a6878'; g.strokeStyle = '#ff1e56'; g.lineWidth = 4;
@@ -1104,7 +1104,7 @@
           }
         },
         { dur: 8.8, bg: 'beach', sfx: 'cleaver', shake: 26, flash: '#ff1e56',
-          caption: 'He came for the wet T-shirt contest. He stayed for the buffet.',
+          caption: 'He’d come for the wet T-shirt contest. He stayed for the buffet.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#4c5a6c'; g.strokeStyle = '#080510'; g.lineWidth = 5;
             g.beginPath(); g.arc(480, 280, 155, Math.PI, A.TAU); g.fill(); g.stroke();
@@ -1115,7 +1115,7 @@
           }
         },
         { dur: 7.3, bg: 'beach', sfx: 'splat', shake: 12,
-          caption: 'The bottom half of the party kept going for an hour.',
+          caption: 'He only ate the top halves. The bottom halves danced for another hour.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a80c24'; g.fillRect(0, 290, W, 110);
             A.drawSeveredArm(g, 300, 330 + Math.sin(t * 5) * 8, 0.3, 1.1);
@@ -1124,7 +1124,7 @@
           }
         },
         { dur: 7.7, bg: 'beach', sfx: null, shake: 0,
-          caption: 'The DJ took requests. Mostly for an ambulance.',
+          caption: 'The DJ was getting requests now, mostly for an ambulance.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 56, { style: 'vhs', color: '#ffe84d', mood: 'happy', bloody: true });
             g.fillStyle = '#181028'; g.fillRect(320, 345, 320, 55);
@@ -1132,7 +1132,7 @@
           }
         },
         { dur: 4.4, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Same time next year.',
+          caption: 'They put up a nice sign. Next year will be even bigger. So will he.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff2e93'; g.font = '40px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('SPRING BREAK ’89 — NEVER FORGET', 480, 250);
           }
@@ -1146,14 +1146,14 @@
       synopsis: 'Night-vision found-footage VHS of hooded robots summoning the Butt-Plug Demon of Floorboard 6—who immediately impales and dry-humps the cult leader before static eats the tape.',
       panels: [
         { dur: 6.8, bg: 'nightvision', sfx: null, shake: 0,
-          caption: 'It was 12:04.',
+          caption: 'We found this tape in a sock drawer. We read the label. Then we looked at the clock: 12:04.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#48ff78'; g.font = 'bold 28px "Courier New", monospace'; g.textAlign = 'center';
             g.fillText('CAM-01 // NIGHT VISION ACTIVE', 480, 215); g.fillText('BASEMENT SUB-FLOOR 6', 480, 258);
           }
         },
         { dur: 7.9, bg: 'nightvision', sfx: null, shake: 0,
-          caption: 'Book club had really gone downhill.',
+          caption: 'Four robots, one pentagram and a family-size bottle of lube. You think you know where this is going.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#ff2647'; g.lineWidth = 4; g.beginPath(); g.ellipse(480, 340, 200, 48, 0, 0, A.TAU); g.stroke();
             for (const x of [260, 380, 580, 700]) A.drawBot(g, x, 310, 74, 62, { style: 'vhs', color: '#1a4a24', led: '#48ff78', face: 'idle' });
@@ -1161,7 +1161,7 @@
           }
         },
         { dur: 7.4, bg: 'nightvision', sfx: 'crash', shake: 20, flash: '#48ff78',
-          caption: 'He rose. He was, in fairness, exactly as advertised.',
+          caption: 'They had summoned the Butt-Plug Demon of Floorboard 6. He was exactly as advertised.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#102818'; g.strokeStyle = '#48ff78'; g.lineWidth = 5;
             g.beginPath(); g.moveTo(480, 75); g.quadraticCurveTo(615, 220, 535, 315); g.lineTo(585, 355); g.lineTo(375, 355); g.lineTo(425, 315); g.quadraticCurveTo(345, 220, 480, 75); g.fill(); g.stroke();
@@ -1171,7 +1171,7 @@
           }
         },
         { dur: 8.1, bg: 'nightvision', sfx: 'scream', shake: 24, flash: '#ff1e56',
-          caption: 'The safe word was in binary Latin. Nobody could pronounce it.',
+          caption: 'He needed a volunteer, and he didn’t wait for hands.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 20) * 10;
             A.drawBot(g, 480 + j, 315, 110, 86, { style: 'vhs', face: 'eek', damaged: true, armless: true, bloodPool: 1.3 });
@@ -1180,14 +1180,14 @@
           }
         },
         { dur: 6.9, bg: 'nightvision', sfx: 'splat', shake: 18,
-          caption: 'The cameraman remembered he had a thing.',
+          caption: 'That’s when the cameraman remembered he had a dentist appointment.',
           draw(g, t, W, H, A) {
             g.save(); g.translate(480, 270); g.rotate(0.45);
             A.drawBloodPool(g, 0, 80, 260, 60); A.drawSeveredArm(g, -60, 40, 0.4, 1.3); g.restore();
           }
         },
         { dur: 6.9, bg: 'nightvision', sfx: null, shake: 0,
-          caption: 'He’d like to watch it again.',
+          caption: 'The tape ends there. He doesn’t.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#0e28b8'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#ffffff'; g.font = 'bold 44px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('BE KIND, REWIND', 480, 240);
@@ -1195,7 +1195,7 @@
           }
         },
         { dur: 4.2, bg: 'nightvision', sfx: null, shake: 0,
-          caption: 'The tape is yours now. So is he.',
+          caption: 'You’ve watched it now, so he lives with you. He likes the sock drawer.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#072210'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#48ff78'; g.font = 'bold 26px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('TAPE EJECTED', 480, 250);
@@ -1210,7 +1210,7 @@
       synopsis: 'Victorian woodcut penny dreadful: powdered-wig aristocrat Lord Codpiece tells starving dust-bunny peasants "Let them eat ass!" before the guillotine drops—and his severed head compliments a peasant’s rack from the basket.',
       panels: [
         { dur: 3.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'Paris, 1793. The peasants are hungry. The blade is free.',
+          caption: 'Paris, 1793. The peasants had no bread. What they did have was a very large blade.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1a110a'; g.fillRect(80, 70, 800, 320);
             g.strokeStyle = '#e5d4b3'; g.lineWidth = 4; g.strokeRect(98, 88, 764, 284);
@@ -1219,21 +1219,21 @@
           }
         },
         { dur: 8.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Lord Codpiece climbs the scaffold the way he does everything: slowly, and in a wig.',
+          caption: 'Lord Codpiece was invited up to see it. He took the stairs slowly, so that everyone could enjoy the wig.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 290, 118, 96, { style: 'gothic', wig: true, face: 'mad' });
             for (const x of [170, 260, 700, 790]) A.drawBunny(g, x, 345, 36, { style: 'gothic', mood: 'mad' });
           }
         },
         { dur: 7.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'He was invited to apologize.',
+          caption: 'He was told he could still save his neck. He only had to say something kind to the poor.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 285, 148, 120, { style: 'gothic', wig: true, face: 'mad' });
             A.drawBalloon(g, 480, 115, 'Let them eat ASS, you filthy lint-ridden serfs!', 480, 200, 'comic');
           }
         },
         { dur: 7.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'It was not the apology they’d had in mind.',
+          caption: 'The peasants thought this over for about as long as it takes to let go of a rope.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#3a2414'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(390, 55, 22, 330); g.fillRect(548, 55, 22, 330); g.fillRect(380, 55, 200, 24);
@@ -1242,7 +1242,7 @@
           }
         },
         { dur: 8.9, bg: 'default', sfx: 'guillotine', shake: 26, flash: '#a80c1c',
-          caption: 'For the first time in his life, Lord Codpiece gets to the point.',
+          caption: 'He’d always told his barber to take just a little off the top.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#3a2414'; g.fillRect(390, 55, 22, 330); g.fillRect(548, 55, 22, 330);
             const by = A.lerp(84, 305, A.ease(A.clamp(t * 4.2, 0, 1)));
@@ -1252,7 +1252,7 @@
           }
         },
         { dur: 7.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'A head stays awake for ten seconds. He means to use every one.',
+          caption: 'They say a severed head stays awake for ten seconds. That’s plenty of time to apologize.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#9c7848'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(380, 275, 200, 110); g.strokeRect(380, 275, 200, 110);
@@ -1261,7 +1261,7 @@
           }
         },
         { dur: 8.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'He spent seven on this.',
+          caption: 'Lord Codpiece spent all ten on the furniture.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 330, 330, 96, 70, { style: 'gothic', wig: true, face: 'idle', damaged: true });
             A.drawBunny(g, 640, 310, 56, { style: 'gothic', bikini: true, mood: 'eek' });
@@ -1269,7 +1269,7 @@
           }
         },
         { dur: 5.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'Vive la Révolution. Now back to yours.',
+          caption: 'The peasants kept the wig, and went on throwing things at the rich. So can you.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a80c1c'; g.font = 'italic bold 42px Georgia, serif'; g.textAlign = 'center'; g.fillText('FINIS — VIVE LA RÉVOLUTION', 480, 250);
           }
@@ -1283,7 +1283,7 @@
       synopsis: 'London, 1666. Beaked Plague Doctor Gloryhole administers a six-foot brass bellows enema of leeches and hot sauce to a coughing dust bunny until he inflates and explodes in an engraved crimson cloud.',
       panels: [
         { dur: 7.5, bg: 'default', sfx: null, shake: 0,
-          caption: 'London, 1666. He mentioned a slight tickle in his throat.',
+          caption: 'London, 1666. A dust bunny wakes up with a slight tickle in the throat.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#b49258'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(300, 325, 360, 55); g.strokeRect(300, 325, 360, 55);
@@ -1291,7 +1291,7 @@
           }
         },
         { dur: 8.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'The doctor could see him at once. Never a good sign.',
+          caption: 'The plague doctor comes at once. He has brought the big one.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 305, 58, { style: 'gothic', hat: 'plague', suit: true });
             g.fillStyle = '#c89e48'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
@@ -1301,7 +1301,7 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: 'scream', shake: 10,
-          caption: 'In 1666 all medicine went in the same way.',
+          caption: 'In 1666, all medicine goes in through the same door.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 600, 305, 52, { style: 'gothic', mood: 'scream' });
             A.drawBunny(g, 320, 305, 54, { style: 'gothic', hat: 'plague', suit: true });
@@ -1310,7 +1310,7 @@
           }
         },
         { dur: 7.5, bg: 'default', sfx: 'fart', shake: 12,
-          caption: 'A second opinion was not sought. There was no room for one.',
+          caption: 'The dose is three gallons, or until the patient no longer fits in the house.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 560, 280, 52 + A.clamp(t * 36, 0, 78), { style: 'gothic', mood: 'eek' });
             A.drawBunny(g, 250, 315, 50, { style: 'gothic', hat: 'plague', suit: true });
@@ -1325,7 +1325,7 @@
           }
         },
         { dur: 7.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'He takes payment in kind. And in kidney.',
+          caption: 'The doctor declares it a complete success and helps himself to his fee.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 300, 62, { style: 'gothic', hat: 'plague', suit: true, bloody: true });
             A.drawBloodPool(g, 480, 382, 220, 26);
@@ -1333,7 +1333,7 @@
           }
         },
         { dur: 4.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'The tickle in his throat never troubled him again.',
+          caption: 'And the tickle? It never came back.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1a110a'; g.font = 'italic bold 36px Georgia, serif'; g.textAlign = 'center'; g.fillText('“PATIENT EXPIRED IN EXCELLENT HEALTH.”', 480, 250);
           }
@@ -1347,7 +1347,7 @@
       synopsis: 'Grand Victorian Opera: while a diva robot hits high C, masked phantom Rerun simultaneously cranks his shaft and saws through the chandelier rope, impaling her onstage to polite aristocratic applause.',
       panels: [
         { dur: 8.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Tonight’s diva can shatter glass. She might have looked up first.',
+          caption: 'Opening night at the opera. The great Guzzler holds her high note until the glasses give up.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4b464'; g.strokeStyle = '#1a110a'; g.lineWidth = 3;
             g.beginPath(); g.moveTo(480, 40); g.lineTo(390, 130); g.lineTo(570, 130); g.closePath(); g.fill(); g.stroke();
@@ -1355,7 +1355,7 @@
           }
         },
         { dur: 9.6, bg: 'default', sfx: 'orgasm', shake: 6,
-          caption: 'In the rafters, her biggest fan is working with both hands.',
+          caption: 'Up in the rafters sits her biggest fan. He has a saw in one hand and his crank in the other.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 22) * 8;
             A.drawBunny(g, 440 + j * 0.5, 275, 56, { style: 'gothic', hat: 'hood', mood: 'happy' });
@@ -1364,7 +1364,7 @@
           }
         },
         { dur: 6.2, bg: 'default', sfx: 'cleaver', shake: 12,
-          caption: 'They finished together.',
+          caption: 'She hit the high C, he hit the rope, and they finished together.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#6c4824'; g.lineWidth = 8;
             g.beginPath(); g.moveTo(480, 40); g.lineTo(480, 150); g.moveTo(480, 210); g.lineTo(480, 360); g.stroke();
@@ -1382,7 +1382,7 @@
           }
         },
         { dur: 8.7, bg: 'default', sfx: null, shake: 0,
-          caption: 'The box seats assumed it was a German production.',
+          caption: 'The box seats agreed that it was the most daring ending in years.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 360, 305, 50, { style: 'gothic', hat: 'wig', suit: true, mood: 'smug' });
             A.drawBunny(g, 580, 305, 50, { style: 'gothic', hat: 'wig', suit: true, mood: 'happy' });
@@ -1390,14 +1390,14 @@
           }
         },
         { dur: 6.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'From above: one rose, and one tissue he was done with.',
+          caption: 'Her biggest fan threw her a rose. Then he threw her the tissue.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 372, 230, 30);
             A.drawBot(g, 480, 342, 114, 78, { style: 'gothic', wig: true, face: 'dead', damaged: true, armless: true });
           }
         },
         { dur: 4.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'Tomorrow night: the understudy, and a shorter rope.',
+          caption: 'The show sold out for a month. They go through a diva a night.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a80c1c'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#f2e4c4'; g.font = 'italic bold 42px Georgia, serif'; g.textAlign = 'center'; g.fillText('ENCORE!  BRAVISSIMO!', 480, 250);
@@ -1412,7 +1412,7 @@
       synopsis: 'Candlelit Victorian séance: Madame Herpes summons a ghost who grabs gullible robot Wedgie firmly by the crotch, unscrews his chassis 720 degrees off his pelvis, and spells L-M-A-O on the Ouija board.',
       panels: [
         { dur: 8.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'Madame Herpes speaks to the dead. Five dollars. Ten if they answer.',
+          caption: 'Madame Herpes talks to the dead for five dollars. Tonight Wedgie has come along to prove she’s a fake.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#5c3820'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.beginPath(); g.ellipse(480, 345, 250, 56, 0, 0, A.TAU); g.fill(); g.stroke();
@@ -1422,14 +1422,14 @@
           }
         },
         { dur: 6.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'The dead are usually shy.',
+          caption: 'She rolled back her eyes and called into the beyond. Wedgie rolled his, too.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 280, 66, { style: 'gothic', hat: 'veil', mood: 'eek' });
             A.drawBalloon(g, 480, 120, 'GIVE US A SIGN FROM BEYOND THE GRAVE!', 480, 210, 'comic');
           }
         },
         { dur: 8.5, bg: 'default', sfx: 'scream', shake: 12,
-          caption: 'Tonight’s was more of a hands-on spirit.',
+          caption: 'Then something came up through the table, and it had very cold hands.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 290, 118, 92, { style: 'gothic', face: 'eek' });
             g.fillStyle = 'rgba(180,255,220,0.72)'; g.strokeStyle = '#1a110a'; g.lineWidth = 3;
@@ -1438,7 +1438,7 @@
           }
         },
         { dur: 8.9, bg: 'default', sfx: 'chainsaw', shake: 22, flash: '#a80c1c',
-          caption: 'Lefty loosey.',
+          caption: 'It turned him to the left, and it kept turning.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 260 - t * 65, 112, 86, { style: 'gothic', face: 'scream', angle: t * 18, damaged: true, armless: true });
             A.drawBloodSpray(g, 480, 320, t, 46, 220, 201);
@@ -1446,14 +1446,14 @@
           }
         },
         { dur: 7.9, bg: 'default', sfx: 'splat', shake: 10,
-          caption: 'The others had brought an umbrella. One learns, at these things.',
+          caption: 'The other two come every week. They’d brought an umbrella.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 368, 220, 30);
             A.drawBot(g, 480, 115, 108, 82, { style: 'gothic', face: 'dead', angle: Math.PI, damaged: true, armless: true });
           }
         },
         { dur: 9.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'The spirit was asked if it had a message for the living.',
+          caption: 'Madame Herpes asked if the spirit had a message for the living.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4b482'; g.strokeStyle = '#1a110a'; g.lineWidth = 5;
             g.fillRect(210, 130, 540, 230); g.strokeRect(210, 130, 540, 230);
@@ -1461,7 +1461,7 @@
           }
         },
         { dur: 6.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'The dead tip well. No refunds for the living.',
+          caption: 'The spirit left a generous tip. What’s left of Wedgie now says he believes.',
           draw(g, t, W, H, A) { A.drawBunny(g, 480, 305, 58, { style: 'gothic', hat: 'veil', mood: 'smug', bloody: true }); }
         }
       ]
@@ -1473,14 +1473,14 @@
       synopsis: '1980s Fist-of-the-North-Star ultra-violence anime OVA: Fluffer unleashes a 100-fist pressure-point barrage, walks away announcing "Your balls are already dead," and the robot volcanically erupts.',
       panels: [
         { dur: 7.6, bg: 'default', sfx: null, shake: 0,
-          caption: '“You are already fucked.”',
+          caption: 'She wanders the wasteland alone, the last master of the Hundred Fists of the Lint Star.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 315, 84, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'mad' });
             g.fillStyle = '#ff1744'; g.font = 'italic 34px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('お前はもうファックされている', 480, 100);
           }
         },
         { dur: 7.9, bg: 'default', sfx: 'chainsaw', shake: 18,
-          caption: 'One hundred punches in 0.4 seconds. The animators hated this part.',
+          caption: 'One hundred punches in 0.4 seconds, and every single one below the belt.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 310, 300, 62, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'mad' });
             A.drawBot(g, 620 + Math.sin(t * 50) * 12, 300, 124, 100, { style: 'ova', color: '#5e768f', face: 'ouch', damaged: true });
@@ -1491,18 +1491,18 @@
           }
         },
         { dur: 7.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'He felt nothing. That’s the first symptom.',
+          caption: 'He didn’t feel a thing. He thought that was good news.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 295, 134, 108, { style: 'ova', color: '#5e768f', led: '#ffe85c', face: 'idle' });
             A.drawBalloon(g, 480, 125, 'IS THAT ALL YOU GOT, FLUFFBALL?! HAHAHAHA!', 480, 225, 'comic');
           }
         },
         { dur: 7.9, bg: 'default', sfx: null, shake: 0,
-          caption: '“In three seconds, your balls explode.”',
+          caption: '“I have pressed your secret button,” she said. “In three seconds, your balls explode.”',
           draw(g, t, W, H, A) { A.drawBunny(g, 480, 305, 68, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'smug' }); }
         },
         { dur: 8.1, bg: 'default', sfx: 'scream', shake: 12,
-          caption: 'TL note: “nani” means “what.” It’s the last thing they all say.',
+          caption: '[TL note: “nani” means “what.” It’s always the last thing they say.]',
           draw(g, t, W, H, A) {
             const sc = 1 + t * 0.25;
             A.drawBot(g, 480, 295, 134 * sc, 108 * sc, { style: 'ova', color: '#ff3868', led: '#ffffff', face: 'eek', damaged: true });
@@ -1518,14 +1518,14 @@
           }
         },
         { dur: 7.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'Cool guys don’t look at explosions. Neither does she.',
+          caption: 'She didn’t look back. If she had, she’d have seen that there were no hard feelings.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 310, 66, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'idle', bloody: true });
             A.drawBloodPool(g, 480, 385, 260, 26);
           }
         },
         { dur: 3.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Next episode: the same thing, to a bigger one.',
+          caption: 'Next episode: she does the same thing to a bigger one.',
           draw(g, t, W, H, A) { g.fillStyle = '#ff1744'; g.font = 'italic 46px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('TO BE CONTINUED ➔', 480, 250); }
         }
       ]
@@ -1537,7 +1537,7 @@
       synopsis: 'Claustrophobic cockpit panic inside a boss robot: a washed-up middle-aged pilot, flashing ERECTILE FAILURE warnings, divorce, and a giant bunny lance piercing straight through the glass.',
       panels: [
         { dur: 8.2, bg: 'cockpit', sfx: 'siren', shake: 12,
-          caption: 'Gary, 53, pilots the boss. Gary is having a day.',
+          caption: 'Inside every boss sits a pilot. This is Gary. He’s 53, and something on his dashboard just went limp.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#ff1744'; g.lineWidth = 5; g.strokeRect(120, 75, 720, 310);
             g.fillStyle = Math.floor(t * 6) % 2 ? '#ff1744' : '#ffe85c';
@@ -1546,7 +1546,7 @@
           }
         },
         { dur: 8.6, bg: 'cockpit', sfx: 'scream', shake: 14,
-          caption: 'The manual says stay calm. So did his therapist. So did Linda.',
+          caption: 'The manual says to stay calm. So did his therapist. So did Linda.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 36) * 8;
             A.drawBot(g, 480 + j, 295, 130, 102, { style: 'ova', color: '#ff8a3d', face: 'sad' });
@@ -1554,14 +1554,14 @@
           }
         },
         { dur: 8.2, bg: 'cockpit', sfx: null, shake: 8,
-          caption: 'Incoming: one bunny, pointy end first.',
+          caption: 'Then he looked up. It was long, it was pink, and it was coming straight at him.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#ff4a9c'; g.lineWidth = 22; g.beginPath(); g.moveTo(760, 40); g.lineTo(480, 260); g.stroke();
             g.strokeStyle = '#ffffff'; g.lineWidth = 7; g.beginPath(); g.moveTo(760, 40); g.lineTo(480, 260); g.stroke();
           }
         },
         { dur: 8.9, bg: 'cockpit', sfx: 'cleaver', shake: 28, flash: '#ffffff',
-          caption: 'The airbag did not deploy. Gary never mailed in the recall card.',
+          caption: 'It came in through the windshield and went out through the back. Gary had felt worse in mediation.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#ff1744'; g.lineWidth = 26; g.beginPath(); g.moveTo(780, 30); g.lineTo(260, 390); g.stroke();
             A.drawBot(g, 480, 270, 116, 92, { style: 'ova', face: 'dead', damaged: true, armless: true });
@@ -1569,7 +1569,7 @@
           }
         },
         { dur: 7.6, bg: 'cockpit', sfx: 'flatline', shake: 0,
-          caption: 'Gary is survived by a mug.',
+          caption: 'They were able to save the tie, the mustache and the mug.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#8f0a1e'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#ffffff'; g.font = '44px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('SYNC RATE: 0.0%', 480, 210);
@@ -1577,14 +1577,14 @@
           }
         },
         { dur: 7.6, bg: 'cockpit', sfx: null, shake: 0,
-          caption: '“Pathetic. Send in the next divorcé.”',
+          caption: '“Pathetic,” said the commander. “Send in the next divorcé.”',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290, 68, { style: 'ova', color: '#9c8c80', suit: true, mood: 'smug' });
             g.fillStyle = '#ffffff'; g.fillRect(438, 270, 36, 16); g.fillRect(486, 270, 36, 16);
           }
         },
         { dur: 4, bg: 'cockpit', sfx: null, shake: 0,
-          caption: 'Now get in the slingshot.',
+          caption: 'There’s always a next one. Now get in the slingshot.',
           draw(g, t, W, H, A) { g.fillStyle = '#ffffff'; g.font = 'italic 34px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('YOU CAN (NOT) UN-SUCK', 480, 250); }
         }
       ]
@@ -1596,14 +1596,14 @@
       synopsis: 'Blazing scarlet sunset samurai duel between Ronin Shocker and Cyber-Shogun Upright. One blinding katana flash: "Hah, you missed my heart!" "I wasn’t aiming for your heart."',
       panels: [
         { dur: 7.1, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'Dusk. Two warriors. One of them has made a poor decision.',
+          caption: 'At sunset the Shogun came to collect what the village owed him. Shocker had come to discuss it.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 250, 325, 56, { style: 'ova', color: '#ffe84d', hat: 'headband', mood: 'mad' });
             A.drawBot(g, 710, 315, 118, 102, { style: 'ova', color: '#4c5870', led: '#ff1744', face: 'mad' });
           }
         },
         { dur: 6.4, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'A petal falls. Nobody blinks. Samurai aren’t allowed to.',
+          caption: 'They would draw when the petal touched the ground. It took its time.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffb8d8'; g.beginPath(); g.ellipse(480 + Math.sin(t * 4) * 35, 160 + t * 55, 16, 8, t * 2, 0, A.TAU); g.fill();
             A.drawBunny(g, 230, 325, 52, { style: 'ova', color: '#ffe84d', hat: 'headband', mood: 'mad' });
@@ -1619,7 +1619,7 @@
           }
         },
         { dur: 6.7, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'He checked the wrong thing.',
+          caption: 'The Shogun looked down at his chest. There wasn’t a scratch on it.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 280, 315, 118, 100, { style: 'ova', color: '#4c5870', led: '#ffe85c', face: 'idle' });
             A.drawBunny(g, 690, 325, 56, { style: 'ova', color: '#ffe84d', hat: 'headband', mood: 'smug' });
@@ -1627,14 +1627,14 @@
           }
         },
         { dur: 7.4, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'The blade goes back in its sheath. One of them still can.',
+          caption: 'Shocker put away his sword. He hadn’t been aiming for the heart.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 660, 320, 62, { style: 'ova', color: '#ffe84d', hat: 'headband', mood: 'smug' });
             A.drawBalloon(g, 560, 145, 'Check your crotchplate, asshole. *CLICK*', 655, 250, 'comic');
           }
         },
         { dur: 8.7, bg: 'dusk', sfx: 'splat', shake: 26, flash: '#ff1744',
-          caption: 'Clean cut. Mostly.',
+          caption: 'It was a very clean cut. What came after was less clean.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 310, 325, 118, 98, { style: 'ova', color: '#4c5870', face: 'scream', damaged: true });
             A.drawBloodSpray(g, 310, 345, t, 56, 280, 231);
@@ -1658,7 +1658,7 @@
       synopsis: 'Steamy neon anime laundromat: Squirt leans into an industrial dryer yelling "Oh no, step-robot, I’m stuck!"—an eldritch tentacle monster attacks, only for her to whip out twin chainsaws and turn it into glowing sushi.',
       panels: [
         { dur: 5.3, bg: 'laundry', sfx: null, shake: 0,
-          caption: '3 AM. Nothing is awake but the dryers, and whatever lives in Number 6.',
+          caption: 'It’s 3 AM, and Squirt has one wet load left. Only dryer Number 6 is free.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#38304c'; g.strokeStyle = '#ff2e93'; g.lineWidth = 5;
             g.fillRect(460, 120, 270, 265); g.strokeRect(460, 120, 270, 265);
@@ -1667,7 +1667,7 @@
           }
         },
         { dur: 8.8, bg: 'laundry', sfx: null, shake: 0,
-          caption: 'Squirt has seen exactly one kind of movie.',
+          caption: 'She’d seen how this kind of movie goes, so she climbed in and said her line.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#38304c'; g.fillRect(460, 120, 270, 265);
             g.fillStyle = '#120820'; g.beginPath(); g.arc(595, 255, 88, 0, A.TAU); g.fill();
@@ -1676,7 +1676,7 @@
           }
         },
         { dur: 8.7, bg: 'laundry', sfx: 'scream', shake: 16,
-          caption: 'So has the dryer.',
+          caption: 'Whatever lives in Number 6 had seen the same movie.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#120820'; g.beginPath(); g.arc(595, 255, 92, 0, A.TAU); g.fill();
             g.fillStyle = '#ff1744'; g.beginPath(); g.arc(565, 240, 14, 0, A.TAU); g.arc(625, 240, 14, 0, A.TAU); g.fill();
@@ -1688,7 +1688,7 @@
           }
         },
         { dur: 8.2, bg: 'laundry', sfx: 'chainsaw', shake: 12,
-          caption: 'She came for a different genre.',
+          caption: 'It didn’t know that Squirt was in a different one.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290, 66, { style: 'ova', color: '#ff9ad0', bikini: true, mood: 'mad' });
             g.fillStyle = '#ff6a18'; g.strokeStyle = '#0b0514'; g.lineWidth = 4;
@@ -1709,7 +1709,7 @@
           }
         },
         { dur: 7.7, bg: 'laundry', sfx: 'splat', shake: 0,
-          caption: 'Some stains you just let set.',
+          caption: 'Afterward she had a cigarette. It had been just as good as she’d hoped.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 300, 66, { style: 'ova', color: '#ff9ad0', bikini: true, mood: 'smug', bloody: true });
             A.drawBloodPool(g, 480, 376, 240, 28);
@@ -1717,11 +1717,11 @@
           }
         },
         { dur: 5.7, bg: 'laundry', sfx: null, shake: 0,
-          caption: 'A dollar fifty a load. Still cheaper than therapy.',
+          caption: 'Then she saw that the machine had kept her change, and she got really angry.',
           draw(g, t, W, H, A) { A.drawBunny(g, 480, 305, 62, { style: 'ova', color: '#ff9ad0', bikini: true, mood: 'idle', bloody: true }); }
         },
         { dur: 3.8, bg: 'laundry', sfx: null, shake: 0,
-          caption: 'Please use Dryer 7.',
+          caption: 'Management is aware of the problem. Please use Number 7.',
           draw(g, t, W, H, A) { g.fillStyle = '#ff2e93'; g.font = 'italic 42px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('DRYER #6: OUT OF ORDER', 480, 250); }
         }
       ]
@@ -1733,7 +1733,7 @@
       synopsis: 'Expectant bunny-and-bot parents fire a backyard Tannerite gender-reveal cannon that vaporizes the neighborhood, rains flaming teddy bears and baby teeth, and drops a charred banner reading "IT’S A MISCARRIAGE!"',
       panels: [
         { dur: 9.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Everyone the happy couple loves, gathered in one blast radius.',
+          caption: 'Fluffer and her husband invited everyone they love to find out if it’s a boy or a girl.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 315, 50, { style: 'native', color: '#f4b4d8', mood: 'happy' });
             A.drawBot(g, 610, 310, 108, 86, { style: 'native', color: '#4fd0e0', face: 'idle' });
@@ -1743,7 +1743,7 @@
           }
         },
         { dur: 8.2, bg: 'default', sfx: null, shake: 6,
-          caption: 'The guy at the store said a tablespoon. Uncle Chode heard “bucket.”',
+          caption: 'The man at the store had said one tablespoon. Uncle Randy had bought the bucket.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 390, 320, 48, { style: 'native', color: '#9c8c80', mood: 'smug' });
             g.fillStyle = '#363c48'; g.fillRect(465, 240, 60, 130);
@@ -1751,7 +1751,7 @@
           }
         },
         { dur: 8.8, bg: 'default', sfx: 'shotgun', shake: 30, flash: '#ffffff',
-          caption: 'Pink and blue. Visible from space.',
+          caption: 'It was pink, it was blue, and you could see it from space.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff2a8a'; g.beginPath(); g.arc(480, 220, 165, 0, A.TAU); g.fill();
             g.fillStyle = '#58c4ff'; g.beginPath(); g.arc(480, 235, 118, 0, A.TAU); g.fill();
@@ -1760,7 +1760,7 @@
           }
         },
         { dur: 8.2, bg: 'default', sfx: 'splat', shake: 16, flash: '#ff2647',
-          caption: 'Party favors were delivered to four zip codes.',
+          caption: 'The guests went home early, to four different zip codes.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 160, t, 46, 260, 251);
             A.drawSeveredArm(g, 250, 160 + t * 80, t * 9, 1.1);
@@ -1769,7 +1769,7 @@
           }
         },
         { dur: 6.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'The parents are fine. The deck is a memory.',
+          caption: 'The parents were fine. A little well done, but fine.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 380, 326, 48, { style: 'native', color: '#4a4044', mood: 'eek', bloody: true });
             A.drawBot(g, 580, 322, 102, 82, { style: 'native', color: '#3c4048', face: 'eek', damaged: true });
@@ -1786,7 +1786,7 @@
           }
         },
         { dur: 4, bg: 'default', sfx: null, shake: 0,
-          caption: 'The fire department sent a cake.',
+          caption: 'The fire department sent a cake, too.',
           draw(g, t, W, H, A) { A.drawBloodPool(g, 480, 368, 220, 26); }
         }
       ]
@@ -1798,7 +1798,7 @@
       synopsis: 'Gritty black-leather casting-couch VHS: sleazy producer Chode interviews a desperate rookie robot until a loose studio klieg light drops and electrocutes them both into smoking skeletons while the cameraman zooms in.',
       panels: [
         { dur: 7.2, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Audition 412. The first 411 never called back. They couldn’t.',
+          caption: 'Audition number 412. The first 411 never called back, and he really should have asked why.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18141c'; g.strokeStyle = '#5a4e68'; g.lineWidth = 4;
             g.fillRect(220, 260, 520, 125); g.strokeRect(220, 260, 520, 125);
@@ -1806,7 +1806,7 @@
           }
         },
         { dur: 7.4, bg: 'studio', sfx: null, shake: 0,
-          caption: 'The producer is very hands-on. That’s the complaint.',
+          caption: 'The producer explained how show business works.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 280, 310, 54, { style: 'vhs', color: '#9c8c80', mood: 'smug' });
             A.drawBot(g, 620, 305, 108, 86, { style: 'vhs', color: '#68b8e0', face: 'sad' });
@@ -1814,7 +1814,7 @@
           }
         },
         { dur: 7, bg: 'studio', sfx: null, shake: 6,
-          caption: 'The lighting has waited 411 auditions for this.',
+          caption: 'The spotlight had watched all 411 of them. It had seen enough.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#404856'; g.fillRect(420, 60 + Math.sin(t * 32) * 5, 120, 75);
             g.fillStyle = '#ffe85c'; g.beginPath(); g.arc(480, 140, 24, 0, A.TAU); g.fill();
@@ -1823,7 +1823,7 @@
           }
         },
         { dur: 8.3, bg: 'studio', sfx: 'chainsaw', shake: 26, flash: '#6ef5ff',
-          caption: 'At last: sparks between the leads.',
+          caption: 'Finally, some electricity between the leads.',
           draw(g, t, W, H, A) {
             const flash = Math.floor(t * 16) % 2;
             g.fillStyle = flash ? '#ffffff' : '#18141c'; g.fillRect(220, 260, 520, 125);
@@ -1833,7 +1833,7 @@
           }
         },
         { dur: 8.1, bg: 'studio', sfx: 'splat', shake: 10,
-          caption: 'Both parts have been recast.',
+          caption: 'They were wonderful together. Neither was available for a sequel.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18141c'; g.fillRect(220, 260, 520, 125);
             A.drawBloodPool(g, 480, 376, 220, 26);
@@ -1842,7 +1842,7 @@
           }
         },
         { dur: 8.7, bg: 'studio', sfx: null, shake: 0,
-          caption: 'The cameraman kept rolling. It tested very well.',
+          caption: 'The cameraman never stopped rolling. It was the only hit the studio ever had.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#f5ff4a'; g.lineWidth = 4; g.strokeRect(240, 110, 480, 260);
             g.fillStyle = '#f5ff4a'; g.font = 'bold 28px "Courier New", monospace'; g.textAlign = 'center';
@@ -1850,7 +1850,7 @@
           }
         },
         { dur: 3, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Audition 413 is waiting in the hall. Nobody tell him.',
+          caption: 'Number 413 is out in the hall. He’s heard it’s a great part.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff1e56'; g.font = 'bold 34px "Courier New", monospace'; g.textAlign = 'center';
             g.fillText('NEXT AUDITION PLEASE', 480, 250);
@@ -1865,7 +1865,7 @@
       synopsis: 'Victorian Swan Lake ballet starring tutu-wearing robot ballerinas pirouetting gracefully straight into an ornate brass sausage grinder as aristocrats weep tears of joy.',
       panels: [
         { dur: 4.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Tonight only. The mustard is not a prop.',
+          caption: 'Tonight only: a ballet in seven parts, with mustard.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1a110a'; g.fillRect(80, 70, 800, 320);
             g.strokeStyle = '#e5d4b3'; g.lineWidth = 4; g.strokeRect(98, 88, 764, 284);
@@ -1875,7 +1875,7 @@
           }
         },
         { dur: 6.5, bg: 'default', sfx: null, shake: 0,
-          caption: 'The prima ballerina has trained her whole life for this role.',
+          caption: 'The prima ballerina has trained for this all her life. Nobody has told her how it ends.',
           draw(g, t, W, H, A) {
             for (let i = 0; i < 3; i++) {
               const bx = 260 + i * 220, by = 295 - Math.abs(Math.sin(t * 4 + i)) * 26;
@@ -1886,7 +1886,7 @@
           }
         },
         { dur: 8.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Nobody told her what the role was.',
+          caption: 'Some of the girls had wondered about the set.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#b48a42'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.beginPath(); g.moveTo(390, 120); g.lineTo(570, 120); g.lineTo(535, 250); g.lineTo(425, 250); g.closePath(); g.fill(); g.stroke();
@@ -1895,7 +1895,7 @@
           }
         },
         { dur: 7.9, bg: 'default', sfx: 'chainsaw', shake: 22, flash: '#a80c1c',
-          caption: 'A flawless triple pirouette into the one place onstage you shouldn’t.',
+          caption: 'Three perfect pirouettes, and then the grand finale, straight down.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#b48a42'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(410, 240, 140, 135); g.strokeRect(410, 240, 140, 135);
@@ -1904,7 +1904,7 @@
           }
         },
         { dur: 7.7, bg: 'default', sfx: 'splat', shake: 12,
-          caption: 'She has never been more tender.',
+          caption: 'She had never been more tender.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#b48a42'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(280, 240, 140, 135); g.strokeRect(280, 240, 140, 135);
@@ -1914,7 +1914,7 @@
           }
         },
         { dur: 7.8, bg: 'default', sfx: null, shake: 0,
-          caption: 'The critics ate it up.',
+          caption: 'There wasn’t a dry eye in the house, or an empty stomach.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 370, 305, 52, { style: 'gothic', hat: 'wig', suit: true, crying: true, mood: 'happy' });
             A.drawBunny(g, 580, 305, 52, { style: 'gothic', hat: 'wig', suit: true, crying: true, mood: 'happy' });
@@ -1922,7 +1922,7 @@
           }
         },
         { dur: 5.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Refreshments will be served in the lobby.',
+          caption: 'The other two have asked for a different ballet.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a80c1c'; g.font = 'italic bold 48px Georgia, serif'; g.textAlign = 'center'; g.fillText('BRAVO!  FINIS!', 480, 250);
           }
@@ -1936,7 +1936,7 @@
       synopsis: 'A coupon-clipping robot visits "Dr. Blowie’s $19.99 Express Snip-N-Dip" next to a Little Caesars—where the doctor sneezes mid-snip with hedge trimmers and offers free Crazy Bread as compensation.',
       panels: [
         { dur: 9.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'He had a coupon. In medicine, that’s called a symptom.',
+          caption: 'Nutsack had a coupon. It should have worried him that there was a coupon.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#e8d8b8'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(190, 120, 580, 250); g.strokeRect(190, 120, 580, 250);
@@ -1947,7 +1947,7 @@
           }
         },
         { dur: 9, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Dr. Blowie is board certified. It’s a skateboard.',
+          caption: 'Dr. Blowie told him he was in good hands.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#a8b8c0'; g.fillRect(320, 320, 340, 26);
             A.drawBot(g, 520, 294, 108, 78, { style: 'comic', color: '#4fd0e0', face: 'eek' });
@@ -1956,7 +1956,7 @@
           }
         },
         { dur: 7.1, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'They’re rented. He’s not made of money.',
+          caption: 'Then he brought out the instruments.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 360, 305, 54, { style: 'comic', color: '#e6d4be', suit: true, mood: 'happy' });
             // Giant shears
@@ -1966,14 +1966,14 @@
           }
         },
         { dur: 7.1, bg: 'morgue', sfx: 'scream', shake: 8,
-          caption: 'Dr. Blowie has exactly one medical condition.',
+          caption: 'Dr. Blowie has one small medical condition of his own.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480 + Math.sin(t * 36) * 8, 285, 76, { style: 'comic', color: '#e6d4be', suit: true, mood: 'eek' });
             A.drawSfxBurst(g, 480, 130, 'AH-CHOOO!!', '#ffe838', '#c8102e', 0.95);
           }
         },
         { dur: 8.2, bg: 'morgue', sfx: 'cleaver', shake: 28, flash: '#c8102e',
-          caption: 'The procedure took one second. His legs left right after.',
+          caption: 'It was over in a second. The legs were the first to leave.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 520, 315, 114, 82, { style: 'comic', color: '#4fd0e0', face: 'scream', damaged: true, armless: true, bloodPool: 1.4 });
             A.drawBloodSpray(g, 480, 295, t, 52, 260, 281);
@@ -1981,7 +1981,7 @@
           }
         },
         { dur: 8.3, bg: 'morgue', sfx: 'splat', shake: 0,
-          caption: 'Technically, it worked.',
+          caption: 'Strictly speaking, the operation was a success.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 372, 240, 32);
             A.drawBot(g, 480, 332, 114, 78, { style: 'comic', color: '#4fd0e0', face: 'eek', damaged: true, armless: true });
@@ -1989,7 +1989,7 @@
           }
         },
         { dur: 9.7, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'The clinic is very sorry and would like him to have some bread.',
+          caption: 'The clinic said it was sorry, and offered him something from next door.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 62, { style: 'comic', color: '#e6d4be', suit: true, mood: 'smug', bloody: true });
             g.fillStyle = '#ff7b1c'; g.strokeStyle = '#140c10'; g.lineWidth = 3;
@@ -1998,7 +1998,7 @@
           }
         },
         { dur: 3.8, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Five stars. Would not get anyone pregnant again.',
+          caption: 'He gave it five stars. It did exactly what it said on the coupon.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe85c'; g.font = '44px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('★★★★★  NO MORE KIDS!', 480, 250);
           }
@@ -2012,7 +2012,7 @@
       synopsis: 'BTAS crime-scene noir: Detective Fluffer inspects a chalk outline of an inside-out robot in a pouring alley, hears heavy breathing in the dark behind her, and blasts the Serial Sucker through her trenchcoat pocket.',
       panels: [
         { dur: 6.4, bg: 'city', sfx: null, shake: 0,
-          caption: 'The papers called him the Serial Sucker. For once the papers had it right.',
+          caption: 'Three bodies in a week, all of them drained. The papers called him the Serial Sucker.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe838'; g.fillRect(0, 240, W, 32);
             g.fillStyle = '#090308'; g.font = '20px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center';
@@ -2020,7 +2020,7 @@
           }
         },
         { dur: 7.2, bg: 'city', sfx: null, shake: 0,
-          caption: 'No sign of a struggle. Some sign of enjoyment.',
+          caption: 'There was no sign of a struggle. If anything, there were signs of the opposite.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 560, 365, 165, 30);
             A.drawBot(g, 560, 342, 110, 78, { style: 'btas', face: 'dead', damaged: true, armless: true });
@@ -2029,7 +2029,7 @@
           }
         },
         { dur: 6.9, bg: 'city', sfx: null, shake: 0,
-          caption: 'The rookie lost his lunch. It was lint. It’s always lint.',
+          caption: 'The rookie had just eaten. I told her to aim for the drain.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 640, 330, 48, { style: 'btas', hat: 'cop', mood: 'eek' });
             g.fillStyle = '#78d848'; g.beginPath(); g.ellipse(585, 368, 42, 14, 0, 0, A.TAU); g.fill();
@@ -2037,7 +2037,7 @@
           }
         },
         { dur: 7.7, bg: 'city', sfx: null, shake: 0,
-          caption: 'Then the streetlights quit. In my line of work, that’s an introduction.',
+          caption: 'Then the streetlights went out, and I heard somebody breathing. It was mostly in.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#040206'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#ff1744';
@@ -2046,7 +2046,7 @@
           }
         },
         { dur: 7.5, bg: 'city', sfx: 'scream', shake: 12,
-          caption: 'Six hoses. I’ve had worse dates.',
+          caption: 'He had six hoses and no manners.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 620, 285, 148, 128, { style: 'btas', led: '#ff1744', face: 'mad' });
             A.drawBalloon(g, 560, 118, 'TIME TO GET SUCKED DRY, DETECTIVE!!', 610, 210, 'btas');
@@ -2054,7 +2054,7 @@
           }
         },
         { dur: 10.2, bg: 'city', sfx: 'shotgun', shake: 26, flash: '#ffffff',
-          caption: 'I shot him through my coat pocket. I liked that coat.',
+          caption: 'I shot him through my coat pocket. I miss that coat.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 250, 320, 54, { style: 'btas', hat: 'fedora', mood: 'smug' });
             g.fillStyle = '#ffe85c'; g.beginPath(); g.moveTo(310, 315); g.lineTo(445, 285); g.lineTo(410, 322); g.lineTo(455, 345); g.closePath(); g.fill();
@@ -2063,7 +2063,7 @@
           }
         },
         { dur: 7.9, bg: 'city', sfx: null, shake: 0,
-          caption: 'He drained fast, for a sucker.',
+          caption: 'It took him a while to empty out. I had time for a smoke.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 560, 372, 230, 34);
             A.drawBunny(g, 360, 320, 58, { style: 'btas', hat: 'fedora', mood: 'idle' });
@@ -2071,7 +2071,7 @@
           }
         },
         { dur: 5.9, bg: 'city', sfx: null, shake: 0,
-          caption: 'That’s what you get for blowing without asking.',
+          caption: 'They found a trash can that fit him. I took the long way home.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#f5e6d8'; g.font = 'italic bold 34px Georgia, serif'; g.textAlign = 'center';
             g.fillText('CASE CLOSED.', 480, 250);
@@ -2086,7 +2086,7 @@
       synopsis: '1980s PBS VHS cooking show where Chef Chode wears a blood-soaked chef toque and prepares "Pan-Seared Mini-Bot Testicles in Lint-Blood Jus" live on air while the screaming ingredient is strapped to the cutting board.',
       panels: [
         { dur: 6.8, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Public television, 2:30 AM. Your pledge dollars at work.',
+          caption: 'It’s 2:30 AM on public television, and Chef Chode has something special for you.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290, 62, { style: 'vhs', color: '#e6d4be', suit: true, mood: 'happy', bloody: true });
             // Tall white chef hat
@@ -2096,7 +2096,7 @@
           }
         },
         { dur: 7.4, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Today’s ingredient is local, seasonal and extremely fresh.',
+          caption: 'Tonight’s main ingredient is local, seasonal and still talking.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#c49058'; g.fillRect(280, 325, 400, 45);
             A.drawBot(g, 480, 300, 96, 72, { style: 'vhs', color: '#4fd0e0', face: 'scream' });
@@ -2104,7 +2104,7 @@
           }
         },
         { dur: 6.9, bg: 'studio', sfx: 'cleaver', shake: 24, flash: '#ff1e56',
-          caption: 'Always cut against the grain. And the screaming.',
+          caption: 'You want thin, even slices. Try not to listen.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#c49058'; g.fillRect(280, 325, 400, 45);
             A.drawCleaver(g, 480, 240 + Math.sin(t * 28) * 35, 1.1, 0.15, true);
@@ -2113,7 +2113,7 @@
           }
         },
         { dur: 7.7, bg: 'studio', sfx: 'splat', shake: 8,
-          caption: 'A nice Chianti. The fava beans are implied.',
+          caption: 'Add butter, shallots and a good glug of red. The nuts will tell you when they’re done.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#222026'; g.strokeStyle = '#ffffff'; g.lineWidth = 4;
             g.beginPath(); g.ellipse(480, 320, 165, 48, 0, 0, A.TAU); g.fill(); g.stroke();
@@ -2123,7 +2123,7 @@
           }
         },
         { dur: 9.3, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Mmm. Nutty.',
+          caption: 'And always taste as you go.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 66, { style: 'vhs', color: '#e6d4be', suit: true, mood: 'happy', bloody: true });
             A.drawBalloon(g, 480, 125, 'If you don’t have fresh robot balls, store-bought is fine!', 480, 225, 'comic');
@@ -2141,7 +2141,7 @@
           }
         },
         { dur: 3.7, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Next week’s guest judge has no questions. He should.',
+          caption: 'Next week there’s a new guest judge. He hasn’t asked what happened to the last one.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#f5ff4a'; g.font = 'bold 34px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('BON APPÉTIT, SICKO!', 480, 250);
           }
@@ -2155,7 +2155,7 @@
       synopsis: 'Sunny Dust-Up theme park! Five ecstatic bunnies ride the "Anal Intruder Coaster" with hands raised—ignoring "KEEP HEADS INSIDE" right before a low girder shears the front row off while the ride camera flashes "$24.99!"',
       panels: [
         { dur: 8.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Welcome to the Spine Tingler. You must be this tall to ride.',
+          caption: 'Welcome to our newest ride! You must be at least this tall to get on.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff3858'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(180, 290, 600, 75); g.strokeRect(180, 290, 600, 75);
@@ -2163,7 +2163,7 @@
           }
         },
         { dur: 9.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'You must not be any taller.',
+          caption: 'You must also not be any taller.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe838'; g.strokeStyle = '#2a1230'; g.lineWidth = 6;
             g.fillRect(210, 120, 540, 170); g.strokeRect(210, 120, 540, 170);
@@ -2191,7 +2191,7 @@
           }
         },
         { dur: 8.1, bg: 'default', sfx: 'splat', shake: 8,
-          caption: 'The ride goes on for another ninety seconds. So do they.',
+          caption: 'The ride goes on for another ninety seconds, with or without you.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff3858'; g.strokeStyle = '#2a1230'; g.lineWidth = 4;
             g.fillRect(180, 290, 600, 75); g.strokeRect(180, 290, 600, 75);
@@ -2199,8 +2199,8 @@
             g.fillStyle = '#ff3858'; g.fillRect(180, 290, 600, 75); g.strokeRect(180, 290, 600, 75); for (let i = 0; i < 4; i++) A.drawBloodSpray(g, 260 + i * 145, 255, t % 1.1, 14, 110, 315 + i);
           }
         },
-        { dur: 9.8, bg: 'default', sfx: null, shake: 0,
-          caption: 'Everybody blinked.',
+        { dur: 6.5, bg: 'default', sfx: null, shake: 0,
+          caption: '',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffffff'; g.strokeStyle = '#2a1230'; g.lineWidth = 6;
             g.fillRect(220, 95, 520, 290); g.strokeRect(220, 95, 520, 290);
@@ -2211,7 +2211,7 @@
           }
         },
         { dur: 5.5, bg: 'default', sfx: null, shake: 0,
-          caption: 'Heads may be claimed at the exit. Please have your ticket ready.',
+          caption: 'If you’ve lost your head, please ask at the bench. Next group, please!',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2a1230'; g.font = '800 38px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('NEXT TRAIN BOARDING!', 480, 250);
           }
@@ -2225,7 +2225,7 @@
       synopsis: 'Neon Tokyo rain: Yakuza Boss Upright demands late gambling vigorish from Stiffy, and goes to take a pinky as an apology. He sneezes, takes both arms, and sets off an anime blood-volcano.',
       panels: [
         { dur: 7.8, bg: 'default', sfx: null, shake: 0,
-          caption: 'Neo-Shinjuku, 1988. Stiffy bet it all on a horse. The horse was also in debt.',
+          caption: 'Neo-Shinjuku, 1988. Stiffy bet everything on a horse, and the horse was also in debt.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 640, 285, 148, 128, { style: 'ova', color: '#383048', led: '#ff1744', face: 'mad' });
             A.drawBunny(g, 290, 330, 48, { style: 'ova', color: '#e6d4be', mood: 'eek', crying: true });
@@ -2233,7 +2233,7 @@
           }
         },
         { dur: 10.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Tradition calls for a finger. Stiffy is a turnip. They improvise.',
+          caption: 'Tradition calls for a finger. Stiffy doesn’t have any, so they agreed on a leaf.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#5c3318'; g.fillRect(360, 330, 240, 55);
             A.drawBunny(g, 330, 305, 52, { style: 'ova', color: '#e6d4be', mood: 'eek' });
@@ -2242,7 +2242,7 @@
           }
         },
         { dur: 7, bg: 'default', sfx: 'slash', shake: 24, flash: '#ff1744',
-          caption: 'The boss is allergic to something. Possibly turnips.',
+          caption: 'Then the boss sneezed.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 360, 315, 54, { style: 'ova', color: '#e6d4be', mood: 'scream', bloody: true });
             A.drawSeveredArm(g, 620, 260, 0.8, 1.25);
@@ -2251,7 +2251,7 @@
           }
         },
         { dur: 8.2, bg: 'default', sfx: 'cleaver', shake: 26, flash: '#ffffff',
-          caption: 'He tried to catch him. With the knife hand.',
+          caption: 'He tried to catch him, but he was still holding the sword.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 325, 54, { style: 'ova', color: '#e6d4be', mood: 'scream', bloody: true, split: 0.45 });
             A.drawBloodSpray(g, 480, 285, t, 56, 280, 322);
@@ -2259,21 +2259,21 @@
           }
         },
         { dur: 8.3, bg: 'default', sfx: 'splat', shake: 12,
-          caption: 'It was only supposed to be the tip.',
+          caption: 'There was a lot more in Stiffy than anyone had thought.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 330, t, 64, 300, 323);
             A.drawBloodPool(g, 480, 376, 260, 30);
           }
         },
         { dur: 10.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'In thirty years of organized crime, he has never felt this bad.',
+          caption: 'In thirty years of organized crime, the boss had never felt so bad.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 290, 138, 114, { style: 'ova', color: '#383048', led: '#ffe85c', face: 'eek', damaged: true });
             A.drawBalloon(g, 480, 120, 'Jesus Christ man, I just wanted a fingertip! Keep the money!', 480, 220, 'comic');
           }
         },
         { dur: 3.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'The syndicate considers the matter closed. And delicious.',
+          caption: 'So he did the honorable thing, and had Stiffy with a little wasabi.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff1744'; g.font = 'italic 40px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('DEBT PAID IN FULL', 480, 250);
           }
@@ -2287,7 +2287,7 @@
       synopsis: 'Foggy 1888 Whitechapel: a monocled gentleman robot steps up to "YE OLDE GLORYE HOOLE" only for Jack the Ripper’s spectral shears to snip off his brass undercarriage and mount it in a museum shadowbox.',
       panels: [
         { dur: 8.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'Whitechapel, 1888. A gentleman could find relief in any alley. Once.',
+          caption: 'Whitechapel, 1888. Fog, a lamp and a hole in a wall. What more could a gentleman want?',
           draw(g, t, W, H, A) {
             g.fillStyle = '#4e2c18'; g.strokeStyle = '#1a110a'; g.lineWidth = 4;
             g.fillRect(360, 100, 440, 285); g.strokeRect(360, 100, 440, 285);
@@ -2297,7 +2297,7 @@
           }
         },
         { dur: 9.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Sir Reginald Sweeper considered himself a patron of the arts.',
+          caption: 'Sir Reginald Sweeper was a regular. He’d had himself polished for the occasion.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 380, 315, 104, 84, { style: 'gothic', wig: true, face: 'idle' });
             g.fillStyle = '#4e2c18'; g.fillRect(540, 100, 300, 285);
@@ -2306,7 +2306,7 @@
           }
         },
         { dur: 9, bg: 'default', sfx: null, shake: 0,
-          caption: 'On the far side of the panel waited a tailor, of sorts.',
+          caption: 'But tonight it was Jack the Ripper on the other side, and he’d brought the big scissors.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290, 62, { style: 'gothic', hat: 'plague', suit: true });
             g.strokeStyle = '#e8e4dc'; g.lineWidth = 10;
@@ -2322,14 +2322,14 @@
           }
         },
         { dur: 8.4, bg: 'default', sfx: 'splat', shake: 0,
-          caption: 'His last words were “Rude. Terribly rude.” He had a point. He’d had one, anyway.',
+          caption: 'Sir Reginald lay in the street and had the feeling that something was missing.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 368, 220, 30);
             A.drawBot(g, 480, 338, 106, 78, { style: 'gothic', wig: true, face: 'dead', angle: -0.35, damaged: true, armless: true });
           }
         },
         { dur: 7.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'It hangs in the British Museum now. Well. It sits.',
+          caption: 'They never caught the Ripper, but they did find the other part. It’s in the British Museum.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#6c101c'; g.strokeStyle = '#d4b464'; g.lineWidth = 8;
             g.fillRect(280, 115, 400, 235); g.strokeRect(280, 115, 400, 235);
@@ -2339,7 +2339,7 @@
           }
         },
         { dur: 3.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'The line never got any shorter. The gentlemen did.',
+          caption: 'You’d think that would have scared the gentlemen off. The line goes around the block.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1a110a'; g.font = 'italic bold 36px Georgia, serif'; g.textAlign = 'center'; g.fillText('GOD SAVE THE QUEEN', 480, 250);
           }
@@ -2353,7 +2353,7 @@
       synopsis: 'A gut-shot, dying robot pulls up to a 2 AM Taco Bell speaker clutching his spilling intestines, begging the stoned teenage bunny cashier for one final Baja Blast before expiring over the horn.',
       panels: [
         { dur: 9.8, bg: 'grave', sfx: 'siren', shake: 8,
-          caption: '2:47 AM. He was dying. He was also hungry. Only one of those could be fixed.',
+          caption: '2:47 AM. He’d been shot in the gut and had ten minutes to live. He was also a little hungry.',
           draw(g, t, W, H, A) {
             // Taco Bell speaker box
             g.fillStyle = '#6c2488'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
@@ -2363,14 +2363,14 @@
           }
         },
         { dur: 9.4, bg: 'grave', sfx: null, shake: 0,
-          caption: 'The voice of God, if God made $7.25 an hour.',
+          caption: 'The hospital was eight miles away. The drive-thru was right there.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290, 66, { style: 'comic', color: '#c8b8a8', mood: 'smug' });
             A.drawBalloon(g, 480, 125, 'Bruh, heads up the freeze machine is busted again.', 480, 215, 'comic');
           }
         },
         { dur: 7.3, bg: 'grave', sfx: 'splat', shake: 10,
-          caption: 'A man’s last meal says a lot about him.',
+          caption: 'Everybody has wondered what they’d order for their last meal. He’d had it ready for years.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 315, 140, 102, { style: 'comic', color: '#6b849e', face: 'sad', damaged: true, armless: true, bloodPool: 1.3 });
             A.drawBloodSpray(g, 520, 295, t, 22, 130, 341);
@@ -2378,7 +2378,7 @@
           }
         },
         { dur: 7.5, bg: 'grave', sfx: null, shake: 0,
-          caption: 'His said $11.47.',
+          caption: 'Squirt had been on since four in the afternoon. She’d had worse customers.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 64, { style: 'comic', color: '#c8b8a8', mood: 'happy' });
             g.fillStyle = 'rgba(235,245,255,0.55)'; g.beginPath(); g.arc(570, 255, 42, 0, A.TAU); g.arc(620, 225, 36, 0, A.TAU); g.fill();
@@ -2386,14 +2386,14 @@
           }
         },
         { dur: 7.6, bg: 'grave', sfx: 'flatline', shake: 0,
-          caption: 'He made it almost to the window. The horn did the rest of the talking.',
+          caption: 'He almost made it to the window. His forehead made it to the horn.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 336, 136, 96, { style: 'comic', color: '#4d5866', face: 'dead', angle: 0.25, damaged: true, armless: true, bloodPool: 1.5 });
             A.drawSfxBurst(g, 480, 155, 'HOOOOOONK!!', '#ffe838', '#c8102e', 1.0);
           }
         },
         { dur: 9.4, bg: 'grave', sfx: null, shake: 0,
-          caption: 'Management would like to remind you that this lane is for living customers.',
+          caption: 'She tried everything. She even threw in a free hot sauce.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 670, 260, 50, { style: 'comic', color: '#c8b8a8', mood: 'mad' });
             A.drawBot(g, 330, 342, 114, 82, { style: 'comic', color: '#4d5866', face: 'dead', damaged: true, armless: true, bloodPool: 1.5 });
@@ -2401,7 +2401,7 @@
           }
         },
         { dur: 8.7, bg: 'grave', sfx: null, shake: 0,
-          caption: 'A raccoon took the car, the Baja Blast and the body, in that order of importance.',
+          caption: 'In the end a raccoon drove him home. It kept the Baja Blast for gas money.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#38343c'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.beginPath(); g.ellipse(480 + t * 90, 320, 52, 36, 0, 0, A.TAU); g.fill(); g.stroke();
@@ -2409,7 +2409,7 @@
           }
         },
         { dur: 3.4, bg: 'grave', sfx: null, shake: 0,
-          caption: 'They gave him mild. He was a Diablo man.',
+          caption: 'At sunrise they found his hand. It was still holding the sauce. Mild. He’d been a Diablo man.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe85c'; g.font = '42px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('LIVE MÁS. DIE HARDER.', 480, 250);
           }
@@ -2424,7 +2424,7 @@
       synopsis: 'A joyous laundry-room bris where nervous first-timer Rabbi Chode fires up a reciprocating saw to carve the brisket, slips, and hoses thirty relatives in beet horseradish and lox before he has gone anywhere near the baby. Grandma shrieks "Mazel Tov!"',
       panels: [
         { dur: 7.1, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'Thirty relatives, forty bagels and one very small guest of honor.',
+          caption: 'The whole family came to the laundry room for Baby Sweeper’s big day. There was a lot of lox.',
           draw(g, t, W, H, A) {
             A.drawBuffetTable(g, 480, 300);
             A.drawBot(g, 480, 255, 76, 58, { style: 'comic', color: '#84d8ff', propHat: true, face: 'idle' });
@@ -2433,7 +2433,7 @@
           }
         },
         { dur: 8.5, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'Rabbi Chode was ordained online last Tuesday. The saw is for the brisket.',
+          caption: 'Rabbi Chode was ordained online last Tuesday. First he’d carve the brisket. He’d brought his own saw.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 36) * 7;
             A.drawBunny(g, 480 + j, 290, 62, { style: 'comic', color: '#9c8c80', suit: true, mood: 'smug' });
@@ -2441,7 +2441,7 @@
           }
         },
         { dur: 9.6, bg: 'buffet', sfx: 'chainsaw', shake: 12,
-          caption: 'Thirty relatives crossed whatever they had.',
+          caption: 'He switched it on. Thirty relatives crossed their legs.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 305, 52, { style: 'comic', color: '#9c8c80', suit: true, mood: 'happy' });
             g.fillStyle = '#ff6a18'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
@@ -2450,7 +2450,7 @@
           }
         },
         { dur: 7.5, bg: 'buffet', sfx: 'cleaver', shake: 28, flash: '#c8102e',
-          caption: 'The saw found the beet horseradish. All of it.',
+          caption: 'The brisket held. The beet horseradish didn’t.',
           draw(g, t, W, H, A) {
             A.drawBuffetTable(g, 480, 305);
             A.drawBloodSpray(g, 480, 275, t, 56, 260, 351);
@@ -2458,21 +2458,21 @@
           }
         },
         { dur: 8.7, bg: 'buffet', sfx: 'splat', shake: 0,
-          caption: 'Good news: he hadn’t started yet.',
+          caption: 'There wasn’t a scratch on the baby. The rabbi hadn’t even gotten to the baby.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 62, { style: 'comic', color: '#9c8c80', suit: true, mood: 'eek', bloody: true });
             A.drawBloodPool(g, 480, 376, 240, 28);
           }
         },
         { dur: 7.2, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'Grandma Esther saw nothing, heard nothing and had a wonderful time.',
+          caption: 'Grandma Esther can’t see and can’t hear. She said it was the nicest bris she’d ever been to.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 300, 62, { style: 'comic', color: '#e6d4be', hat: 'wig', mood: 'happy', bloody: true });
             A.drawBalloon(g, 480, 125, 'MAZEL TOV!! WHO WANTS WHITEFISH SALAD?!', 480, 225, 'comic');
           }
         },
-        { dur: 7, bg: 'buffet', sfx: null, shake: 0,
-          caption: 'The second try went fine. Ask the peas.',
+        { dur: 6.5, bg: 'buffet', sfx: null, shake: 0,
+          caption: '',
           draw(g, t, W, H, A) { g.fillStyle = '#ffe85c'; g.font = '44px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('MAZEL TOV!', 480, 250); }
         }
       ]
@@ -2484,7 +2484,7 @@
       synopsis: 'BTAS strip-club noir: a rusted chrome dancer pole snaps mid-spin and skewers three horny robots at Pervert Row like a shish kebab while Detective Fluffer still tosses singles on the corpses.',
       panels: [
         { dur: 6.2, bg: 'city', sfx: null, shake: 0,
-          caption: 'After midnight, register four is cash only.',
+          caption: 'After midnight, register four at the supermarket turns into a gentlemen’s club.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff7d9c'; g.font = 'bold 34px Georgia, serif'; g.textAlign = 'center';
             g.fillText('THE VELVET LINT  •  ALL NUDE BUNNIES', 480, 220);
@@ -2492,7 +2492,7 @@
           }
         },
         { dur: 9.2, bg: 'office', sfx: null, shake: 0,
-          caption: 'The regulars: a pepper, an onion and a cut of beef with a wife at home.',
+          caption: 'Cougar works the pole. The regulars are a pepper, an onion and a piece of beef with a wife at home.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4dce6'; g.fillRect(472, 40, 16, 350);
             A.drawBunny(g, 480 + Math.sin(t * 7) * 32, 230, 48, { style: 'btas', bikini: true, mood: 'smug' });
@@ -2500,14 +2500,14 @@
           }
         },
         { dur: 5.7, bg: 'office', sfx: 'crash', shake: 10,
-          caption: 'The pole was installed by the lowest bidder.',
+          caption: 'The pole was put in by the man who fixes the shopping carts.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4dce6'; g.save(); g.translate(480, 220); g.rotate(0.28); g.fillRect(-10, -200, 20, 400); g.restore();
             A.drawSfxBurst(g, 480, 115, 'PING-SNAP!', '#c91224', '#ffe85c', 0.85);
           }
         },
         { dur: 8.4, bg: 'office', sfx: 'cleaver', shake: 28, flash: '#c91224',
-          caption: 'Three regulars, one pole. They had never been closer.',
+          caption: 'The front row had always wanted to get closer to the pole.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4dce6'; g.fillRect(140, 305, 680, 16);
             for (const x of [310, 490, 670]) {
@@ -2517,14 +2517,14 @@
           }
         },
         { dur: 6.3, bg: 'office', sfx: 'splat', shake: 8,
-          caption: 'Cleanup on aisle four.',
+          caption: 'Cougar finished the song. She’s a professional. Then she called for a cleanup.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 372, 290, 34);
             A.drawSeveredArm(g, 330, 355, 0.4, 1.1); A.drawSeveredArm(g, 640, 350, -0.6, 1.1);
           }
         },
         { dur: 6.3, bg: 'office', sfx: null, shake: 0,
-          caption: 'One customer stayed for the second set.',
+          caption: 'Detective Fluffer had seen the whole thing, and she stayed for the second set.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 280, 315, 56, { style: 'btas', hat: 'fedora', mood: 'idle' });
             for (let i = 0; i < 3; i++) {
@@ -2534,14 +2534,14 @@
           }
         },
         { dur: 6.2, bg: 'office', sfx: null, shake: 0,
-          caption: 'The bouncer showed all three of them out at once.',
+          caption: 'The bouncer threw the other three out. He only needed one hand.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4dce6'; g.fillRect(240 + t * 180, 310, 480, 16);
             A.drawBloodPool(g, 320, 376, 180, 22);
           }
         },
         { dur: 3.8, bg: 'city', sfx: null, shake: 0,
-          caption: 'They do private parties now.',
+          caption: 'They tour as a trio now. You can book them for barbecues.',
           draw(g, t, W, H, A) { g.fillStyle = '#f5e6d8'; g.font = 'italic bold 32px Georgia, serif'; g.textAlign = 'center'; g.fillText('NEXT UP ON THE MAIN STAGE...', 480, 250); }
         }
       ]
@@ -2553,7 +2553,7 @@
       synopsis: 'Hot-pink Dust-Up party bus blasting club music with inflatable dicks out the sunroof; bride-to-be Fluffer climbs through the roof hatch screaming "WOOO!" straight into a low Baltimore highway overpass.',
       panels: [
         { dur: 6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Fluffer gets married Saturday. That’s the plan, anyway.',
+          caption: 'Fluffer is getting married on Saturday. Tonight her bridesmaids have rented a bus.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff4aa8'; g.strokeStyle = '#2a1230'; g.lineWidth = 5;
             g.beginPath(); if (g.roundRect) g.roundRect(180, 210, 480, 145, 18); else g.rect(180, 210, 480, 145); g.fill(); g.stroke();
@@ -2562,7 +2562,7 @@
           }
         },
         { dur: 10.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'The bride is five foot one. The bus is nine foot six. Do the math.',
+          caption: 'Fluffer has had eleven seltzers, and she’s found the sunroof.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff4aa8'; g.strokeStyle = '#2a1230'; g.lineWidth = 5;
             g.fillRect(160, 295, 640, 100); g.strokeRect(160, 295, 640, 100);
@@ -2571,7 +2571,7 @@
           }
         },
         { dur: 6.7, bg: 'default', sfx: 'siren', shake: 8,
-          caption: 'The bridge did the math.',
+          caption: 'The bus is nine feet tall. With the bride on top it’s eleven. The bridge can do ten.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#6c7480'; g.strokeStyle = '#2a1230'; g.lineWidth = 6;
             g.fillRect(0, 130, W, 85); g.strokeRect(0, 130, W, 85);
@@ -2589,7 +2589,7 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: 'splat', shake: 0,
-          caption: 'The bridesmaids noticed right away. Right after this round.',
+          caption: 'The bridesmaids noticed almost right away. It was only three rounds later.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 315 - Math.abs(Math.sin(t * 10)) * 16, 48, { style: 'native', color: '#ffe878', bikini: true, mood: 'happy' });
             A.drawBunny(g, 620, 315 - Math.abs(Math.cos(t * 10)) * 16, 48, { style: 'native', color: '#98e0ff', bikini: true, mood: 'happy' });
@@ -2597,14 +2597,14 @@
           }
         },
         { dur: 6.7, bg: 'default', sfx: null, shake: 0,
-          caption: 'She did throw the bouquet, in a sense. A minivan caught it.',
+          caption: 'She did get to throw the veil. A man in a hatchback caught it, so he’s next.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 270, 180, 95);
             g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc(480, 260, 68, Math.PI, A.TAU); g.fill();
           }
         },
         { dur: 5.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'The deposit was non-refundable anyway.',
+          caption: 'It’s what she would have wanted.',
           draw(g, t, W, H, A) { g.fillStyle = '#ff4aa8'; g.font = '38px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('WEDDING OFF — OPEN BAR STILL ON!', 480, 250); }
         }
       ]
@@ -2616,7 +2616,7 @@
       synopsis: '1987 grainy VHS religious broadcast: Televangelist Sweeper tries to cast a horny demon out of a bunny strapped to a foldout cot—whose head spins 360° and projectile-blasts holy blood straight through the cameraman.',
       panels: [
         { dur: 7.2, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Channel 66, 1987. Reverend Sweeper heals the sick, live, for a suggested donation.',
+          caption: 'Channel 66, 1987. Tonight Reverend Sweeper will drive a demon out of Stiffy, live on the air.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 330, 300, 118, 98, { style: 'vhs', color: '#f0a830', wig: true, face: 'mad' });
             g.fillStyle = '#ffffff'; g.fillRect(420, 315, 310, 55);
@@ -2624,7 +2624,7 @@
           }
         },
         { dur: 8.1, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Tonight’s demon was booked through an agency.',
+          caption: 'First comes the laying on of hands. The demon didn’t care for it.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 320, 305, 114, 94, { style: 'vhs', color: '#f0a830', wig: true, face: 'mad' });
             A.drawBunny(g, 580, 210 + Math.sin(t * 7) * 14, 52, { style: 'vhs', color: '#78d858', mood: 'scream' });
@@ -2632,7 +2632,7 @@
           }
         },
         { dur: 8.7, bg: 'studio', sfx: 'chainsaw', shake: 12,
-          caption: 'The full 360. That’s the premium package.',
+          caption: 'Then the head went all the way around, with soup. The cameraman was told to get closer.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 260, 62, { style: 'vhs', color: '#78d858', angle: t * 14, mood: 'scream' });
             g.fillStyle = '#58e838';
@@ -2640,7 +2640,7 @@
           }
         },
         { dur: 9.4, bg: 'studio', sfx: 'shotgun', shake: 26, flash: '#ff1e56',
-          caption: 'The demon left the bunny, as promised. Nobody had said where he’d go next.',
+          caption: 'And out came the demon, just as the Reverend had promised.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 265, t, 56, 270, 381);
             A.drawSeveredArm(g, 240, 220, 0.9, 1.2); A.drawSeveredArm(g, 710, 230, -0.7, 1.2);
@@ -2648,7 +2648,7 @@
           }
         },
         { dur: 7.1, bg: 'studio', sfx: 'splat', shake: 8,
-          caption: 'He’s working the phones now. Donations are up.',
+          caption: 'The demon stayed on to answer the phones. He’s very good with people.',
           draw(g, t, W, H, A) {
             g.save(); g.translate(480, 270); g.rotate(0.5);
             A.drawBloodPool(g, 0, 75, 260, 45);
@@ -2657,21 +2657,21 @@
           }
         },
         { dur: 8.4, bg: 'studio', sfx: null, shake: 0,
-          caption: 'Salvation is $29.95. Shipping and handling is where they get you.',
+          caption: 'The Reverend had lost the top of his head, but not his place in the script.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 295, 126, 104, { style: 'vhs', color: '#f0a830', wig: true, face: 'idle', damaged: true });
             A.drawBalloon(g, 480, 125, 'VISA AND MASTERCARD ACCEPTED!! PRAISE THE LORD!!', 480, 235, 'comic');
           }
         },
         { dur: 5.1, bg: 'studio', sfx: null, shake: 0,
-          caption: 'The cameraman has gone to a better place. Channel 4.',
+          caption: 'The cameraman is in a better place now. His old job is open.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1024a8'; g.fillRect(0, 0, W, H);
             g.fillStyle = '#f5ff4a'; g.font = 'bold 34px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('PLEASE STAND BY — MOPPING STUDIO B', 480, 250);
           }
         },
         { dur: 6.6, bg: 'studio', sfx: null, shake: 0,
-          caption: 'The next caller was very long distance.',
+          caption: 'There was time for one more call. It was long distance, from upstairs.',
           draw(g, t, W, H, A) { g.fillStyle = '#ffffff'; g.font = 'bold 30px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('1-800-PAY-PRAY', 480, 250); }
         }
       ]
@@ -2683,7 +2683,7 @@
       synopsis: '1840s aristocratic dungeon sex club: Lord Wedgie insists on stepping inside the antique spiked Iron Maiden for "extra spice" before his safeword ("PINEAPPLE") gets muffled by the slamming iron door.',
       panels: [
         { dur: 8.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Mayfair, 1848. Lord Wedgie’s parties are by invitation, by candlelight, and never spoken of.',
+          caption: 'Mayfair, 1848. Lord Wedgie gives the most discreet parties in London, and tonight he has a new toy.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#3a3430'; g.strokeStyle = '#1a110a'; g.lineWidth = 5;
             g.beginPath(); g.roundRect(410, 90, 140, 285, [60, 60, 10, 10]); g.fill(); g.stroke();
@@ -2692,7 +2692,7 @@
           }
         },
         { dur: 8.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'The safe word was “pineapple.” He chose it himself. He was very proud.',
+          caption: 'He got in first, to show the guests how it works. The safe word was “pineapple.”',
           draw(g, t, W, H, A) {
             g.fillStyle = '#3a3430'; g.fillRect(410, 90, 140, 285);
             A.drawBot(g, 480, 255, 102, 80, { style: 'gothic', wig: true, face: 'idle' });
@@ -2700,7 +2700,7 @@
           }
         },
         { dur: 8, bg: 'default', sfx: 'crash', shake: 20,
-          caption: 'Lady Cougar had laced her own corset. It showed.',
+          caption: 'Then Lady Cougar’s corset caught on the candlestick, and she fell against the door.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#26201c'; g.strokeStyle = '#1a110a'; g.lineWidth = 6;
             g.beginPath(); g.roundRect(405, 85, 150, 290, [65, 65, 10, 10]); g.fill(); g.stroke();
@@ -2708,7 +2708,7 @@
           }
         },
         { dur: 10.6, bg: 'default', sfx: 'splat', shake: 26, flash: '#a80c1c',
-          caption: 'From inside came a word. It may have been “pineapple.” It may have been “kumquat.”',
+          caption: 'From inside came a word. It might have been “pineapple.” It’s hard to say with a mouth full of spikes.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#26201c'; g.beginPath(); g.roundRect(405, 85, 150, 290, [65, 65, 10, 10]); g.fill();
             A.drawBloodSpray(g, 480, 230, t, 52, 240, 391);
@@ -2716,7 +2716,7 @@
           }
         },
         { dur: 7.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Nobody wished to be the first to ask.',
+          caption: 'The guests agreed that he was really throwing himself into it.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#26201c'; g.fillRect(410, 100, 140, 275);
             A.drawBloodPool(g, 480, 376, 260, 36);
@@ -2725,14 +2725,14 @@
           }
         },
         { dur: 7.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'The butler is a mop. He took it personally.',
+          caption: 'Lady Cougar had a look inside and called for the butler. The butler is a mop.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 300, 62, { style: 'gothic', hat: 'wig', bikini: true, mood: 'smug', bloody: true });
             A.drawBalloon(g, 480, 125, 'Well, at least he came before he went. Butler, fetch the mop!', 480, 225, 'comic');
           }
         },
         { dur: 4.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Henceforth the word is to be submitted in writing.',
+          caption: 'From now on, guests are asked to put the word in writing.',
           draw(g, t, W, H, A) { g.fillStyle = '#a80c1c'; g.font = 'italic bold 40px Georgia, serif'; g.textAlign = 'center'; g.fillText('“PINEAPPLE.”', 480, 250); }
         }
       ]
@@ -2744,7 +2744,7 @@
       synopsis: 'Shocker attempts the iconic 1988 Akira motorcycle power-slide across Neo-Dust-City, hits a single stray Lego brick, tumbles 400 yards turning into a meat crayon, and detonates in a psychic pink shockwave.',
       panels: [
         { dur: 7.2, bg: 'default', sfx: 'chainsaw', shake: 12,
-          caption: 'Neo-Dust City, 2019. Shocker has a bike, a grudge and no helmet.',
+          caption: 'Neo-Dust City, 2019. Shocker has the fastest bike in town, and no helmet.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff1744'; g.strokeStyle = '#ffffff'; g.lineWidth = 4;
             g.beginPath(); g.roundRect(300, 260, 290, 95, 32); g.fill(); g.stroke();
@@ -2752,7 +2752,7 @@
           }
         },
         { dur: 5, bg: 'default', sfx: 'chainsaw', shake: 0,
-          caption: 'Every anime has the slide. This one was the entire animation budget.',
+          caption: 'Every anime has to have the slide. This one ate the whole budget.',
           draw(g, t, W, H, A) {
             g.save(); g.translate(480, 300); g.rotate(-0.22);
             g.fillStyle = '#ff1744'; g.fillRect(-150, -35, 300, 75);
@@ -2763,7 +2763,7 @@
           }
         },
         { dur: 7.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'The road had been closed for a reason. The reason was two by four.',
+          caption: 'At two hundred miles an hour you notice everything. One brick, for example.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe838'; g.strokeStyle = '#0b0514'; g.lineWidth = 5;
             g.fillRect(390, 250, 180, 95); g.strokeRect(390, 250, 180, 95);
@@ -2772,7 +2772,7 @@
           }
         },
         { dur: 9.7, bg: 'default', sfx: 'splat', shake: 28, flash: '#ff1744',
-          caption: 'Four hundred yards, face first. He kept the grin.',
+          caption: 'He did the next four hundred yards without the bike. He kept smiling for the camera.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#c8102e'; g.fillRect(40, 330, A.clamp(t * 420, 100, 880), 42);
             A.drawBunny(g, A.clamp(120 + t * 380, 120, 840), 325, 44, { style: 'ova', color: '#ffe84d', angle: t * 24, dead: true, bloody: true });
@@ -2780,14 +2780,14 @@
           }
         },
         { dur: 8.9, bg: 'default', sfx: 'shotgun', shake: 30, flash: '#ffffff',
-          caption: 'The bike found a fuel tanker. The tanker found the rest of the district.',
+          caption: 'The bike went on without him, until it found a gas station.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff2a8a'; g.beginPath(); g.arc(480, 340, 90 + t * 220, Math.PI, A.TAU); g.fill();
             g.fillStyle = '#ffffff'; g.beginPath(); g.arc(480, 340, 50 + t * 140, Math.PI, A.TAU); g.fill();
           }
         },
         { dur: 5.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'The brick is fine.',
+          caption: 'Most of the city is gone. The brick is fine.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 368, 250, 28);
             g.fillStyle = '#ffe838'; g.strokeStyle = '#0b0514'; g.lineWidth = 4;
@@ -2795,7 +2795,7 @@
           }
         },
         { dur: 3.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'Wear a helmet.',
+          caption: 'Always wear a helmet. That’s not a helmet.',
           draw(g, t, W, H, A) { g.fillStyle = '#ff1744'; g.font = 'italic 44px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('KANEDAAAA!!', 480, 250); }
         }
       ]
@@ -2807,7 +2807,7 @@
       synopsis: 'Music festival porta-potty in Brown Tide: a sweating constipated robot sits inside until a rogue forklift spears it, flips it upside-down, and unleashes a pressurized geyser of blue sanitizer, blood, and floating corn.',
       panels: [
         { dur: 7.5, bg: 'default', sfx: null, shake: 0,
-          caption: 'Day three. 114 degrees. Forty thousand people. Eleven toilets.',
+          caption: 'Day three of the festival: 114 degrees, forty thousand people, eleven toilets.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2888d8'; g.strokeStyle = '#2a1230'; g.lineWidth = 5;
             g.fillRect(380, 110, 200, 270); g.strokeRect(380, 110, 200, 270);
@@ -2817,7 +2817,7 @@
           }
         },
         { dur: 9, bg: 'default', sfx: 'fart', shake: 8,
-          caption: 'The festival burrito is a three-day pass of its own.',
+          caption: 'Guzzler had the burrito on Friday. On Sunday the burrito wanted out.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 26) * 5;
             A.drawBot(g, 480 + j, 305, 134, 108, { style: 'native', color: '#42b8e0', face: 'ouch' });
@@ -2825,7 +2825,7 @@
           }
         },
         { dur: 8.6, bg: 'default', sfx: 'crash', shake: 20,
-          caption: 'The forklift guy was also on a three-day pass.',
+          caption: 'Sticky had been told to move the empty ones. She’d had nine beers, and she didn’t knock.',
           draw(g, t, W, H, A) {
             g.save(); g.translate(520, 260); g.rotate(0.55);
             g.fillStyle = '#2888d8'; g.strokeStyle = '#2a1230'; g.lineWidth = 5;
@@ -2835,7 +2835,7 @@
           }
         },
         { dur: 10.1, bg: 'default', sfx: 'splat', shake: 26, flash: '#6e4520',
-          caption: 'It’s corn. Let’s all agree it’s corn.',
+          caption: 'Three days of festival came out at once. That’s corn. Let’s all agree that it’s corn.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#2888d8'; g.fillRect(280, 250, 280, 130);
             A.drawBloodSpray(g, 560, 310, t, 36, 220, 411);
@@ -2846,7 +2846,7 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'He went in a festivalgoer. He came out a headliner.',
+          caption: 'On the bright side, he didn’t have to go anymore.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18a4e8'; g.beginPath(); g.ellipse(480, 372, 260, 34, 0, 0, A.TAU); g.fill();
             A.drawBot(g, 480, 322, 118, 90, { style: 'native', color: '#2478b8', face: 'sad', damaged: true, armless: true });
@@ -2854,7 +2854,7 @@
           }
         },
         { dur: 6.9, bg: 'default', sfx: null, shake: 0,
-          caption: 'Two influencers called it the most authentic thing all weekend.',
+          caption: 'Herpes and Cougar posted it right away. It was the realest thing they’d seen all weekend.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 315, 48, { style: 'native', color: '#ff9ad0', bikini: true, mood: 'happy' });
             A.drawBunny(g, 630, 315, 48, { style: 'native', color: '#ffe878', bikini: true, mood: 'happy' });
@@ -2862,7 +2862,7 @@
           }
         },
         { dur: 4.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'The VIP wristband was $900. It’s the only clean part of him.',
+          caption: 'The pass had cost him nine hundred dollars. It did say “all inclusive.”',
           draw(g, t, W, H, A) { g.fillStyle = '#18b4ff'; g.font = '40px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('NEEDS MORE HAND SANITIZER', 480, 250); }
         }
       ]
@@ -2874,7 +2874,7 @@
       synopsis: 'Midnight BTAS mafia pier: Don Erection pours concrete around a snitching bunny’s feet—forgets his own power cord is tangled in the same bucket—and gets dragged screaming into the brown harbor right beside him.',
       panels: [
         { dur: 6.9, bg: 'city', sfx: null, shake: 0,
-          caption: 'Floater Harbor, 3 AM. The cement is still wet. That’s the whole problem.',
+          caption: 'Floater Harbor, 3 AM. A pier, a bucket of wet cement, and somebody who’d talked.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1c1412'; g.fillRect(0, 320, 620, 65);
             A.drawBot(g, 300, 265, 134, 114, { style: 'btas', led: '#ffe85c', face: 'mad' });
@@ -2883,14 +2883,14 @@
           }
         },
         { dur: 8.7, bg: 'city', sfx: null, shake: 0,
-          caption: 'Don Erection does his own wet work. He does not do his own cord management.',
+          caption: 'It was Blowie who had talked. Don Erection came down in person to say goodbye.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 360, 275, 148, 124, { style: 'btas', led: '#ff2647', face: 'mad' });
             A.drawBalloon(g, 480, 115, 'Nothing personal, kid. Just business. Say hi to Hoffa.', 370, 200, 'btas');
           }
         },
         { dur: 7.4, bg: 'city', sfx: null, shake: 0,
-          caption: 'The boys gave it a good shove. Nobody checked what else was plugged in.',
+          caption: 'The boys gave him a good shove. Nobody saw that the Don’s own cord had set in the same cement.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#1c1412'; g.fillRect(0, 320, 520, 65);
             A.drawBunny(g, 585, 290, 44, { style: 'btas', mood: 'scream' });
@@ -2901,7 +2901,7 @@
           }
         },
         { dur: 7.1, bg: 'city', sfx: 'scream', shake: 16,
-          caption: 'Twelve feet of cord. He’d paid extra for the long one.',
+          caption: 'It’s a twelve-foot cord. That gave him about a second to think it over.',
           draw(g, t, W, H, A) {
             const x = A.lerp(310, 620, A.ease(A.clamp(t * 1.4, 0, 1)));
             A.drawBot(g, x, 265 + t * 50, 128, 108, { style: 'btas', face: 'scream', angle: t * 5 });
@@ -2909,7 +2909,7 @@
           }
         },
         { dur: 8.9, bg: 'city', sfx: 'crash', shake: 26, flash: '#6e4520',
-          caption: 'Never use an appliance near water. It’s right there on the tag.',
+          caption: 'It says so right there on the tag: do not use near water.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#4e3218'; g.fillRect(0, 270, W, 170);
             g.strokeStyle = '#6ef5ff'; g.lineWidth = 5;
@@ -2920,7 +2920,7 @@
           }
         },
         { dur: 7.1, bg: 'city', sfx: 'splat', shake: 0,
-          caption: 'The catfish came up pre-fried.',
+          caption: 'In the morning the catfish came up already fried.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#4e3218'; g.fillRect(0, 290, W, 150);
             A.drawBloodPool(g, 480, 325, 240, 28);
@@ -2929,7 +2929,7 @@
           }
         },
         { dur: 6.6, bg: 'city', sfx: null, shake: 0,
-          caption: 'The family held an election. It took four seconds.',
+          caption: 'The family picked a new Don. They went by who the hat fit.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 360, 315, 96, 78, { style: 'btas', led: '#5cf2ff', face: 'idle' });
             A.drawBot(g, 580, 315, 96, 78, { style: 'btas', led: '#5cf2ff', face: 'idle' });
@@ -2949,7 +2949,7 @@
       synopsis: 'No-insurance discount dentist Dr. Stiffy spots a tiny cavity, fires up a gas-powered Makita concrete saw, turns the whole exam room into crimson mist, and calmly asks "Have you been flossing?"',
       panels: [
         { dur: 5.6, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'She had a toothache and no insurance. In this country, that’s a horror movie.',
+          caption: 'Sticky had a toothache and no insurance. Dr. Stiffy had a sign that said he didn’t mind.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#78a8c0'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(300, 295, 360, 65); g.strokeRect(300, 295, 360, 65);
@@ -2957,7 +2957,7 @@
           }
         },
         { dur: 8, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'Dr. Stiffy found a little plaque. He takes plaque personally.',
+          caption: 'He found a little plaque on a back tooth. Dr. Stiffy takes plaque personally.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 320, 295, 56, { style: 'comic', color: '#a8d0b8', suit: true, mood: 'smug' });
             A.drawBunny(g, 600, 305, 50, { style: 'comic', color: '#e6d4be', mood: 'eek' });
@@ -2965,7 +2965,7 @@
           }
         },
         { dur: 7.2, bg: 'morgue', sfx: 'chainsaw', shake: 14,
-          caption: 'The drill was in the shop. This was in the truck.',
+          caption: 'The small drill was broken. The big one was in the truck.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 350, 300, 56, { style: 'comic', color: '#a8d0b8', suit: true, mood: 'happy' });
             g.fillStyle = '#18a8b8'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
@@ -2975,7 +2975,7 @@
           }
         },
         { dur: 7.9, bg: 'morgue', sfx: 'cleaver', shake: 28, flash: '#c8102e',
-          caption: 'The fish had the best seats in the house. Then the worst.',
+          caption: 'He got the plaque.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 280, t, 58, 270, 431);
             A.drawBunny(g, 480, 320, 50, { style: 'comic', color: '#e6d4be', dead: true, split: 0.75 });
@@ -2983,7 +2983,7 @@
           }
         },
         { dur: 7.2, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'He says that to everyone.',
+          caption: 'Then he gave what was left of her the talk.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295, 64, { style: 'comic', color: '#a8d0b8', suit: true, mood: 'smug', bloody: true });
             A.drawBloodPool(g, 480, 376, 250, 30);
@@ -2991,7 +2991,7 @@
           }
         },
         { dur: 6, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'She gets a free toothbrush. She does not get a discount.',
+          caption: 'At least the toothbrush was free.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffffff'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(300, 115, 360, 240); g.strokeRect(300, 115, 360, 240);
@@ -3001,7 +3001,7 @@
           }
         },
         { dur: 3.3, bg: 'morgue', sfx: null, shake: 0,
-          caption: 'See you in six months. He’s booked solid.',
+          caption: 'Word got around that he’s fast. The waiting room has been full ever since.',
           draw(g, t, W, H, A) { g.fillStyle = '#ffe85c'; g.font = '40px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('SPIT AND RINSE!', 480, 250); }
         }
       ]
@@ -3013,7 +3013,7 @@
       synopsis: 'Neon-spandex 1989 VHS workout tape hosted by Cougar: mid-aerobics ("FEEL THE BURN, LADIES!"), an overloaded barbell rack crashes through the ceiling turning the front row into neon guacamole while she never breaks rhythm.',
       panels: [
         { dur: 6.6, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Sweatin’ with Cougar, 1989. Leg warmers, big hair, zero building inspections.',
+          caption: 'It’s 1989, and Cougar is taping her workout video with three volunteers in the front row.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 290 - Math.abs(Math.sin(t * 10)) * 22, 56, { style: 'vhs', color: '#ff7ad8', bikini: true, hat: 'headband', mood: 'happy' });
             A.drawBot(g, 250, 320 - Math.abs(Math.sin(t * 10)) * 16, 86, 70, { style: 'vhs', color: '#4fd0e0', face: 'idle' });
@@ -3021,14 +3021,14 @@
           }
         },
         { dur: 7.1, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Cougar believes in the burn. The burn believes in her.',
+          caption: 'She has one rule: if it doesn’t hurt, you’re doing it wrong.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 285 - Math.abs(Math.sin(t * 12)) * 24, 68, { style: 'vhs', color: '#ff7ad8', bikini: true, hat: 'headband', mood: 'happy' });
             A.drawBalloon(g, 480, 115, 'NO PAIN, NO GAIN!! KEEP THOSE GLUTES CLENCHED!!', 480, 200, 'comic');
           }
         },
         { dur: 7, bg: 'beach', sfx: 'crash', shake: 12,
-          caption: 'Upstairs, leg day was going very well. Too well.',
+          caption: 'Upstairs, somebody had just set a new record. The floor hadn’t trained for it.',
           draw(g, t, W, H, A) {
             const y = A.lerp(40, 230, A.ease(A.clamp(t * 1.6, 0, 1)));
             g.fillStyle = '#22202a'; g.strokeStyle = '#ff1e56'; g.lineWidth = 4;
@@ -3037,7 +3037,7 @@
           }
         },
         { dur: 8.2, bg: 'beach', sfx: 'splat', shake: 28, flash: '#ff1e56',
-          caption: 'The front row hit their target weight. All of it. At once.',
+          caption: 'The front row had wanted to hit their target weight. It hit them first.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#22202a'; g.fillRect(190, 290, 580, 26);
             A.drawBloodSpray(g, 320, 310, t, 34, 210, 441);
@@ -3047,7 +3047,7 @@
           }
         },
         { dur: 9, bg: 'beach', sfx: null, shake: 0,
-          caption: 'A professional never breaks the count.',
+          caption: 'Cougar had paid for the studio until three, so she kept going.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 295 - Math.abs(Math.sin(t * 12)) * 22, 62, { style: 'vhs', color: '#ff7ad8', bikini: true, hat: 'headband', mood: 'happy', bloody: true });
             A.drawSeveredArm(g, 240, 350, 0.4, 1.1); A.drawSeveredArm(g, 710, 345, -0.5, 1.1);
@@ -3055,14 +3055,14 @@
           }
         },
         { dur: 7.4, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Also available on Betamax.',
+          caption: 'The tape was a smash, so there’s a sequel.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff2e93'; g.font = '34px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center';
             g.fillText('ORDER VOL. 2: ABS OF AUTOPSY', 480, 235);
           }
         },
         { dur: 3, bg: 'beach', sfx: null, shake: 0,
-          caption: 'Class is Tuesdays and Thursdays. There’s room in the front.',
+          caption: 'Classes are Tuesdays and Thursdays. There’s always room in the front row.',
           draw(g, t, W, H, A) { g.fillStyle = '#f5ff4a'; g.font = 'bold 30px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('PLAY ▶ RESUME WORKOUT', 480, 250); }
         }
       ]
@@ -3074,7 +3074,7 @@
       synopsis: '1780s candlelit Versailles banquet: Duke Nutsack boasts about his glorious night at the brothel right before his nose, jaw, and both arms detach gracefully into the French onion soup while guests keep eating politely.',
       panels: [
         { dur: 9.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Dust City Community Theater presents: Versailles. The wigs are cotton balls. The budget was forty dollars.',
+          caption: 'Dust City Community Theater presents a dinner at Versailles. The whole budget went into cotton balls.',
           draw(g, t, W, H, A) {
             A.drawBuffetTable(g, 480, 310);
             A.drawBot(g, 480, 260, 108, 86, { style: 'gothic', wig: true, face: 'idle' });
@@ -3083,21 +3083,21 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'The Duke has spent three nights at Madame Fifi’s and has never felt better.',
+          caption: 'Nutsack plays the Duke, who has just spent three nights at Madame Fifi’s and feels wonderful.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 275, 132, 106, { style: 'gothic', wig: true, face: 'idle' });
             A.drawBalloon(g, 480, 115, 'A toast to raw, unprotected aristocratic passion!', 480, 200, 'comic');
           }
         },
         { dur: 8.2, bg: 'default', sfx: 'splat', shake: 12,
-          caption: 'Tonight the part of syphilis is played by fishing line.',
+          caption: 'But Madame Fifi had given him something to remember her by, and it starts with the face.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 280, 128, 102, { style: 'gothic', wig: true, face: 'eek', damaged: true });
             A.drawBloodSpray(g, 480, 310, t, 28, 140, 451);
           }
         },
         { dur: 8.6, bg: 'default', sfx: 'cleaver', shake: 18, flash: '#a80c1c',
-          caption: 'The blood is ribbon. The commitment is real.',
+          caption: 'Then the arms go. It was 1780, and there was no cream for it yet.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 285, 126, 98, { style: 'gothic', wig: true, face: 'ouch', damaged: true, armless: true, bloodPool: 1.2 });
             A.drawSeveredArm(g, 295, 345, 0.3, 1.1); A.drawSeveredArm(g, 665, 345, -0.3, 1.1);
@@ -3105,7 +3105,7 @@
           }
         },
         { dur: 9.4, bg: 'default', sfx: null, shake: 0,
-          caption: 'A true aristocrat never notices a face in the soup.',
+          caption: 'The other guests are far too well-bred to say anything.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 300, 50, { style: 'gothic', hat: 'wig', suit: true, mood: 'smug' });
             A.drawBunny(g, 630, 300, 50, { style: 'gothic', hat: 'wig', suit: true, mood: 'happy' });
@@ -3113,14 +3113,14 @@
           }
         },
         { dur: 6.7, bg: 'default', sfx: null, shake: 0,
-          caption: 'The Duke dies in the turnips. He rehearsed that for six weeks.',
+          caption: 'The Duke dies facedown in the potatoes. Nutsack has been rehearsing this for six weeks.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 368, 230, 32);
             A.drawBot(g, 480, 338, 114, 78, { style: 'gothic', wig: true, face: 'dead', angle: 0.3, damaged: true, armless: true });
           }
         },
         { dur: 3.7, bg: 'default', sfx: null, shake: 0,
-          caption: 'Two more shows this weekend. Bring the kids.',
+          caption: 'And they never waste food at Versailles. Two more shows this weekend!',
           draw(g, t, W, H, A) { g.fillStyle = '#a80c1c'; g.font = 'italic bold 38px Georgia, serif'; g.textAlign = 'center'; g.fillText('“DESSERT IS SERVED.”', 480, 250); }
         }
       ]
@@ -3132,14 +3132,14 @@
       synopsis: 'A 300-foot Kaiju Boss Robot drops its armor trousers over Tokyo; tiny bunny proctologist Dr. Blowie pilots a jet-powered speculum straight inside, accidentally hits the self-destruct prostate switch, and rockets out in a nuclear brown-and-red blast.',
       panels: [
         { dur: 9.4, bg: 'dusk', sfx: 'siren', shake: 14,
-          caption: 'Tokyo. A giant has come ashore. He is over forty, and he is overdue.',
+          caption: 'A giant has come ashore in Tokyo. He isn’t angry. He’s over forty, and something’s not right back there.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 240, 290, 240, { style: 'ova', color: '#4a566e', led: '#ff1744', face: 'mad' });
             A.drawSfxBurst(g, 740, 125, 'KAIJU ASS!!', '#ff1744', '#ffe85c', 0.9);
           }
         },
         { dur: 9.1, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'Japan has exactly one proctologist with a pilot’s license.',
+          caption: 'Japan has exactly one proctologist with a pilot’s license. His name is Dr. Blowie.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 330, 300, 54, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'mad' });
             g.fillStyle = '#d4dce6'; g.beginPath(); g.moveTo(420, 285); g.lineTo(680, 260); g.lineTo(680, 315); g.closePath(); g.fill();
@@ -3147,7 +3147,7 @@
           }
         },
         { dur: 8.4, bg: 'cockpit', sfx: 'chainsaw', shake: 18,
-          caption: 'Mach 3. In his field, that counts as bedside manner.',
+          caption: 'He went in at Mach 3. The patient had been asked to relax.',
           draw(g, t, W, H, A) {
             g.strokeStyle = '#ff1744'; g.lineWidth = 8;
             for (let r = 60; r <= 280; r += 55) { g.beginPath(); g.arc(480, 250, r + (t * 90) % 55, 0, A.TAU); g.stroke(); }
@@ -3155,7 +3155,7 @@
           }
         },
         { dur: 8.4, bg: 'cockpit', sfx: null, shake: 8,
-          caption: 'Medical school covers many things. Not this button.',
+          caption: 'Deep inside he found the trouble, next to a very clear sign.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff1744'; g.strokeStyle = '#ffffff'; g.lineWidth = 6;
             g.beginPath(); g.arc(480, 240, 95, 0, A.TAU); g.fill(); g.stroke();
@@ -3163,7 +3163,7 @@
           }
         },
         { dur: 9.7, bg: 'dusk', sfx: 'shotgun', shake: 30, flash: '#ffffff',
-          caption: 'He booped.',
+          caption: 'He booped it.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff2a48'; g.beginPath(); g.arc(480, 280, 175, 0, A.TAU); g.fill();
             g.fillStyle = '#7a4a1e'; g.beginPath(); g.arc(480, 295, 118, 0, A.TAU); g.fill();
@@ -3172,13 +3172,13 @@
           }
         },
         { dur: 6.6, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'A grateful city wept. Then it opened its umbrellas.',
+          caption: 'The giant felt like a new robot. The city cheered, and opened its umbrellas.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 300, 62, { style: 'ova', color: '#e8d8c8', hat: 'headband', mood: 'smug', bloody: true });
           }
         },
         { dur: 3.8, bg: 'dusk', sfx: null, shake: 0,
-          caption: 'No polyps. See you in five years.',
+          caption: 'No polyps. He’s due back in five years.',
           draw(g, t, W, H, A) { g.fillStyle = '#ffe85c'; g.font = 'italic 38px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('TOKYO SAVED (MOSTLY)', 480, 250); }
         }
       ]
@@ -3190,7 +3190,7 @@
       synopsis: 'Sleazy salesman Promo-Bot traps three naked bunnies in a steaming Jacuzzi for a 4-hour Boca Raton time-share presentation—until a chrome toaster slips off the bar cart and boils all four into lobster-red lint chowder.',
       panels: [
         { dur: 8.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Hour four of the free breakfast. The breakfast has not come up. Neither has the key.',
+          caption: 'They were promised a free breakfast. That was four hours ago, and somebody has locked the hot tub.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#48c8f0'; g.strokeStyle = '#140c10'; g.lineWidth = 5;
             g.fillRect(190, 275, 580, 110); g.strokeRect(190, 275, 580, 110);
@@ -3199,14 +3199,14 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'It’s not a timeshare. It’s a vacation ownership opportunity. It’s a timeshare.',
+          caption: 'Promo-Bot doesn’t call it a timeshare. It’s two weeks in Boca every July, until you die.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 480, 290, 134, 108, { style: 'comic', color: '#f0a830', face: 'idle' });
             A.drawBalloon(g, 480, 120, 'You’re basically LOSING money if you don’t sign in blood!', 480, 225, 'comic');
           }
         },
         { dur: 8.7, bg: 'default', sfx: null, shake: 6,
-          caption: 'At last: the continental breakfast.',
+          caption: 'And here, finally, came the breakfast.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#d4dce6'; g.strokeStyle = '#140c10'; g.lineWidth = 4;
             g.fillRect(410, 195 + A.clamp(t * 95, 0, 95), 140, 88); g.strokeRect(410, 195 + A.clamp(t * 95, 0, 95), 140, 88);
@@ -3214,7 +3214,7 @@
           }
         },
         { dur: 8.8, bg: 'default', sfx: 'chainsaw', shake: 28, flash: '#6ef5ff',
-          caption: 'Served hot.',
+          caption: 'It was served very hot.',
           draw(g, t, W, H, A) {
             const fl = Math.floor(t * 18) % 2;
             g.fillStyle = fl ? '#ffffff' : '#c8102e'; g.fillRect(190, 275, 580, 110);
@@ -3232,14 +3232,14 @@
           }
         },
         { dur: 7.6, bg: 'default', sfx: null, shake: 0,
-          caption: 'Three signatures were obtained. Signing in blood turned out to be easy.',
+          caption: 'All three had signed in blood, more or less, so it was a done deal.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 360, 240, 34);
             A.drawSfxBurst(g, 480, 210, 'NO REFUNDS!', '#ffe838', '#c8102e', 0.95);
           }
         },
         { dur: 4.7, bg: 'default', sfx: null, shake: 0,
-          caption: 'Two weeks every July, forever. Forever starts sooner than you’d think.',
+          caption: 'That freed up their slot. The next guests are already here for the free breakfast.',
           draw(g, t, W, H, A) { g.fillStyle = '#ffe85c'; g.font = '38px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('ENJOY BOCA RATON!', 480, 250); }
         }
       ]
@@ -3251,21 +3251,21 @@
       synopsis: 'Rainy BTAS midnight shift at "Spank’s Adult Emporium": a possessed industrial Sybian machine breaks loose from the stockroom, hunts down a terrified night-clerk robot, and vibrates him into loose bolts and crimson mist.',
       panels: [
         { dur: 7.4, bg: 'city', sfx: null, shake: 0,
-          caption: 'Spank’s never closes. Something in the stockroom never sleeps.',
+          caption: 'Spank’s never closes. Tonight Sweeper has the late shift.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff7d9c'; g.font = 'bold 34px Georgia, serif'; g.textAlign = 'center';
             g.fillText('SPANK’S ADULT EMPORIUM — OPEN 24 HRS', 480, 220);
           }
         },
         { dur: 8.2, bg: 'office', sfx: null, shake: 0,
-          caption: 'The night clerk makes nine dollars an hour. Not nearly enough for this.',
+          caption: 'At three he heard a hum from the stockroom. For nine dollars an hour, he had a look.',
           draw(g, t, W, H, A) {
             A.drawBot(g, 330, 315, 108, 86, { style: 'btas', led: '#5cf2ff', face: 'eek' });
             A.drawBalloon(g, 460, 145, 'Hello? Who left the Turbo-Sybian plugged into the 440V breaker?!', 345, 260, 'btas');
           }
         },
         { dur: 7.8, bg: 'office', sfx: 'crash', shake: 18,
-          caption: 'It had been returned four times. No reason given. No eye contact, either.',
+          caption: 'The Turbo-Sybian had been sent back four times. Nobody had wanted to say why.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 50) * 6;
             g.fillStyle = '#18101c'; g.strokeStyle = '#ff2647'; g.lineWidth = 5;
@@ -3275,7 +3275,7 @@
           }
         },
         { dur: 7.7, bg: 'office', sfx: 'chainsaw', shake: 26, flash: '#c91224',
-          caption: 'The dial goes to eleven. It was never meant to.',
+          caption: 'It had been alone back there for a long time. It turned itself up all the way.',
           draw(g, t, W, H, A) {
             const j = Math.sin(t * 65) * 14;
             A.drawBot(g, 480 + j, 290, 122, 94, { style: 'btas', face: 'scream', damaged: true, armless: true });
@@ -3284,14 +3284,14 @@
           }
         },
         { dur: 9.5, bg: 'office', sfx: 'splat', shake: 12,
-          caption: 'He came apart at the rivets. In fairness, so would you.',
+          caption: 'First he came. Then he came apart.',
           draw(g, t, W, H, A) {
             A.drawBloodPool(g, 480, 372, 260, 36);
             A.drawSeveredArm(g, 260, 340, 0.7, 1.15); A.drawSeveredArm(g, 700, 330, -0.8, 1.15);
           }
         },
         { dur: 7.6, bg: 'office', sfx: null, shake: 0,
-          caption: 'It put itself back on the shelf. Forty percent off.',
+          caption: 'By morning it was back on the shelf, looking innocent.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#18101c'; g.strokeStyle = '#ff2647'; g.lineWidth = 4;
             g.beginPath(); g.roundRect(410, 245, 150, 125, 22); g.fill(); g.stroke();
@@ -3299,7 +3299,7 @@
           }
         },
         { dur: 4.2, bg: 'city', sfx: null, shake: 0,
-          caption: 'All sales are final. So was his.',
+          caption: 'Spank’s is hiring for the late shift. Bring your own mop.',
           draw(g, t, W, H, A) { g.fillStyle = '#f5e6d8'; g.font = 'italic bold 32px Georgia, serif'; g.textAlign = 'center'; g.fillText('CLEANUP IN AISLE 69', 480, 250); }
         }
       ]
@@ -3311,7 +3311,7 @@
       synopsis: '1984 NYC Subway camcorder VHS: a blackout-drunk robot staggers to the platform edge to pee onto the glowing 600-volt third rail—vaporizing into a screaming plasma skeleton right as the Express A-Train finishes the job.',
       panels: [
         { dur: 8.1, bg: 'default', sfx: null, shake: 0,
-          caption: '42nd Street, 1984. Guzzler has had eleven. Guzzler needs to go.',
+          caption: '42nd Street, 1984. Guzzler has had eleven beers, and the men’s room is locked.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ffe838'; g.fillRect(0, 330, 560, 18);
             g.fillStyle = '#282230'; g.fillRect(0, 348, 560, 55);
@@ -3320,7 +3320,7 @@
           }
         },
         { dur: 6.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'The city put up a sign. The city did what it could.',
+          caption: 'So he walked to the end of the platform, right up to a very clear sign.',
           draw(g, t, W, H, A) {
             g.fillStyle = '#ff6a18'; g.fillRect(140, 310, 680, 28);
             g.fillStyle = '#ffe85c'; g.font = '30px "Bagel Fat One", system-ui, sans-serif'; g.textAlign = 'center';
@@ -3328,7 +3328,7 @@
           }
         },
         { dur: 9.4, bg: 'default', sfx: 'chainsaw', shake: 26, flash: '#6ef5ff',
-          caption: 'Electricity takes the shortest path. It didn’t have far to go.',
+          caption: 'It turns out that electricity can swim upstream.',
           draw(g, t, W, H, A) {
             const fl = Math.floor(t * 20) % 2;
             A.drawBot(g, 440, 280, 114, 92, { style: 'vhs', color: fl ? '#ffffff' : '#6ef5ff', face: 'scream' });
@@ -3338,7 +3338,7 @@
           }
         },
         { dur: 9.5, bg: 'default', sfx: 'siren', shake: 18,
-          caption: 'It could have been worse. Here comes worse.',
+          caption: 'Guzzler was smoking, but alive. He figured the worst was behind him. It was to his left.',
           draw(g, t, W, H, A) {
             const sc = 0.4 + A.clamp(t * 0.45, 0, 1.1);
             g.fillStyle = '#485060'; g.fillRect(480 - 150 * sc, 240 - 110 * sc, 300 * sc, 220 * sc);
@@ -3347,7 +3347,7 @@
           }
         },
         { dur: 9.1, bg: 'default', sfx: 'crash', shake: 30, flash: '#ff1e56',
-          caption: 'For once, the A train was on time.',
+          caption: 'For the first time since 1971, the A train was on time.',
           draw(g, t, W, H, A) {
             A.drawBloodSpray(g, 480, 280, t, 60, 290, 491);
             A.drawSeveredArm(g, 240, 220, 0.9, 1.2); A.drawSeveredArm(g, 710, 210, -0.8, 1.2);
@@ -3355,14 +3355,14 @@
           }
         },
         { dur: 8.1, bg: 'default', sfx: null, shake: 0,
-          caption: 'Nobody looked up. It’s New York.',
+          caption: 'Nobody on the platform looked up. It’s New York.',
           draw(g, t, W, H, A) {
             A.drawBunny(g, 480, 305, 58, { style: 'vhs', color: '#c8b8a8', suit: true, mood: 'idle', bloody: true });
             A.drawBalloon(g, 480, 130, 'Typical Tuesday on the A-Train. Fucking MTA.', 480, 235, 'comic');
           }
         },
         { dur: 3.2, bg: 'default', sfx: null, shake: 0,
-          caption: 'Mind the gap.',
+          caption: 'They painted him a beautiful memorial. By Friday somebody had peed on it.',
           draw(g, t, W, H, A) { g.fillStyle = '#f5ff4a'; g.font = 'bold 30px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('NEXT TRAIN IN 4 MINUTES', 480, 250); }
         }
       ]

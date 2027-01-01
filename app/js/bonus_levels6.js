@@ -54,7 +54,7 @@
   L.push({ id: 'bx43', c: 8, by: ['pom'], name: 'Switcheroo', q: 'swap13 swap13 swap13 swap13 swap13',
     tip: 'Tap and she trades places with the nearest one',
     rule: ['Put your keys in the bowl', 'Tap and she and the nearest robot swap places. He gets her speed along with it. Nothing hurts them except the pits, so make sure that’s where he’s headed.'],
-    hints: ['Nobody can get into those cages. But he can get out, if she’s willing to take his place.', 'It’s always the nearest one, in a straight line. There’s a line between them while she flies.', 'He goes on flying the way she was going. Over the pit on the way down is good. Over the pit and still going fast is not.'],
+    hints: ['Nobody can get into those cages. But he can get out, if she’s willing to take his place.', 'It’s always the nearest one, in a straight line. There’s a line between them while she flies.', 'He goes on flying the way she was going. Over the pit on the way down is good. Over the pit and still going fast isn’t.'],
     star: ['do13', 'Win with one bunny to spare'], pom: [5500, 9500], lines: [],
     build(b) {
       const { floor: slab, wall, fix, man, edge } = b.k13; slab('deck43', 7.4, 13.1, 1.6, 1.6); slab('deck43', 15.9, 19.7, 1.6, 1.6); slab('deck43', 22.3, 26, 1.6, 1.6); PITS.forEach(([a, c]) => fix('pit43', (a + c) / 2, .5, c - a, 1, { sensor: true, tag: 'pit' }));
